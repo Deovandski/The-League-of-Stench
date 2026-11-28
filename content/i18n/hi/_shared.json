@@ -3,10 +3,6 @@
   "en": "You’re using the installed app.",
   "t": "आप इंस्टॉल किया हुआ ऐप इस्तेमाल कर रहे हैं।"
  },
- "26e57c67a024": {
-  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
-  "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> द्वारा बनाया गया। © 2026 Deovandski Skibinski Junior। कोड <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT लाइसेंस</a> के तहत।"
- },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "टेक्स्ट का आकार"
@@ -15,13 +11,13 @@
   "en": "Main",
   "t": "मुख्य"
  },
- "6b21fb791ac0": {
-  "en": "About",
-  "t": "परिचय"
+ "798e44a5e57b": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT license</a>.",
+  "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> द्वारा बनाया गया। © 2026 Deovandski Skibinski Junior। कोड <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT लाइसेंस</a> के तहत।"
  },
- "70440046a3dc": {
-  "en": "Notes",
-  "t": "नोट्स"
+ "85bd07adec7a": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacy</a>.",
+  "t": "लेखक की मूल कृतियों से AI की मदद से बनाया गया: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI प्रकटीकरण</a>। <a href=\"/The-League-of-Stench/#privacy\">निजता</a>।"
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -34,10 +30,6 @@
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "इंस्टॉल बटन नहीं दिख रहा? यह पेज Chrome में खोलें (⋮ → Chrome में खोलें), फिर ⋮ → ऐप इंस्टॉल करें।"
- },
- "a2c46c859bf4": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
-  "t": "लेखक की मूल कृतियों से AI की मदद से बनाया गया: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI प्रकटीकरण</a>। <a href=\"/REPO-NAME/#privacy\">निजता</a>।"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",

@@ -3,10 +3,6 @@
   "en": "You’re using the installed app.",
   "t": "你正在使用已安装的应用。"
  },
- "26e57c67a024": {
-  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
-  "t": "由 <a href=\"https://github.com/Deovandski\">Deovandski</a> 制作。© 2026 Deovandski Skibinski Junior。代码采用 <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT 许可</a>。"
- },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "文字大小"
@@ -15,13 +11,13 @@
   "en": "Main",
   "t": "主菜单"
  },
- "6b21fb791ac0": {
-  "en": "About",
-  "t": "关于"
+ "798e44a5e57b": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT license</a>.",
+  "t": "由 <a href=\"https://github.com/Deovandski\">Deovandski</a> 制作。© 2026 Deovandski Skibinski Junior。代码采用 <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT 许可</a>。"
  },
- "70440046a3dc": {
-  "en": "Notes",
-  "t": "笔记"
+ "85bd07adec7a": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacy</a>.",
+  "t": "本站在 AI 协助下根据作者的原作制作：<a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI 说明</a>。<a href=\"/The-League-of-Stench/#privacy\">隐私</a>。"
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -34,10 +30,6 @@
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "没有安装按钮？用 Chrome 打开此页面（⋮ → 在 Chrome 中打开），然后 ⋮ → 安装应用。"
- },
- "a2c46c859bf4": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
-  "t": "本站在 AI 协助下根据作者的原作制作：<a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI 说明</a>。<a href=\"/REPO-NAME/#privacy\">隐私</a>。"
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",

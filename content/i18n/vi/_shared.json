@@ -3,10 +3,6 @@
   "en": "You’re using the installed app.",
   "t": "Bạn đang dùng ứng dụng đã cài."
  },
- "26e57c67a024": {
-  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
-  "t": "Thực hiện bởi <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Mã nguồn theo <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">giấy phép MIT</a>."
- },
  "3cc6e124a8e4": {
   "en": "Text size",
   "t": "Cỡ chữ"
@@ -15,13 +11,13 @@
   "en": "Main",
   "t": "Chính"
  },
- "6b21fb791ac0": {
-  "en": "About",
-  "t": "Giới thiệu"
+ "798e44a5e57b": {
+  "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT license</a>.",
+  "t": "Thực hiện bởi <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Mã nguồn theo <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">giấy phép MIT</a>."
  },
- "70440046a3dc": {
-  "en": "Notes",
-  "t": "Ghi chú"
+ "85bd07adec7a": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacy</a>.",
+  "t": "Được làm với sự hỗ trợ của AI từ bản gốc của tác giả: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">công bố về AI</a>. <a href=\"/The-League-of-Stench/#privacy\">Quyền riêng tư</a>."
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -34,10 +30,6 @@
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Không thấy nút cài đặt? Mở trang này bằng Chrome (⋮ → Mở trong Chrome), rồi ⋮ → Cài đặt ứng dụng."
- },
- "a2c46c859bf4": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
-  "t": "Được làm với sự hỗ trợ của AI từ bản gốc của tác giả: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">công bố về AI</a>. <a href=\"/REPO-NAME/#privacy\">Quyền riêng tư</a>."
  },
  "b5608ea73b86": {
   "en": "Stats for nerds",

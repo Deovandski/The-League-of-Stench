@@ -3,18 +3,20 @@
 This repository was built with an AI assistant, **Claude** (by Anthropic), working from Deovandski's originals and direction. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. Keep it up to date as the project grows.
 
 ## The short version
-- **The ideas and the originals are human-made.** _(Say what they are: the story, the art, the 2017 code, the design files…)_ They are Deovandski Skibinski Junior's _(and name any artists)_.
-- **No AI-generated images.** _(Keep this line only if it stays true.)_
-- **Some things are AI-written, and they're labeled.** The website's code and its own text (menus, buttons, help), the build and translation tools, and the docs. _(List anything else.)_
+- **The ideas are human-made.** The League of Stench, its heroes and their smelly powers come from a story Deovandski Skibinski Junior and his mother made up when he was a kid.
+- **The game itself is meant to be 100% AI-made, and says so.** That is the point of this project: Deovandski directs, and Claude makes the game from his and his mother's ideas. The reference picture in `legacy/` sets the heroes' names, looks and style.
+- **AI-drawn art.** Claude drew the hero puppets, the clouds and the app icons as code (SVG written by `tools/make_art.py`), redrawing the heroes from the reference picture. No image-generation model was used for them.
+- **AI-made sounds.** Claude synthesized every sound effect from plain waves and noise (`tools/make_audio.py`).
+- **Some things are AI-written, and they're labeled.** The game's code and its interface text, the hero info lines (only what each Portuguese name means and what the picture shows), the website's code and its own text, the build and translation tools, and the docs.
 - **The translations are AI-written, and every translated page says so.** The website is offered in Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian. Claude translated the English ahead of time (not machine translation on the fly), following the author's rules: names are written by sound, never translated. Each translated page carries a banner saying it was AI-translated from the original, with a link to the English. English is the source; if a translation and the English disagree, the English wins.
 - **A human decides.** Deovandski directs the work, sets the rules and chooses what gets committed.
 
 ## Attribution statement
 Modeled on the questions in IBM's [AI Attribution Toolkit](https://www.research.ibm.com/blog/AI-attribution-toolkit) (what AI was used, what it contributed, how much humans shaped it, and who is accountable):
 
-> **AI system:** Claude, a large language model by Anthropic, used as an assistant with access to the repository files (_month year_).
-> **Human contribution:** _(the originals, the concept, the rules, review and approval of every commit)_.
-> **AI contribution:** _(e.g. designing and coding the website and its tools; translating the website; writing the docs)_.
+> **AI system:** Claude, a large language model by Anthropic, used as an assistant with access to the repository files (November 2026).
+> **Human contribution:** the story and the heroes (Deovandski and his mother), the reference picture, the direction (landscape only, "fart green", a character select with idle and action animations, gimmick games like Rayman Raving Rabbids), and review of the work.
+> **AI contribution:** designing and coding the Godot game; drawing the hero puppets, effects and icons as SVG; animating them; synthesizing the sound effects; designing and coding the website and its tools; writing the docs.
 > **Human modification:** Deovandski reviews and requests changes.
 > **Accountability:** Deovandski Skibinski Junior.
 
@@ -22,9 +24,15 @@ Modeled on the questions in IBM's [AI Attribution Toolkit](https://www.research.
 
 | Path | Where it comes from | What the AI did |
 |---|---|---|
-| [src/](src) | _(the author's content and design choices)_ | Designed and coded the layout, components, pages, the Settings menu (Language, Text size) and the styles. The site's own interface text is AI-written. |
-| [tools/](tools) | `i18n.ts` is a TypeScript port of [HusbandOutWorld's](https://github.com/Deovandski/HusbandOutWorld) `tools/i18n.py`. | Written by the AI. |
-| [public/icons/](public/icons) | Placeholders rendered from `public/icon.svg`. | Converted to app icons by the AI. Replace them with the project's own. |
+| [legacy/](legacy) | The reference picture of the League, given by Deovandski. | Nothing: kept exactly as it came. |
+| [game/](game) | Deovandski's and his mother's story and heroes; the reference picture. `router.gd`, `screen.gd`, the test runner and `audio.gd` are adapted from [gassy-donkey](https://github.com/Deovandski/gassy-donkey). | Designed and coded by the AI: the screens, the puppet system, the animations and effects, the "fart green" theme, the tests. |
+| [game/data/heroes.json](game/data/heroes.json) | Names, secret identities, colours and the sound words "AARGH! AUGH! BARF!", "BRAAAP! BURP! URP! STINKY!", "BOOM!" and "PEW! STINK-O! SCRUFFY! GAM-PET!" come from the reference picture. | The AI wrote the power and info lines (what each Portuguese name means, and what the picture shows) and placeholder words for Bufa, Chulé and Suvaco. |
+| [game/art/](game/art), [tools/make_art.py](tools/make_art.py) | The reference picture. | **Drawn by the AI** as SVG code: every hero puppet part, the clouds, stink lines, bean emblem and app icons. |
+| [game/audio/](game/audio), [tools/make_audio.py](tools/make_audio.py) | | **Synthesized by the AI** from waves and noise. |
+| [game/fonts/](game/fonts) | Comic Relief (SIL Open Font License), unaltered. | Nothing. |
+| [src/](src) | The story note and the heroes (from `game/data/`). | Designed and coded the layout, components, pages, the Settings menu (Language, Text size) and the styles. The site's own interface text is AI-written. |
+| [tools/](tools) | `i18n.ts` is a TypeScript port of [HusbandOutWorld's](https://github.com/Deovandski/HusbandOutWorld) `tools/i18n.py`. `web_postexport.py` comes from [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) by way of gassy-donkey. | Written by the AI. |
+| [public/icons/](public/icons) | Rendered from `public/icon.svg` (the bean emblem). | Drawn and rendered by the AI. |
 | [content/i18n](content/i18n) | The website's English. | **Translated by the AI**, segment by segment. Name spellings in each `glossary.json` follow the author's rule (by sound, never translated) and match HusbandOutWorld's. |
 | [.github/](.github) | The workflows of Deovandski's other repositories. | Written by the AI. |
 | [README.md](README.md), [CLAUDE.md](CLAUDE.md), [docs/](docs), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), this page | Patterns from Deovandski's other repositories. | Written by the AI, from [Deovandski-repo-template](https://github.com/Deovandski/Deovandski-repo-template). |

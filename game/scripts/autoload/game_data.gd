@@ -1,0 +1,43 @@
+extends Node
+## Reads the game's data files once (game/data/*.json). Data, not code: heroes, their rigs and the credits.
+
+var heroes: Array = []
+var team: Dictionary = {}
+var rigs: Dictionary = {}
+var credits: Dictionary = {}
+## The hero picked on the character select screen (an id from heroes.json).
+var chosen := ""
+
+
+func _ready() -> void:
+	team = load_json("res://data/heroes.json")
+	heroes = team.get("heroes", [])
+	rigs = load_json("res://data/rigs.json")
+	credits = load_json("res://data/credits.json")
+
+
+static func load_json(path: String) -> Dictionary:
+	var text := FileAccess.get_file_as_string(path)
+	var parsed = JSON.parse_string(text)
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("GameData: can't read %s" % path)
+		return {}
+	return parsed
+
+
+func hero(id: String) -> Dictionary:
+	for h in heroes:
+		if h["id"] == id:
+			return h
+	return {}
+
+
+func hero_index(id: String) -> int:
+	for i in heroes.size():
+		if heroes[i]["id"] == id:
+			return i
+	return -1
+
+
+func rig(id: String) -> Dictionary:
+	return rigs.get("heroes", {}).get(id, {})

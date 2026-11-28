@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="640" viewBox="0 0 400 640">
+  <path d="M182,190 C178.8,195.1 181.3,200.7 181,206 C180.7,211.3 176.8,216.7 180,222 C183.2,227.3 193.3,238 200,238 C206.7,238 216.8,227.3 220,222 C223.2,216.7 219.3,211.3 219,206 C218.7,200.7 221.2,195.1 218,190 C214.8,184.9 206,175.6 200,175.6 C194,175.6 185.2,184.9 182,190 Z" fill="#3f7fe0" stroke="#1b2410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M200,54 C214.6,54 236.2,57.5 246,68 C255.8,78.5 260.1,102.3 262,120 C263.9,137.7 267.8,166.7 258,180 C248.2,193.3 218.4,204 200,204 C181.6,204 151.8,193.3 142,180 C132.2,166.7 136.1,137.7 138,120 C139.9,102.3 144.2,78.5 154,68 C163.8,57.5 185.4,54 200,54 Z" fill="#3f7fe0" stroke="#1b2410" stroke-width="5" stroke-linejoin="round" />
+  <path d="M150,132 C162.8,126.1 237.2,126.1 250,132 C262.8,137.9 249.2,167.5 246,176 C242.8,184.5 232.1,192.5 226,196 C219.9,199.5 206.9,202 200,202 C193.1,202 180.1,199.5 174,196 C167.9,192.5 157.2,184.5 154,176 C150.8,167.5 137.2,137.9 150,132 Z" fill="#f4c59e" stroke="#1b2410" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M172,150 C180,145.7 220,145.7 228,150 C236,154.3 235.7,173.5 232,182 C228.3,190.5 208.5,214 200,214 C191.5,214 171.7,190.5 168,182 C164.3,173.5 164,154.3 172,150 Z" fill="#7a1f22" stroke="#1b2410" stroke-width="4.5" stroke-linejoin="round" />
+  <ellipse cx="200" cy="198" rx="16" ry="8" fill="#e0566b" stroke="#1b2410" stroke-width="0"/>
+  <path d="M178,152 L222,152 L218,160 L182,160 Z" fill="#fffdf4"/>
+  <ellipse cx="178" cy="112" rx="15" ry="9" fill="#fffdf4" stroke="#1b2410" stroke-width="4"/>
+  <ellipse cx="222" cy="112" rx="15" ry="9" fill="#fffdf4" stroke="#1b2410" stroke-width="4"/>
+  <path d="M160,96 L190,106" fill="none" stroke="#1b2410" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M240,96 L210,106" fill="none" stroke="#1b2410" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

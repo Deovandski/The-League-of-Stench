@@ -1,41 +1,100 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import { REPO_URL, SITE_DESCRIPTION, SITE_NAME, url } from '../lib/site';
+import { credits, heroes, PLAY_URL, REPO_URL, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
+import reference from '../../legacy/photo_2026-11-15_12-30-11.jpg';
+
+// Each hero's puppet, all parts in one picture (drawn by tools/make_art.py; the game uses the same parts).
+const portraits = import.meta.glob<ImageMetadata>('../../game/art/heroes/*/portrait.svg', { eager: true, import: 'default' });
+const portrait = (id: string) => portraits[`../../game/art/heroes/${id}/portrait.svg`];
 ---
 <Base title={SITE_NAME} description={SITE_DESCRIPTION}>
-  <div class="hero">
-    <span class="badge">A short label</span>
-    <h1><span translate="no">{SITE_NAME}</span>
-      <span class="sub">What it is, in one line</span>
-    </h1>
-    <p class="lead">A paragraph that tells a visitor what this is and why it exists.</p>
-    <div class="actions">
-      <a class="btn" href={REPO_URL}>Source on GitHub</a>
-      <a class="btn ghost" href={url('notes/')}>Read the notes</a>
+  <div class="hero los-hero">
+    <div>
+      <span class="badge">Early build · the gimmick games are coming</span>
+      <h1><span translate="no">{SITE_NAME}</span>
+        <span class="sub">{credits.tagline}</span>
+      </h1>
+      <p class="lead">Meet Super Bufa, Super Chulé, Super Suvaco, Super Bafo, Super Arroto, Super Ramela and their skunk mascot Fifi. Pick your stinker and watch them do their thing. It plays right here in the browser (turn your phone sideways) and can be installed as an app.</p>
+      <div class="actions">
+        <a class="btn los-play" href={PLAY_URL} data-lang-keep>Play</a>
+        <a class="btn ghost" href="#story">The story</a>
+      </div>
+    </div>
+    <div class="los-hero-art" aria-hidden="true">
+      {heroes.slice(0, 4).map((h) => <img src={portrait(h.id).src} alt="" width="200" height="320" data-no-zoom />)}
     </div>
   </div>
 
-  <section id="about">
-    <h2>About</h2>
-    <p class="lede">Replace this with the project's own content. Every heading, paragraph, list item, button and alt text becomes a translation segment; mark anything that must stay as it is with <code>translate="no"</code>.</p>
-    <p><button class="btn small" id="demo" type="button">Press me</button> <span id="demo-out" aria-live="polite"></span></p>
+  <section id="story">
+    <h2>The story</h2>
+    <blockquote class="los-quote">
+      <p>“{credits.story}”</p>
+      <p class="los-sig">— {credits.signature}</p>
+    </blockquote>
+    <p class="lede">In Portuguese the team is <span lang="pt" translate="no">{credits.original_name}</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.</p>
+  </section>
+
+  <section id="heroes">
+    <h2>The heroes</h2>
+    <ul class="los-heroes">
+      {heroes.map((h) => (
+        <li style={`--hero: ${h.color}`}>
+          <img src={portrait(h.id).src} alt={`${h.name} (${h.identity}), drawn as a cartoon puppet.`} width="200" height="320" loading="lazy" />
+          <h3><span translate="no">{h.name}</span> <small translate="no">({h.identity})</small></h3>
+          <p class="los-power">{h.power}</p>
+          <p>{h.meaning} {h.info}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="reference">
+    <h2>The reference picture</h2>
+    <p class="lede">The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.</p>
+    <Image class="los-ref" src={reference} alt="The League of Stench (A Liga da Inhaca) in a row: Super Bufa, Super Chulé, Super Suvaco, Super Bafo, Super Arroto, Super Ramela and the skunk mascot Fifi, with green stink clouds and sound words." width={1280} data-date="2026-11-15" />
+  </section>
+
+  <section id="credits">
+    <h2>Credits</h2>
+    <ul class="los-credits">
+      {credits.credits.map((c) => <li><strong>{c.role}:</strong> {c.who}</li>)}
+    </ul>
+    <p class="lede">Source code on <a href={REPO_URL}>GitHub</a>.</p>
   </section>
 
   <section id="privacy">
     <h2>Privacy</h2>
-    <p class="lede">This website has no cookies, no analytics and no ads. It's hosted on GitHub Pages, so <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href={`${REPO_URL}/issues`}>GitHub issues</a>.</p>
-    <p class="lede">Your Language and Text size choices are saved in this browser only, so the site remembers them next time. They never leave your device.</p>
-    <p class="lede">To open without a connection, the site saves copies of the pages you visit, with their styles and scripts, in your browser's storage. Images are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.</p>
+    <p class="lede">This website and the game have no cookies, no analytics, no ads and no accounts. The site is hosted on GitHub Pages, so <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href={`${REPO_URL}/issues`}>GitHub issues</a>.</p>
+    <p class="lede">The game saves nothing about you. Your Language and Text size choices on this website are saved in this browser only, so the site remembers them next time. They never leave your device.</p>
+    <p class="lede">To open without a connection, the site and the game save copies of their pages and files in your browser's storage. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.</p>
+    <p class="lede">The Stats for nerds page (Settings › DEBUG) shows what your browser tells the page about itself, such as your browser, screen, connection and page timings. It only shows this to you: nothing is saved and nothing is sent anywhere.</p>
   </section>
-
-  <Fragment slot="ui-strings">
-    <span data-k="demo-done">Pressed. This sentence came from the page, so it is translated too.</span>
-  </Fragment>
 </Base>
 
-<script>
-  // Example of script text from #ui-strings. Delete it with the demo button.
-  import { t } from '../scripts/i18n.ts';
-  const out = document.querySelector('#demo-out');
-  document.querySelector('#demo')?.addEventListener('click', () => { if (out) out.textContent = t('demo-done'); });
-</script>
+<style>
+  .los-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; overflow: hidden; }
+  .los-hero h1 { font-family: var(--comic); color: var(--lime); text-transform: uppercase; -webkit-text-stroke: 2px var(--on-lime); text-shadow: 0 5px 0 rgba(0, 0, 0, .45); }
+  .los-hero h1 .sub { -webkit-text-stroke: 0; text-transform: none; text-shadow: none; color: var(--toxic); font-family: var(--sans); }
+  .los-play { font-size: calc(22px * var(--scale)); padding: 14px 40px; }
+  .los-hero-art { display: flex; justify-content: center; align-items: flex-end; }
+  .los-hero-art img { width: 25%; height: auto; margin: 0 -3%; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .35)); }
+  .los-quote { margin: 0 0 20px; max-width: 46rem; padding: 22px 28px; border-radius: var(--radius); background: var(--paper-2); border: 4px solid var(--on-lime); box-shadow: 0 6px 0 rgba(0, 0, 0, .2); }
+  .los-quote p:first-child { margin: 0; font: 700 calc(22px * var(--scale))/1.45 var(--comic); }
+  .los-quote .los-sig { margin-top: 10px; text-align: end; color: var(--ink-soft); font-weight: 700; }
+  .los-heroes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 18px; }
+  .los-heroes li { background: var(--paper-2); border: 4px solid var(--on-lime); border-radius: var(--radius); padding: 14px 18px 18px; border-top: 12px solid var(--hero); }
+  .los-heroes img { display: block; width: 60%; height: auto; margin: 0 auto 6px; background: radial-gradient(ellipse at 50% 92%, rgba(0, 0, 0, .18) 0 18%, transparent 19%); }
+  .los-heroes h3 { margin: 0; font: 700 calc(22px * var(--scale)) var(--comic); }
+  .los-heroes h3 small { font-size: .7em; color: var(--ink-soft); }
+  .los-power { margin: 2px 0 6px; font-weight: 700; color: var(--accent); }
+  .los-heroes p { margin: 0 0 4px; }
+  .los-ref { width: 100%; height: auto; border-radius: var(--radius); border: 4px solid var(--on-lime); display: block; }
+  .los-credits { padding-inline-start: 1.2em; max-width: 46rem; }
+  @media (max-width: 760px) {
+    .los-hero { grid-template-columns: 1fr; }
+    .los-hero-art { order: -1; }
+    .los-hero-art img { width: 22%; }
+  }
+</style>

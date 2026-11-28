@@ -1,8 +1,35 @@
-# REPO-NAME
+# Instructions for Claude agents
 
-<!-- One paragraph: what this repository is, and anything that must never change (originals, legacy code, store identities). -->
+This repo is **The League of Stench** (*A Liga da Inhaca*): a goofball superhero story Deovandski and his mother made up when he was a kid, brought to life as a gimmick-based game, in the spirit of Rayman Raving Rabbids. The heroes' superpowers are bad smells. Deovandski Skibinski Junior is the technical architect; agents work under his direction. The goal is that the game itself is 100% AI-made, from his and his mother's ideas. He has allowed direct commits to `main` for now.
 
-The website is **Astro + TypeScript**, built for small and big repos alike; the reasons are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). English is written in `src/`; translations are added after the build.
+Three parts:
+- `legacy/`: the originals (the reference picture of the League). **Never edited.**
+- `game/`: one Godot 4.7 project (GDScript). **Landscape only.** Main menu → character select (every hero idles; tap one and they do their move while their info card shows) → Play → the gimmick games (`scenes/gimmick.tscn`, a placeholder until they're designed with Deo).
+- The website: **Astro + TypeScript** from Deovandski-repo-template (`src/`, `content/i18n/`, `tools/*.ts`); the reasons are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). English is written in `src/`; translations are added after the build. The game is exported into `_site/play/` after the site build, once for every language.
+
+## The game
+- **Style:** cartoony, not pixel art, matching the reference picture (`legacy/photo_2026-11-15_12-30-11.jpg`): thick dark outlines, flat bright colours, green stink clouds, comic sound words. The UI is "fart green" (`game/scripts/ui/ui_theme.gd`, repeated in `src/styles/site.css`: change both).
+- **Puppets, not sprite sheets:** `tools/make_art.py` draws each hero as SVG parts on one 400 × 640 canvas (feet at y = 620): body, head, action head, and a cape, arms or tail where they move. It writes the pivots to `game/data/rigs.json` (generated: re-run the script, don't edit). `game/scripts/hero/hero_puppet.gd` builds and animates them (idle, and the action with clouds, sound and a word). A hand-made SVG with the same name and canvas replaces any part. See [docs/ART.md](docs/ART.md).
+- **Data, not code:** heroes (names, identities, powers, info, words, sounds, colours) are in `game/data/heroes.json`; the name, story note and credits in `game/data/credits.json`. The website reads both (`src/lib/site.ts`), and `tools/web_postexport.py` reads the credits.
+- **Never invent lore.** Names, identities and looks come from the reference picture; the info lines only say what each Portuguese name means and what the picture shows. Story, personalities and backstory come from Deo (and his mother). Hero names stay in Portuguese.
+- **Touch first, keyboard too:** everything works by tapping, and with arrows/Enter/Esc or a controller.
+- **Never commit secrets:** keystores, `export_credentials.cfg`, passwords, `.env`.
+- Keep the story note ("a goofball story my mother and I made up…") on the main menu, The Story screen and the website.
+- Record game ideas and decisions in [docs/DESIGN.md](docs/DESIGN.md), with **why**.
+
+## Game commands
+```
+godot --headless --path game --import                         # first run / after adding assets
+godot --headless --path game -- --scene=tests                 # tests (must pass)
+godot --path game -- --scene=character_select --param=hero:bafo --screenshot=shot.png --frames=75
+                                                               # a picture of a screen (needs a display; xvfb-run on a server)
+npm run build && mkdir -p _site/play && godot --headless --path game --export-release "Web" ../_site/play/index.html && python3 tools/web_postexport.py _site/play
+python3 tools/make_art.py && python3 tools/make_audio.py      # after changing the puppets or the sounds
+```
+More in [docs/BUILDING.md](docs/BUILDING.md). CI: `.github/workflows/ci.yml` (site checks, game tests), `pages.yml` (site + game + Pages).
+
+## Game style
+GDScript with tabs, typed variables where practical, `snake_case` files and functions, one responsibility per script. Plain, short docs.
 
 ## Rules
 - **Originals stay untouched.** Keep the author's source material (story text, art, old code, design files) exactly as it is, in its own folder (`Legacy/`, `legacy/`, …). Display fixes happen in the build, never in the originals.
@@ -80,7 +107,7 @@ The website is also published at `/zh/`, `/ja/`, `/pt/`, `/es/`, `/ar/`, `/ko/`,
 - `npm run dev` shows English only, live. Translated pages exist only after `npm run build`.
 
 ## Website settings
-The gear (top right, `src/components/Gear.astro`) opens Settings (`src/components/SettingsDialog.astro`): Language, "Want a language added?" and Text size, as on husbandoutworld.com, then **App**: the Install app button (`src/components/reusable/InstallApp.astro`, from Deovandski/Deovandski, #17). It shows only when the browser can install the site; otherwise it says how (links opened inside WhatsApp, Instagram or Gmail can't install), and inside the installed app it says so. It saves nothing. Last comes **Stats for nerds**: a black DEBUG button (green text) that opens `/debug/` (see below). The × at the top right closes the dialog (there is no Done button), and so does Esc. `src/scripts/settings.ts` saves the choices in `localStorage` under `REPO-NAME-site` (`lang`, `size`); the inline script in `Base.astro` applies them before the page paints. Text size scales every font size through `--scale` (17px = 1). Add more settings (theme, a Vraki mode, …) to the same dialog and the same storage key, and list them in PRIVACY.md.
+The gear (top right, `src/components/Gear.astro`) opens Settings (`src/components/SettingsDialog.astro`): Language, "Want a language added?" and Text size, as on husbandoutworld.com, then **App**: the Install app button (`src/components/reusable/InstallApp.astro`, from Deovandski/Deovandski, #17). It shows only when the browser can install the site; otherwise it says how (links opened inside WhatsApp, Instagram or Gmail can't install), and inside the installed app it says so. It saves nothing. Last comes **Stats for nerds**: a black DEBUG button (green text) that opens `/debug/` (see below). The × at the top right closes the dialog (there is no Done button), and so does Esc. `src/scripts/settings.ts` saves the choices in `localStorage` under `The-League-of-Stench-site` (`lang`, `size`); the inline script in `Base.astro` applies them before the page paints. Text size scales every font size through `--scale` (17px = 1). Add more settings (theme, a Vraki mode, …) to the same dialog and the same storage key, and list them in PRIVACY.md.
 
 ## Stats for nerds (/debug/)
 `src/pages/debug.astro` (#19): the header and footer stay, the page turns black, and a terminal (`src/components/reusable/TerminalScreen.astro`) types out, fast and one character at a time, green with amber section headings: **Code** (repository, build, branch, commit, pull request, workflow run, tool versions), **Site** (pages, files and size, languages, settings, offline worker), **Runtime** (browser, CPU, memory, storage, cookies, screen, GPU, battery, time zone, live clock, uptime and frame rate), **Network** (connection, protocol, CDN headers, ping), **Performance** (page timings, paints, layout shift) and **Languages** (every language, % translated, pages indexed).
@@ -90,4 +117,4 @@ The gear (top right, `src/components/Gear.astro`) opens Settings (`src/component
 - **Not indexed:** `<Base noindex>` adds `<meta name="robots" content="noindex, nofollow">`, and `tools/llms.ts` leaves noindex pages out of `sitemap.xml` and `llms.txt`. The terminal is `translate="no"` (it's machine output); the page's title and description are translated.
 
 ## Building and deploying
-`npm ci`, `npm run check`, `npm run build` (Astro, then `tools/prune-originals.ts`, `tools/i18n.ts build`, `tools/llms.ts` and `tools/stats.ts`). The Website workflow runs the build on every push to `main` and deploys `_site/` to GitHub Pages (Settings › Pages › Source = GitHub Actions). If `site.config.json` still has the `REPO-NAME` placeholder (the template repo itself, or a repo that skipped `npm run init`), the workflow runs `npm run init` with the real repo name in its build copy first, so the live site's CSS and links match where Pages serves it. **Site size:** GitHub Pages warns past 1 GB and may refuse the deploy. Astro copies the full-size original of every imported picture into `dist/_astro/`, even when pages only show resized copies, so `tools/prune-originals.ts` runs right after `astro build` (before `tools/i18n.ts` copies `dist/` into `_site/`) and deletes every picture there that no built file mentions. The originals in `src/` and `public/` are never touched. The Website workflow prints the deployed size on every run and warns past 800 MB; if a repo gets close, look for big files in `public/` (served as-is, never resized) and remember that every page is copied once per language. **Actions:** keep every workflow action on its current major release (all run on Node 24 now); GitHub retires old Node versions and warns first. Astro and TypeScript upgrades go in their own PR; run all three steps and look at the pages.
+`npm ci`, `npm run check`, `npm run build` (Astro, then `tools/prune-originals.ts`, `tools/i18n.ts build`, `tools/llms.ts` and `tools/stats.ts`). The Website workflow runs the build on every push to `main` and deploys `_site/` to GitHub Pages (Settings › Pages › Source = GitHub Actions). It also exports the Godot game into `_site/play/` (see "The game" above). **Site size:** GitHub Pages warns past 1 GB and may refuse the deploy. Astro copies the full-size original of every imported picture into `dist/_astro/`, even when pages only show resized copies, so `tools/prune-originals.ts` runs right after `astro build` (before `tools/i18n.ts` copies `dist/` into `_site/`) and deletes every picture there that no built file mentions. The originals in `src/` and `public/` are never touched. The Website workflow prints the deployed size on every run and warns past 800 MB; if a repo gets close, look for big files in `public/` (served as-is, never resized) and remember that every page is copied once per language. **Actions:** keep every workflow action on its current major release (all run on Node 24 now); GitHub retires old Node versions and warns first. Astro and TypeScript upgrades go in their own PR; run all three steps and look at the pages.

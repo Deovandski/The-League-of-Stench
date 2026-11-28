@@ -1,6 +1,8 @@
 name: Website
 
-# Builds the site (Astro, then a translated copy per language from content/i18n/) and deploys it to GitHub Pages.
+# Builds the site (Astro, then a translated copy per language from content/i18n/), exports the Godot game into
+# _site/play/ as an installable app (PWA), finishes it with tools/web_postexport.py, and deploys _site/ to GitHub Pages.
+# The game is built once and shared by every language (play/). Adapted from Deovandski/gassy-donkey.
 # One-time setup: repo Settings > Pages > Build and deployment > Source = "GitHub Actions".
 on:
   push:
@@ -15,6 +17,9 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+
+env:
+  GODOT_VERSION: "4.7.2"
 
 jobs:
   deploy:
@@ -31,18 +36,53 @@ jobs:
           cache: npm
 
       - name: Build the site in every language
-        env:
-          REPO_NAME: ${{ github.event.repository.name }}
         run: |
           npm ci
-          # The template repo itself (or a new repo that hasn't run `npm run init` yet) still says REPO-NAME, so its
-          # CSS, links and GitHub links would point at /REPO-NAME/ and the live site would load unstyled. Fill in the
-          # real name here, in the build copy only; nothing is committed. init also re-keys the translations.
-          if grep -q '"/REPO-NAME"' site.config.json; then
-            echo "::notice::site.config.json still has the REPO-NAME placeholder; building as $REPO_NAME."
-            npm run init -- "$REPO_NAME"
-          fi
           npm run build
+
+      - name: Cache Godot and web templates
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-${{ env.GODOT_VERSION }}-web-v1
+
+      - name: Download Godot and web templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q /tmp/templates.tpz 'templates/web_*' 'templates/version.txt' -d /tmp/t
+          mv /tmp/t/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          rm -f /tmp/godot.zip /tmp/templates.tpz
+
+      - name: Import the game
+        run: ~/godot/godot --headless --path game --import
+
+      - name: Game tests
+        run: ~/godot/godot --headless --path game -- --scene=tests
+
+      - name: Export the game (installable app at /play/)
+        run: |
+          mkdir -p _site/play
+          ~/godot/godot --headless --path game --export-release "Web" ../_site/play/index.html
+          python3 tools/web_postexport.py _site/play
+          for f in index.html index.wasm index.pck index.manifest.json index.service.worker.js \
+                   index.offline.html index.144x144.png index.180x180.png index.512x512.png; do
+            test -f "_site/play/$f" || { echo "::error::missing _site/play/$f"; exit 1; }
+          done
+          grep -q "League of Stench: network first" _site/play/index.service.worker.js || { echo "::error::the game's worker isn't network first"; exit 1; }
+          grep -q 'src="index.js?v=' _site/play/index.html || { echo "::error::index.js isn't versioned"; exit 1; }
+
+      - name: Stats for nerds again, with the game (_site/stats.json, read by /debug/)
+        run: node tools/stats.ts
 
       - name: Site size
         # GitHub Pages warns past 1 GB and may refuse the deploy. tools/prune-originals.ts keeps unused picture

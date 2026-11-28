@@ -2,9 +2,9 @@
 
 ## The website
 
-The website at https://deovandski.github.io/REPO-NAME/ has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) sees your IP address when it sends you the page.
+The website at https://deovandski.github.io/The-League-of-Stench/ has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so [GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) sees your IP address when it sends you the page.
 
-The Settings menu (the gear, top right) saves your Language and Text size choices in your browser's local storage, under the key `REPO-NAME-site`, so they are remembered next time. They never leave your device; clearing the site's data removes them.
+The Settings menu (the gear, top right) saves your Language and Text size choices in your browser's local storage, under the key `The-League-of-Stench-site`, so they are remembered next time. They never leave your device; clearing the site's data removes them.
 
 **Offline copies.** So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser's Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.
 
@@ -12,8 +12,10 @@ The Settings menu (the gear, top right) saves your Language and Text size choice
 
 The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the English original and say so in a banner at the top.
 
-<!-- If the project also ships an app, add a section for it: what it stores, where, and what it sends (if anything). -->
+## The game
 
-Questions: open an [issue](https://github.com/Deovandski/REPO-NAME/issues).
+The game (at `/play/`, or installed as an app) saves nothing about you and sends nothing anywhere: no account, no save file, no analytics, no ads. The hero you pick is only remembered while the game is open. To work offline, the game's own service worker saves a copy of the game's files (the page, the engine and the game data) in your browser's Cache Storage after your first visit. The copies stay on your device; clearing the site's data removes them.
+
+Questions: open an [issue](https://github.com/Deovandski/The-League-of-Stench/issues).
 
 Copyright (c) 2026, Deovandski Skibinski Junior.

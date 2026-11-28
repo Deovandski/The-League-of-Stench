@@ -1,0 +1,84 @@
+{
+  "_about": "The League's heroes, in the order of the reference picture (legacy/photo_2026-11-15_12-30-11.jpg). Names, secret identities, colours and the sound words in quotes come from that picture. The info lines only say what each name means and what the picture shows: Deo and his mother write the real story. 'words' pop up when a hero does their move; 'sound' is game/audio/sfx/<sound>.wav. Names are kept in Portuguese (names are written by sound, never translated).",
+  "team_name": "The League of Stench",
+  "team_name_original": "A Liga da Inhaca",
+  "heroes": [
+    {
+      "id": "bufa",
+      "name": "Super Bufa",
+      "identity": "Raul",
+      "power": "The silent-but-deadly fart",
+      "meaning": "\"Bufa\" is Brazilian Portuguese for a quiet, smelly fart.",
+      "info": "All in green, from his hood to his boots, with a green cloud trailing behind him wherever he goes.",
+      "words": ["PFFFT!", "FSSSS!"],
+      "sound": "bufa",
+      "color": "#4cb848"
+    },
+    {
+      "id": "chule",
+      "name": "Super Chulé",
+      "identity": "Jorge",
+      "power": "Foot odor",
+      "meaning": "\"Chulé\" is the smell of sweaty feet.",
+      "info": "Tall, skinny and tired-looking, in a tattered yellow suit. His giant boots glow green with stink.",
+      "words": ["WHIFF!", "PEE-YEW!"],
+      "sound": "chule",
+      "color": "#f2be42"
+    },
+    {
+      "id": "suvaco",
+      "name": "Super Suvaco",
+      "identity": "Beto",
+      "power": "Armpit stink",
+      "meaning": "\"Suvaco\" means armpit.",
+      "info": "The muscle of the League, in a purple singlet. Every flex lets a green cloud out of both armpits.",
+      "words": ["FLEX!", "HNNGH!"],
+      "sound": "suvaco",
+      "color": "#8e4fc6"
+    },
+    {
+      "id": "bafo",
+      "name": "Super Bafo",
+      "identity": "Carlos",
+      "power": "Bad breath",
+      "meaning": "\"Bafo\" means bad breath.",
+      "info": "Blue suit, blue hood, hands on his hips. When he shouts, you can see it.",
+      "words": ["AARGH!", "AUGH!", "BARF!"],
+      "sound": "bafo",
+      "color": "#3f7fe0"
+    },
+    {
+      "id": "arroto",
+      "name": "Super Arroto",
+      "identity": "Clara",
+      "power": "The burp",
+      "meaning": "\"Arroto\" means burp.",
+      "info": "Pink suit, red cape, long red hair and a soda bottle on her chest.",
+      "words": ["BRAAAP!", "BURP!", "URP!", "STINKY!"],
+      "sound": "arroto",
+      "color": "#f28fb0"
+    },
+    {
+      "id": "ramela",
+      "name": "Super Ramela",
+      "identity": "Afonso",
+      "power": "Eye crust",
+      "meaning": "\"Ramela\" is the crust you rub out of your eyes in the morning.",
+      "info": "Orange suit, yellow cape, always half asleep and rubbing his eyes.",
+      "words": ["BOOM!"],
+      "sound": "ramela",
+      "color": "#f39a2e"
+    },
+    {
+      "id": "fifi",
+      "name": "Fifi",
+      "identity": "Mascote Gambá",
+      "power": "The League's skunk mascot",
+      "meaning": "\"Mascote Gambá\" means skunk mascot.",
+      "info": "A scruffy little skunk in a red cape.",
+      "words": ["PEW!", "STINK-O!", "SCRUFFY!", "GAM-PET!"],
+      "sound": "fifi",
+      "color": "#2c2b31"
+    }
+  ]
+}

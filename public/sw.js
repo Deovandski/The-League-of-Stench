@@ -20,9 +20,10 @@
 //
 // Change VERSION to throw away everything saved and start over (do it whenever this file's rules change).
 // v2: pages and unhashed files are fetched with no-cache; only hashed _astro/ files are saved first.
-const VERSION = 'v2';
+// v3: hands off play/, the game, which has its own worker.
+const VERSION = 'v3';
 const SCOPE = new URL(self.registration.scope);
-const PREFIX = `site${SCOPE.pathname}`;         // "site/REPO-NAME/": one name per site on a shared origin
+const PREFIX = `site${SCOPE.pathname}`;         // "site/The-League-of-Stench/": one name per site on a shared origin
 const CACHE = `${PREFIX}${VERSION}`;
 const HOME = SCOPE.href;
 const EXTRA = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
@@ -32,7 +33,8 @@ const HASHED = new URL('_astro/', SCOPE).href;  // Astro's build files: a new na
 
 /** A request that skips the browser's own cache, so what gets saved is what the server has now. */
 const fresh = (href) => new Request(href, { cache: 'no-cache', credentials: 'same-origin' });
-const inScope = (url) => url.origin === SCOPE.origin && url.href.startsWith(SCOPE.href);
+const GAME = new URL('play/', SCOPE).href;      // the Godot game has its own worker (tools/web_postexport.py)
+const inScope = (url) => url.origin === SCOPE.origin && url.href.startsWith(SCOPE.href) && !url.href.startsWith(GAME);
 /** A page's address without #hash or ?query, so /notes/?x and /notes/#top share one saved copy. */
 const pageKey = (url) => url.origin + url.pathname;
 

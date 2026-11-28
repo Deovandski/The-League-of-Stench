@@ -1,4 +1,4 @@
-# Website builds (astro build -> dist/, tools/i18n.ts build -> _site/) and tooling
+# Website builds (astro build -> dist/, tools/i18n.ts build -> _site/, the Godot web export -> _site/play/) and tooling
 dist/
 _site/
 .astro/
@@ -21,3 +21,20 @@ Desktop.ini
 *.cer
 *.pem
 *.key
+
+# Godot: the editor cache (also holds export_credentials.cfg, keystore passwords), Android build template, build output
+.godot/
+**/.godot/
+game/android/
+.mono/
+build/
+*.apk
+*.aab
+*.idsig
+*.pck
+*.zip
+*.tpz
+*.p12
+*.keystore
+*.jks
+export_credentials.cfg

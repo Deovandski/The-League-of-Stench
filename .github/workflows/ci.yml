@@ -25,6 +25,32 @@ jobs:
       - name: Build the site in every language
         run: npm run build
 
+  game:
+    name: Game tests (Godot, headless)
+    runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: "4.7.2"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cache Godot
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-editor-v1
+      - name: Download Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot
+          curl -sSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+      - name: Import
+        run: ~/godot/godot --headless --path game --import
+      - name: Tests
+        run: ~/godot/godot --headless --path game -- --scene=tests
+
   translations:
     name: Translations (reports only, never blocks)
     runs-on: ubuntu-latest
@@ -39,21 +65,6 @@ jobs:
           npm ci
           npx astro build
           node tools/i18n.ts status | tee -a "$GITHUB_STEP_SUMMARY"
-
-  placeholders:
-    name: Template placeholders (reports only)
-    if: github.repository != 'Deovandski/Deovandski-repo-template'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Look for REPO-NAME left over from the template
-        shell: bash
-        run: |
-          left=$(git grep -l 'REPO-NAME' -- ':!README.md' || true)
-          if [ -n "$left" ]; then
-            echo "::warning::REPO-NAME is still in these files; see 'Starting a new repo' in README.md:"
-            echo "$left"
-          fi
 
   secrets:
     name: No secrets or signing keys

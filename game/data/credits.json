@@ -1,0 +1,19 @@
+{
+  "_about": "One source for the app's name, description, story note and credits. The game (main menu, The Story screen), the website (src/lib/site.ts) and tools/web_postexport.py (the play page) all read it.",
+  "name": "The League of Stench",
+  "short_name": "League of Stench",
+  "original_name": "A Liga da Inhaca",
+  "tagline": "A team of superheroes whose superpowers are bad smells.",
+  "story": "The League of Stench is a goofball story my mother and I made up, and laughed over, when I was a kid. This app is just me bringing it to life.",
+  "signature": "Deovandski",
+  "credits": [
+    { "role": "The story and the heroes", "who": "Deovandski and his mother" },
+    { "role": "Code, puppet art, animation and sound effects", "who": "Claude (Anthropic), directed by Deovandski" },
+    { "role": "Fonts", "who": "Comic Relief (SIL Open Font License)" },
+    { "role": "Engine", "who": "Godot Engine (MIT)" }
+  ],
+  "links": {
+    "source": "https://github.com/Deovandski/The-League-of-Stench",
+    "website": "https://deovandski.github.io/The-League-of-Stench/"
+  }
+}
