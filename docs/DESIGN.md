@@ -21,6 +21,10 @@ What the game is, where each idea came from, and why. Add a row to the ideas log
 - **Solo** play.
 - **Saved progress** in the browser's own storage, on the player's device.
 - **Music:** none for now. Deo will make songs with Suno.
+- **Everything proposed below was approved by Deo the same day** ("Agreed with all of it").
+
+### Why this game exists (Deo, 2026-11-29)
+Part of the point is to coach his mother and father on using AI, and for Deo to keep polishing his own skills. His mother used Gemini (Google) to help jog her memory and write up her notes; Deo uses Claude for the game development and to fill the gaps.
 
 ## From Deo's mother (2026-11-29)
 Her notes are kept unchanged in `legacy/2026-11-29_character_and_story_notes.txt`. The heroes' details are in `game/data/heroes.json`; the team, Mount Trashmore, the villains and the backup heroes in `game/data/lore.json`. Her four minigame ideas:
@@ -32,8 +36,8 @@ Her notes are kept unchanged in `legacy/2026-11-29_character_and_story_notes.txt
 | **Sleepy Flick Target Practice** | Super Ramela | Aim and flick eye-crust bombs to glue running villains to the ground before Super Ramela falls asleep. |
 | **Breath Freeze Tag** | Super Bafo | Use Super Bafo's breath cone to freeze villains in place while avoiding giant flying toothbrushes. |
 
-## Proposed (waiting for Deo's OK)
-Everything in this section is Claude's proposal, built from Deo's answers and his mother's notes. Nothing here is built until Deo says yes.
+## The plan (approved by Deo, 2026-11-29)
+Claude proposed everything in this section from Deo's answers and his mother's notes; Deo approved all of it.
 
 ### Suvaco's minigame: Flex Laser Gallery
 Capitão Fragrância's perfume drones and Doutor Sabonete's slippery bubbles drift across a hall of mirrors. Tap the left or right side of the screen to flex that arm and fire an armpit-stink laser from that side; hold both sides for a double flex. Lasers bounce off the mirrors for trick shots (mirrors make him laugh). Dodge the flying deodorant sticks and shower-head sprays: a hit makes him "fresh" and powerless for a few seconds (they're his kryptonite).
@@ -97,4 +101,4 @@ Each minigame gets a bot that can play it headless in the tests, like Gassy Donk
 | 2026-11-29 | Fifi as a power-up in every minigame | Kept | Deo said yes; her notes say Fifi's spray "amplifies everyone else's powers". |
 | 2026-11-29 | Backup heroes in the story only | Kept | Deo's choice. |
 | 2026-11-29 | Solo; saves in browser storage; no music until Deo's Suno songs | Kept | Deo's choice. |
-| 2026-11-29 | Flex Laser Gallery (Suvaco), Handstand Snack Guard (Fifi), Stink Run of 4, 1.5× home-turf bonus, boss design | Proposed | Claude's pitches from her notes. **Why: ask Deo** to approve or change. |
+| 2026-11-29 | Flex Laser Gallery (Suvaco), Handstand Snack Guard (Fifi), Stink Run of 4, 1.5× home-turf bonus, boss design, new art drawn from her descriptions | Kept | Claude's pitches from her notes; Deo approved them all. |

@@ -536,6 +536,89 @@ def bean_svg() -> str:
             f'{ell(100, 100, 92, 84, "#c9f27a", 8)}{bean(100, 100, 56, STINK, 7)}</svg>\n')
 
 
+def _svg(w: int, h: int, body: str) -> str:
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>\n'
+
+
+def ring_svg() -> str:
+    """Super Chulé's stink wave: a wobbly ring that grows out of his boots."""
+    pts = [(100 + 88 * math.cos(a) + 5 * math.sin(a * 7), 40 + 30 * math.sin(a) + 3 * math.cos(a * 9)) for a in [i * math.tau / 28 for i in range(28)]]
+    d = smooth(pts)
+    return _svg(200, 80, f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="14"/><path d="{d}" fill="none" stroke="{STINK}" stroke-width="8"/>')
+
+
+def beam_svg() -> str:
+    """Super Suvaco's armpit laser: a tapered beam, narrow at the armpit (left), wide at the end (right)."""
+    top = [(0, 26), (60, 20), (120, 16), (180, 10), (240, 6), (300, 2)]
+    bot = [(300, 58), (240, 54), (180, 50), (120, 44), (60, 40), (0, 34)]
+    outer = smooth(top + bot, tension=.6)
+    core = smooth([(0, 28), (150, 20), (300, 14), (300, 46), (150, 40), (0, 32)], tension=.6)
+    return _svg(300, 60, f'<path d="{outer}" fill="{STINK}" stroke="{INK}" stroke-width="4"/><path d="{core}" fill="#e6ff9e"/>')
+
+
+def cone_svg() -> str:
+    """Super Bafo's breath wave: a cone from his mouth (left point) spreading right, with wavy stink lines."""
+    cone = smooth([(4, 110), (120, 40), (230, 8), (316, 20), (300, 110), (316, 200), (230, 212), (120, 180)], tension=.7)
+    waves = "".join(f'<path d="M{x},{110 - h} Q{x + 14},110 {x},{110 + h}" fill="none" stroke="#e6ff9e" stroke-width="6" stroke-linecap="round" opacity=".9"/>'
+                    for x, h in [(90, 34), (160, 60), (230, 84)])
+    return _svg(320, 220, f'<path d="{cone}" fill="{STINK}" fill-opacity=".85" stroke="{INK}" stroke-width="5"/>{waves}')
+
+
+def bottle_svg() -> str:
+    """Super Arroto's soda bottle (grape soda, like her funny moment)."""
+    body = shape([(28, 18), (42, 18), (44, 46), (60, 70), (62, 148), (8, 148), (10, 70), (26, 46)], "#8e4fc6", 4.5, tension=.5)
+    shine = line([(18, 80), (18, 136)], 5, "#c79bf0")
+    label = f'<rect x="10" y="92" width="50" height="26" fill="#f28fb0" stroke="{INK}" stroke-width="3.5"/>'
+    cap = f'<rect x="24" y="6" width="22" height="14" rx="3" fill="#d83c3c" stroke="{INK}" stroke-width="4"/>'
+    return _svg(70, 160, body + shine + label + bean(35, 105, 9, STINK, 2.5) + cap)
+
+
+def crust_svg() -> str:
+    """One of Super Ramela's eye-crust bombs."""
+    return _svg(48, 48, shape([(24, 6), (38, 14), (42, 28), (32, 42), (16, 40), (6, 26), (12, 12)], "#c6d84a", 4, tension=.8)
+                + f'<circle cx="18" cy="18" r="5" fill="#eef59a"/>')
+
+
+def splat_svg() -> str:
+    """Sticky goo where an eye-crust bomb lands."""
+    pts = []
+    for i in range(16):
+        a = i * math.tau / 16
+        r = 70 if i % 2 == 0 else 40
+        pts.append((90 + r * math.cos(a), 60 + r * 0.6 * math.sin(a)))
+    return _svg(180, 120, shape(pts, "#c6d84a", 5, tension=.9) + ell(70, 50, 12, 7, "#eef59a", 0) + ell(112, 68, 8, 5, "#eef59a", 0))
+
+
+def drone_svg() -> str:
+    """One of Capitão Fragrância's perfume drones: a lilac perfume bottle with a pump bulb, a propeller and an angry face."""
+    rotor = line([(40, 14), (120, 14)], 8) + f'<rect x="76" y="14" width="8" height="16" fill="{INK}"/>'
+    bottle = shape([(56, 30), (104, 30), (122, 60), (122, 118), (100, 134), (60, 134), (38, 118), (38, 60)], "#c9a3f5", 5, tension=.6)
+    shine = line([(52, 66), (52, 108)], 6, "#efe3ff")
+    neck = f'<rect x="68" y="22" width="24" height="12" fill="#e8c94a" stroke="{INK}" stroke-width="4"/>'
+    bulb = limb((122, 74), (146, 66), 5, 4, "#e8c94a") + ell(150, 64, 12, 12, "#d63a8a", 4)
+    face = (line([(62, 76), (76, 84)], 5) + line([(98, 84), (112, 76)], 5) + f'<circle cx="72" cy="92" r="6" fill="{INK}"/><circle cx="102" cy="92" r="6" fill="{INK}"/>'
+            + line([(74, 116), (88, 110), (100, 116)], 5))
+    return _svg(170, 140, rotor + neck + bottle + shine + bulb + face)
+
+
+def skyline_svg() -> str:
+    """A city skyline at night, for the sky minigames."""
+    import random
+    rnd = random.Random(11)
+    out = []
+    x = 0
+    while x < 1280:
+        w = rnd.randint(60, 130)
+        h = rnd.randint(90, 250)
+        out.append(f'<rect x="{x}" y="{300 - h}" width="{w}" height="{h}" fill="#183010" stroke="{INK}" stroke-width="4"/>')
+        for wy in range(300 - h + 16, 290, 28):
+            for wx in range(x + 12, x + w - 16, 22):
+                if rnd.random() < 0.45:
+                    out.append(f'<rect x="{wx}" y="{wy}" width="10" height="14" fill="#c9f27a" opacity=".55"/>')
+        x += w + rnd.randint(0, 10)
+    return _svg(1280, 300, "".join(out))
+
+
 # ---------------------------------------------------------------------------------------------------------------
 def inner(svg_text: str) -> str:
     return svg_text.split(">", 1)[1].rsplit("</svg>", 1)[0]
@@ -562,6 +645,9 @@ def main() -> None:
     (fx / "cloud.svg").write_text(cloud_svg(), encoding="utf-8")
     (fx / "stink.svg").write_text(stink_svg(), encoding="utf-8")
     (fx / "bean.svg").write_text(bean_svg(), encoding="utf-8")
+    for name, fn in {"ring": ring_svg, "beam": beam_svg, "cone": cone_svg, "bottle": bottle_svg, "crust": crust_svg,
+                     "splat": splat_svg, "drone": drone_svg, "skyline": skyline_svg}.items():
+        (fx / f"{name}.svg").write_text(fn(), encoding="utf-8")
     rigs["_about"] = "Generated by tools/make_art.py: part order (back to front) and pivots on the 400x640 canvas. Re-run the script; don't edit."
     (ROOT / "game/data/rigs.json").write_text(json.dumps(rigs, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     make_icons()

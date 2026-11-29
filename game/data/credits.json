@@ -7,10 +7,26 @@
   "story": "The League of Stench is a goofball story my mother and I made up, and laughed over, when I was a kid. This app is just me bringing it to life.",
   "signature": "Deovandski",
   "credits": [
-    { "role": "The story and the heroes", "who": "Deovandski and his mother" },
-    { "role": "Code, puppet art, animation and sound effects", "who": "Claude (Anthropic), directed by Deovandski" },
-    { "role": "Fonts", "who": "Comic Relief (SIL Open Font License)" },
-    { "role": "Engine", "who": "Godot Engine (MIT)" }
+    {
+      "role": "The story and the heroes",
+      "who": "Deovandski and his mother"
+    },
+    {
+      "role": "Character and story notes",
+      "who": "Deovandski's mother, with help from Gemini (Google)"
+    },
+    {
+      "role": "Code, puppet art, animation and sound effects",
+      "who": "Claude (Anthropic), directed by Deovandski"
+    },
+    {
+      "role": "Fonts",
+      "who": "Comic Relief (SIL Open Font License)"
+    },
+    {
+      "role": "Engine",
+      "who": "Godot Engine (MIT)"
+    }
   ],
   "links": {
     "source": "https://github.com/Deovandski/The-League-of-Stench",

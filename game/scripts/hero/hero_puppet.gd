@@ -13,16 +13,25 @@ const STINK := preload("res://art/fx/stink.svg")
 const ANCHOR := Vector2(200, 620)
 const ACTION_EVERY := 2.4
 
-## How each hero moves when they do their thing (radians and pixels on the canvas).
+## How each hero moves when they do their thing (radians and pixels on the canvas). "style" is the effect,
+## from Deo's mother's notes: Bufa's cloud doubles as a jetpack, Chulé sends stink waves out of his boots,
+## Suvaco's flex fires armpit lasers, Bafo's breath is a freezing wave, Arroto gulps soda then burps,
+## Ramela flicks eye-crust bombs that splat into goo, and Fifi does a handstand and fires a rainbow-green spray.
 const MOVES := {
-	"bufa": {"lean": 0.10, "hop": 18, "clouds": 7, "scale": 1.0},
-	"chule": {"lean": -0.04, "hop": 40, "clouds": 6, "scale": 0.8},
-	"suvaco": {"lean": 0.0, "hop": 14, "clouds": 4, "scale": 0.85, "arms": 0.32},
-	"bafo": {"lean": -0.06, "head": -0.16, "hop": 10, "clouds": 7, "scale": 0.9},
-	"arroto": {"lean": -0.05, "head": -0.22, "hop": 16, "clouds": 6, "scale": 0.85},
-	"ramela": {"lean": 0.03, "hop": 20, "clouds": 5, "scale": 0.85, "flick": -0.7},
-	"fifi": {"lean": 0.08, "hop": 34, "clouds": 6, "scale": 0.7, "tail": 0.35},
+	"bufa": {"style": "jetpack", "lean": 0.06, "hop": 110, "clouds": 8, "scale": 0.9},
+	"chule": {"style": "rings", "lean": -0.04, "hop": 22, "clouds": 3, "scale": 0.6},
+	"suvaco": {"style": "beams", "lean": 0.0, "hop": 12, "clouds": 2, "scale": 0.6, "arms": 0.32},
+	"bafo": {"style": "cone", "lean": -0.06, "head": -0.16, "hop": 8, "clouds": 3, "scale": 0.7},
+	"arroto": {"style": "burp", "lean": -0.05, "head": -0.22, "hop": 16, "clouds": 6, "scale": 0.8},
+	"ramela": {"style": "crust", "lean": 0.03, "hop": 14, "clouds": 2, "scale": 0.6, "flick": -0.7},
+	"fifi": {"style": "spray", "lean": 0.0, "hop": 24, "clouds": 9, "scale": 0.65, "tail": 0.35, "center": 165},
 }
+const RING := preload("res://art/fx/ring.svg")
+const BEAM := preload("res://art/fx/beam.svg")
+const CONE := preload("res://art/fx/cone.svg")
+const BOTTLE := preload("res://art/fx/bottle.svg")
+const CRUST := preload("res://art/fx/crust.svg")
+const SPLAT := preload("res://art/fx/splat.svg")
 
 signal acted
 
@@ -46,6 +55,8 @@ var _squash := 0.0  # -1 crouch, +1 stretch
 var _act := 0.0     # 0..1: how far into the action pose
 var _hop := 0.0
 var _rub := 0.0
+var _spin := 0.0    # 0..1: Fifi's handstand (half a turn around her middle)
+var _bottle: Sprite2D
 var _until_action := 0.0
 var _until_puff := 0.0
 var _tween: Tween
@@ -80,6 +91,13 @@ func setup(id: String) -> HeroPuppet:
 	_fx = Node2D.new()
 	_fx.name = "fx"
 	add_child(_fx)
+	if id == "arroto":
+		# her soda bottle, held at her hip until she takes a gulp
+		_bottle = Sprite2D.new()
+		_bottle.texture = BOTTLE
+		_bottle.position = Vector2(46, -255)
+		_bottle.visible = false
+		_root.add_child(_bottle)
 	if id == "chule":
 		for x in [-30.0, 32.0]:
 			var line := Sprite2D.new()
@@ -120,8 +138,11 @@ func _process(delta: float) -> void:
 	var sx := 1.0 - 0.012 * breath - 0.09 * _squash
 	var sy := 1.0 + 0.018 * breath + 0.09 * _squash
 	_root.scale = Vector2(sx, sy)
-	_root.position = Vector2(0, -_hop)
-	_root.rotation = float(_moves.get("lean", 0.0)) * _act
+	# a half turn around the middle for Fifi's handstand: position = c - c.rotated(angle) keeps the middle still
+	var angle := PI * _spin
+	var c := Vector2(0, -float(_moves.get("center", 120)))
+	_root.position = Vector2(0, -_hop) + c - c.rotated(angle)
+	_root.rotation = float(_moves.get("lean", 0.0)) * _act + angle
 	if _pivots.has("head"):
 		_pivots["head"].rotation = 0.035 * sin(t * 1.5) + float(_moves.get("head", 0.0)) * _act
 	if _pivots.has("cape"):
@@ -156,20 +177,38 @@ func _process(delta: float) -> void:
 			_puff(1, 0.35, false)
 
 
-## The hero's move: crouch, pop up with the action face, gas, sound, a word; then back to idle.
+## The hero's move: crouch, pop up with the action face and their effect, sound, a word; then back to idle.
+## Arroto takes a gulp of soda first; Fifi flips into a handstand while crouching.
 func do_action() -> void:
 	if _tween and _tween.is_running():
 		_tween.kill()
+	_spin = 0.0
 	_tween = create_tween()
+	var style := str(_moves.get("style", ""))
+	if style == "burp":
+		_bottle.visible = true
+		_bottle.position = Vector2(46, -255)
+		_bottle.rotation = 0.0
+		_tween.tween_property(_bottle, "position", Vector2(40, -440), 0.22).set_trans(Tween.TRANS_SINE)
+		_tween.parallel().tween_property(_bottle, "rotation", -2.2, 0.22)
+		_tween.tween_interval(0.28)
+		_tween.tween_callback(func() -> void: _bottle.visible = false)
+	var hop := float(_moves.get("hop", 16))
 	_tween.tween_property(self, "_squash", -1.0, 0.16).set_trans(Tween.TRANS_SINE)
+	if style == "spray":
+		_tween.parallel().tween_property(self, "_spin", 1.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(_burst)
 	_tween.tween_property(self, "_squash", 1.0, 0.09)
 	_tween.parallel().tween_property(self, "_act", 1.0, 0.12)
-	_tween.parallel().tween_property(self, "_hop", float(_moves.get("hop", 16)), 0.14).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	_tween.tween_property(self, "_hop", 0.0, 0.22).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	var up := 0.3 if style == "jetpack" else 0.14
+	var down := 0.5 if style == "jetpack" else 0.22
+	_tween.parallel().tween_property(self, "_hop", hop, up).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_tween.tween_property(self, "_hop", 0.0, down).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	_tween.parallel().tween_property(self, "_squash", 0.0, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	_tween.tween_interval(0.75)
+	_tween.tween_interval(0.75 if style != "jetpack" else 0.4)
 	_tween.tween_property(self, "_act", 0.0, 0.25).set_trans(Tween.TRANS_SINE)
+	if style == "spray":
+		_tween.parallel().tween_property(self, "_spin", 0.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(func() -> void:
 		_head_idle.visible = true
 		_head_action.visible = false)
@@ -179,46 +218,181 @@ func _burst() -> void:
 	_head_idle.visible = false
 	_head_action.visible = true
 	Audio.play(str(data.get("sound", "")), randf_range(0.93, 1.08))
-	_puff(int(_moves.get("clouds", 6)), float(_moves.get("scale", 0.85)), true)
+	var count := int(_moves.get("clouds", 6))
+	var size := float(_moves.get("scale", 0.85))
+	match str(_moves.get("style", "")):
+		"jetpack":
+			_jetpack(count, size)
+		"rings":
+			_rings()
+			_puff(count, size, true)
+		"beams":
+			_beams()
+			_puff(count, size, true)
+		"cone":
+			_cone(Color.WHITE)
+			_puff(count, size, true)
+		"burp":
+			_cone(Color(0.86, 0.76, 1.0))
+			_puff(count, size, true, true)
+		"crust":
+			_crust()
+		"spray":
+			_puff(count, size, true, false, true)
+		_:
+			_puff(count, size, true)
 	var words: Array = data.get("words", [])
 	if not words.is_empty():
 		_word(str(words[randi() % words.size()]))
 	acted.emit()
 
 
+## A point on the 400 x 640 canvas (or a named stink origin from rigs.json), where it is right now: it follows
+## the hero's hop, squash and Fifi's handstand.
+func _canvas_point(p: Vector2) -> Vector2:
+	return _root.transform * (p - ANCHOR)
+
+
 func _fx_point(key: String) -> Vector2:
 	var fx: Dictionary = _rig.get("fx", {})
 	var p: Array = fx.get(key, [200, 400])
-	return Vector2(p[0], p[1]) - ANCHOR
+	return _canvas_point(Vector2(p[0], p[1]))
 
 
-func _puff(count: int, size: float, big: bool) -> void:
+func _fx_dir() -> Vector2:
+	var d: Array = _rig.get("fx", {}).get("dir", [1, 0])
+	return Vector2(d[0], d[1]).normalized().rotated(_root.rotation)
+
+
+func _cloud(start: Vector2, end: Vector2, size: float, life: float, delay := 0.0, tint := Color.WHITE) -> void:
+	var c := Sprite2D.new()
+	c.texture = CLOUD
+	c.position = start
+	c.scale = Vector2.ONE * 0.12 * size
+	c.rotation = randf_range(-0.4, 0.4)
+	c.modulate = tint
+	c.z_index = 1
+	_fx.add_child(c)
+	var tw := c.create_tween().set_parallel()
+	tw.tween_property(c, "position", end, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC).set_delay(delay)
+	tw.tween_property(c, "scale", Vector2.ONE * size * randf_range(0.55, 0.9), life * 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK).set_delay(delay)
+	tw.tween_property(c, "modulate:a", 0.0, life * 0.5).set_delay(delay + life * 0.55)
+	tw.chain().tween_callback(c.queue_free)
+
+
+## Super Bufa: the cloud blasts down under him and lifts him like a jetpack.
+func _jetpack(count: int, size: float) -> void:
+	var feet := _canvas_point(Vector2(200, 600))
+	for i in count:
+		var side := randf_range(-1, 1)
+		_cloud(feet + Vector2(side * 30, 0), feet + Vector2(side * 170, randf_range(10, 60)), size, randf_range(0.9, 1.4), i * 0.03)
+
+
+## Super Chulé: stink waves ring out of his boots.
+func _rings() -> void:
+	var boots := _canvas_point(Vector2(200, 580))
+	for i in 3:
+		var r := Sprite2D.new()
+		r.texture = RING
+		r.position = boots
+		r.scale = Vector2(0.4, 0.4)
+		r.z_index = 1
+		_fx.add_child(r)
+		var tw := r.create_tween().set_parallel()
+		var d := i * 0.18
+		tw.tween_property(r, "scale", Vector2(2.6, 1.8), 0.9).set_delay(d).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		tw.tween_property(r, "position", boots + Vector2(0, -90 - 40 * i), 0.9).set_delay(d)
+		tw.tween_property(r, "modulate:a", 0.0, 0.45).set_delay(d + 0.5)
+		tw.chain().tween_callback(r.queue_free)
+
+
+## Super Suvaco: every flex fires an armpit laser from each side.
+func _beams() -> void:
+	for side in [["origin", PI + 0.5], ["origin2", -0.5]]:
+		var b := Sprite2D.new()
+		b.texture = BEAM
+		b.centered = false
+		b.offset = Vector2(0, -30)
+		b.position = _fx_point(side[0])
+		b.rotation = float(side[1])
+		b.scale = Vector2(0.05, 0.7)
+		b.z_index = 1
+		_fx.add_child(b)
+		var tw := b.create_tween()
+		tw.tween_property(b, "scale", Vector2(1.25, 1.1), 0.18).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.35)
+		tw.tween_property(b, "modulate:a", 0.0, 0.35)
+		tw.tween_callback(b.queue_free)
+
+
+## Super Bafo's freezing breath wave (and, tinted grape, Super Arroto's soda-mist burp).
+func _cone(tint: Color) -> void:
+	var k := Sprite2D.new()
+	k.texture = CONE
+	k.centered = false
+	k.offset = Vector2(-4, -110)
+	k.position = _fx_point("origin")
+	k.rotation = _fx_dir().angle()
+	k.scale = Vector2(0.15, 0.25)
+	k.modulate = tint
+	k.z_index = 1
+	_fx.add_child(k)
+	var tw := k.create_tween()
+	tw.tween_property(k, "scale", Vector2(1.05, 1.0), 0.22).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	tw.tween_interval(0.45)
+	tw.tween_property(k, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(k.queue_free)
+
+
+## Super Ramela: flicks an eye-crust bomb in an arc; it splats into sticky goo where it lands.
+func _crust() -> void:
+	var from := _fx_point("origin")
+	var to := Vector2(240, -12)
+	var c := Sprite2D.new()
+	c.texture = CRUST
+	c.position = from
+	c.z_index = 2
+	_fx.add_child(c)
+	var tw := c.create_tween()
+	tw.tween_method(func(t: float) -> void:
+		c.position = from.lerp(to, t) + Vector2(0, -160 * 4 * t * (1 - t))
+		c.rotation = t * 8.0, 0.0, 1.0, 0.55)
+	tw.tween_callback(func() -> void:
+		c.queue_free()
+		var s := Sprite2D.new()
+		s.texture = SPLAT
+		s.position = to + Vector2(0, -20)
+		s.scale = Vector2.ZERO
+		s.z_index = 1
+		_fx.add_child(s)
+		var tw2 := s.create_tween()
+		tw2.tween_property(s, "scale", Vector2(0.9, 0.7), 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw2.tween_interval(0.6)
+		tw2.tween_property(s, "modulate:a", 0.0, 0.4)
+		tw2.tween_callback(s.queue_free)
+		for i in 2:
+			_cloud(to, to + Vector2(randf_range(-60, 60), -randf_range(60, 120)), 0.45, 1.0, i * 0.05))
+
+
+## Gas clouds from the hero's stink origin(s). swirl: a burp's hurricane; rainbow: Fifi's rainbow-green spray.
+func _puff(count: int, size: float, big: bool, swirl := false, rainbow := false) -> void:
 	var fx: Dictionary = _rig.get("fx", {})
-	var d: Array = fx.get("dir", [1, 0])
-	var dir := Vector2(d[0], d[1]).normalized()
+	var dir := _fx_dir()
 	var sources := [[_fx_point("origin"), dir]]
 	if fx.has("origin2"):
 		sources.append([_fx_point("origin2"), Vector2(-dir.x, dir.y)])
 	for src in sources:
 		for i in count:
-			var c := Sprite2D.new()
-			c.texture = CLOUD
 			var start: Vector2 = src[0] + Vector2(randf_range(-12, 12), randf_range(-12, 12))
-			c.position = start
-			c.scale = Vector2.ONE * 0.12 * size
-			c.rotation = randf_range(-0.4, 0.4)
-			c.z_index = -1 if hero_id == "bufa" and not big else 1
-			_fx.add_child(c)
-			var reach := randf_range(90, 200) if big else randf_range(40, 70)
-			var spread := Vector2(-dir.y, dir.x) * randf_range(-50, 50)
+			var reach := randf_range(90, 220) if big else randf_range(40, 70)
+			var side := Vector2(-(src[1] as Vector2).y, (src[1] as Vector2).x)
+			var spread := side * (sin(i * 1.7) * 90.0 if swirl else randf_range(-50, 50))
 			var end: Vector2 = start + (src[1] as Vector2) * reach + spread + Vector2(0, -randf_range(20, 90))
-			var final := Vector2.ONE * randf_range(0.45, 0.85) * size * (1.0 if big else 0.6)
-			var life := randf_range(0.9, 1.5)
-			var tw := c.create_tween().set_parallel()
-			tw.tween_property(c, "position", end, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC).set_delay(i * 0.03)
-			tw.tween_property(c, "scale", final, life * 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK).set_delay(i * 0.03)
-			tw.tween_property(c, "modulate:a", 0.0, life * 0.5).set_delay(life * 0.55)
-			tw.chain().tween_callback(c.queue_free)
+			var tint := Color.from_hsv(float(i) / count, 0.6, 1.0) if rainbow else Color.WHITE
+			var s := size * (1.0 if big else 0.6)
+			if not big:
+				s *= 0.6
+			_cloud(start, end, s, randf_range(0.9, 1.5), i * 0.03, tint)
 
 
 func _word(text: String) -> void:

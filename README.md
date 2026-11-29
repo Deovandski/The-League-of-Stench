@@ -7,6 +7,9 @@
 
 **Play:** https://deovandski.github.io/The-League-of-Stench/play/ (landscape; turn your phone sideways) · **About:** https://deovandski.github.io/The-League-of-Stench/
 
+## Why
+Part of the point is coaching my mother and father on using AI, and polishing my own skills. My mother used Gemini to help jog her memory and write up the heroes' stories; I use Claude for the game development and to fill the gaps.
+
 ## The heroes
 From the reference picture in [legacy/](legacy):
 
@@ -48,7 +51,7 @@ docs/                  BUILDING, ART, DESIGN, ARCHITECTURE
 ```
 
 ## Disclosure
-The story and the heroes are Deovandski's and his mother's. The code, puppet art, animation, sound effects and docs were made by Claude (Anthropic) under Deovandski's direction; see [AI-DISCLOSURE.md](AI-DISCLOSURE.md).
+The story and the heroes are Deovandski's and his mother's (her notes written up with Gemini's help). The code, puppet art, animation, sound effects and docs were made by Claude (Anthropic) under Deovandski's direction; see [AI-DISCLOSURE.md](AI-DISCLOSURE.md).
 
 ## License
 Code: [MIT](LICENSE) © 2026 Deovandski Skibinski Junior. See LICENSE for what it doesn't cover.
