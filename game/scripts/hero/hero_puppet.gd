@@ -239,6 +239,15 @@ func _word(text: String) -> void:
 	at.x = clampf(at.x, -150, 150)
 	at.y = minf(at.y, -200)
 	l.position = at - l.size / 2
+	# keep long words ("BUUUURP-KA-BOOM!") on screen when the hero stands near an edge
+	var k := global_scale.x
+	var vw := get_viewport_rect().size.x
+	var left := global_position.x + l.position.x * k
+	var right := left + l.size.x * k
+	if left < 10:
+		l.position.x += (10 - left) / k
+	elif right > vw - 10:
+		l.position.x -= (right - vw + 10) / k
 	l.rotation = randf_range(-0.25, 0.25)
 	l.scale = Vector2.ZERO
 	var tw := l.create_tween()

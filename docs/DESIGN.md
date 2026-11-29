@@ -9,15 +9,92 @@ What the game is, where each idea came from, and why. Add a row to the ideas log
 - The game itself is 100% AI-made, from his and his mother's ideas.
 - Every asset in the same cartoony (not pixel-art) style as the reference picture.
 - Landscape only. "Fart green" colours.
-- A Play button into a character select screen. Every hero in the reference picture can be picked, has an idle animation, and when pressed does another animation while their info appears. Play then goes to the gimmick games, to be built later.
+- A Play button into a character select screen. Every hero in the reference picture can be picked, has an idle animation, and when pressed does another animation while their info appears. Play then goes to the gimmick games.
 - The app says it's just bringing to life something he and his mother laughed over while making up this goofball story.
+
+### Answers, 2026-11-29 (issue #2)
+- **Suvaco and Fifi minigames:** Claude pitches ideas (below, waiting for Deo's OK).
+- **Any hero can play any minigame;** a hero playing their own minigame gets a bonus.
+- **Structure:** a run of minigames that ends in a **Mega Stink Combo** boss fight against Capitão Fragrância.
+- **Fifi's power-up:** yes, in every minigame ("amplifies everyone's powers").
+- **Backup heroes** (Super Meleca, Super Suor): only in the story for now, not playable.
+- **Solo** play.
+- **Saved progress** in the browser's own storage, on the player's device.
+- **Music:** none for now. Deo will make songs with Suno.
+
+## From Deo's mother (2026-11-29)
+Her notes are kept unchanged in `legacy/2026-11-29_character_and_story_notes.txt`. The heroes' details are in `game/data/heroes.json`; the team, Mount Trashmore, the villains and the backup heroes in `game/data/lore.json`. Her four minigame ideas:
+
+| Minigame | Hero | Goal (her words) |
+|---|---|---|
+| **Room Clearer** | Super Bufa / Super Chulé | Clear a crowded room of villains before the timer runs out while dodging fans and air fresheners. |
+| **Soda Shake & Burp** | Super Arroto | Rapidly tap to shake Super Arroto's soda bottle, then time the release to blast Capitão Fragrância's perfume drones out of the sky. |
+| **Sleepy Flick Target Practice** | Super Ramela | Aim and flick eye-crust bombs to glue running villains to the ground before Super Ramela falls asleep. |
+| **Breath Freeze Tag** | Super Bafo | Use Super Bafo's breath cone to freeze villains in place while avoiding giant flying toothbrushes. |
+
+## Proposed (waiting for Deo's OK)
+Everything in this section is Claude's proposal, built from Deo's answers and his mother's notes. Nothing here is built until Deo says yes.
+
+### Suvaco's minigame: Flex Laser Gallery
+Capitão Fragrância's perfume drones and Doutor Sabonete's slippery bubbles drift across a hall of mirrors. Tap the left or right side of the screen to flex that arm and fire an armpit-stink laser from that side; hold both sides for a double flex. Lasers bounce off the mirrors for trick shots (mirrors make him laugh). Dodge the flying deodorant sticks and shower-head sprays: a hit makes him "fresh" and powerless for a few seconds (they're his kryptonite).
+
+### Fifi's minigame: Handstand Snack Guard
+Doutor Sabonete's soap minions sneak into Mount Trashmore to scrub the team's snack pile clean. Fifi holds a handstand (drag left and right to keep her balanced) and taps to fire rainbow-green spray at the minions. Wobble too much and she gets dizzy, and the spray goes everywhere, snacks included (her funny moment).
+
+### Fifi's power-up (in every minigame)
+Now and then Fifi scurries across the screen. Tap her: she does a handstand, sprays, and the hero's power is amplified (bigger, stronger) for a few seconds, with an "AMPLIFIED!" pop-up.
+
+### Own-minigame bonus
+A hero playing their own minigame scores 1.5 times the points ("home turf"). Room Clearer counts as home turf for both Bufa and Chulé.
+
+### The run: Stink Run
+After picking a hero, **PLAY ›** starts a Stink Run: four of the six minigames in a random order (about a minute each), then the boss. Points from the run make the boss easier (they start the combo meter). Minigames you've played in a run unlock in a Practice menu, so you can replay one on its own.
+
+### The boss: the Mega Stink Combo
+Capitão Fragrância fires lilac-perfume bubbles from his cannons over the city. The whole League shows up. Hero icons light up one at a time; tap each in time to fire that hero's power and fill the combo meter, while popping the perfume bubbles before they land. Fill the meter and the League unleashes the **Mega Stink Combo**: the cannons overload and he slips on his own soap (her story).
+
+### Saved progress
+Godot's web export keeps saves in the browser's own storage for the site (IndexedDB, the same idea as local storage). Saved: the best score in each minigame, the best run, runs finished, whether the boss was beaten, the unlocked Practice minigames and the last hero picked. Nothing leaves the device; PRIVACY.md and the site's Privacy section get updated when this is built.
+
+### Music
+No music yet. The game keeps a place for songs (`data/music.json`, like Gassy Donkey) so Deo's Suno songs drop in later. They'll be credited, and AI-DISCLOSURE.md will get a row for AI-made music.
+
+### New art (drawn from her descriptions, in the same style, unless Deo sends a reference picture)
+Capitão Fragrância, Doutor Sabonete, perfume drones and cannons, soap bubbles and minions, fans, air fresheners, giant toothbrushes, deodorant sticks, shower heads, Super Arroto's soda bottle, Mount Trashmore, a city skyline, a hall of mirrors.
+
+### Build order
+1. **Animation pass:** each hero's move matches her description (table below). The minigames reuse these moves.
+2. **Minigame framework** (timer, score, Fifi's power-up, the home-turf bonus, results card) and **Soda Shake & Burp** first: tap fast, then time the release; the simplest to play on touch and the least new art.
+3. **Breath Freeze Tag**, **Sleepy Flick Target Practice**, **Room Clearer**.
+4. Suvaco's and Fifi's minigames, once Deo approves (or changes) the pitches.
+5. **Stink Run** and saved progress.
+6. **The Mega Stink Combo** boss.
+Each minigame gets a bot that can play it headless in the tests, like Gassy Donkey's.
+
+### Animation pass (from her power descriptions)
+| Hero | Her description | Today | Change |
+|---|---|---|---|
+| Bufa | Faint-inducing cloud, doubles as a jetpack bounce | Cloud behind, small hop | Bigger "jetpack" hop on the cloud |
+| Chulé | Unlaces his boots, stink waves, kicks stink bombs | Hop, clouds rise from boots | Wavy stink rings instead of puffs |
+| Suvaco | Flex fires armpit stink like a laser | Puffs sideways | Two tight beams from the armpits |
+| Bafo | Breath wave freezes villains | Cloud burst | A cone-shaped wave |
+| Arroto | Gulps soda first, then a hurricane burp | Burp only | A sip of the soda bottle, then the blast |
+| Ramela | Flicks crust that explodes into goo | Eye rub and flick | Add a flying crust and a splat |
+| Fifi | Handstand, rainbow-green spray | Tail up and hop | A handstand flip and rainbow-tinted spray |
 
 ## Ideas log
 | Date | Idea | Status | Why |
 |---|---|---|---|
 | 2026-11-28 | Heroes are cut-out puppets (SVG parts + pivots), not frame-by-frame sprite sheets | Kept | Every hero gets smooth idle and action animations from one drawing, and a part can be redrawn on its own. *(inferred)* |
-| 2026-11-28 | Each hero's move: squash, hop, action face, a burst of gas clouds from where their stink comes from, their sound and one of their words | Kept | Matches the picture's stink clouds and sound words ("AARGH!", "BURP!", "BOOM!", "PEW!"). The words for Bufa, Chulé and Suvaco aren't in the picture and are placeholders. **Why: ask Deo** for their real words. |
-| 2026-11-28 | Info card shows the name, secret identity, power, what the Portuguese name means and what the picture shows | Kept | No lore is invented; Deo and his mother can fill in the real story in `heroes.json`. |
+| 2026-11-28 | Each hero's move: squash, hop, action face, a burst of gas clouds from where their stink comes from, their sound and one of their words | Kept | Matches the picture's stink clouds and sound words. |
 | 2026-11-28 | Hero names stay in Portuguese | Kept | Names are written by sound, never translated (Deo's rule in every repo). |
-| 2026-11-28 | Super Ramela's move is rubbing his eye and flicking the crust | Kept | "Ramela" is eye crust; the picture shows a hand at his face and a "BOOM!" cloud. *(inferred)* |
-| 2026-11-28 | Gimmick screen is a placeholder where the hero practises their move, with a "Stink-o-meter" counter | Placeholder | The gimmick games come next. **Why: ask Deo** what they are. |
+| 2026-11-28 | Gimmick screen is a placeholder where the hero practises their move, with a "Stink-o-meter" counter | Placeholder | Until the minigames are built. |
+| 2026-11-29 | Hero details, team, hideout, villains and backup heroes come from Deo's mother's notes, in her words | Kept | They're her and Deo's story. Placeholder words for Bufa, Chulé and Suvaco replaced by hers. |
+| 2026-11-29 | Info card has two pages: Power (what it does, catchphrase) and Story (personality, day job, likes and hates, funniest moment) | Kept | Her notes are too long for one card above the heroes. *(inferred)* |
+| 2026-11-29 | Super Ramela's move: rub his eye and flick the crust | Kept | Her notes confirm it: he flicks eye-crust bombs. |
+| 2026-11-29 | Any hero plays any minigame; own minigame gets a bonus | Kept | Deo's choice (issue #2). |
+| 2026-11-29 | A run of minigames ending in the Mega Stink Combo boss | Kept | Deo's choice; it's her story about the team beating Capitão Fragrância. |
+| 2026-11-29 | Fifi as a power-up in every minigame | Kept | Deo said yes; her notes say Fifi's spray "amplifies everyone else's powers". |
+| 2026-11-29 | Backup heroes in the story only | Kept | Deo's choice. |
+| 2026-11-29 | Solo; saves in browser storage; no music until Deo's Suno songs | Kept | Deo's choice. |
+| 2026-11-29 | Flex Laser Gallery (Suvaco), Handstand Snack Guard (Fifi), Stink Run of 4, 1.5× home-turf bonus, boss design | Proposed | Claude's pitches from her notes. **Why: ask Deo** to approve or change. |

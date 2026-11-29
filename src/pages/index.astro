@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import { credits, heroes, PLAY_URL, REPO_URL, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
+import { credits, heroes, lore, PLAY_URL, REPO_URL, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
 import reference from '../../legacy/photo_2026-11-15_12-30-11.jpg';
 
 // Each hero's puppet, all parts in one picture (drawn by tools/make_art.py; the game uses the same parts).
@@ -16,7 +16,7 @@ const portrait = (id: string) => portraits[`../../game/art/heroes/${id}/portrait
       <h1><span translate="no">{SITE_NAME}</span>
         <span class="sub">{credits.tagline}</span>
       </h1>
-      <p class="lead">Meet Super Bufa, Super Chulé, Super Suvaco, Super Bafo, Super Arroto, Super Ramela and their skunk mascot Fifi. Pick your stinker and watch them do their thing. It plays right here in the browser (turn your phone sideways) and can be installed as an app.</p>
+      <p class="lead">A group of clumsy friends ate an expired, radioactive bean-and-garlic burrito and got gross superpowers. Meet Super Bufa, Super Chulé, Super Suvaco, Super Bafo, Super Arroto, Super Ramela and their skunk Fifi, then pick your stinker and watch them do their thing. It plays right here in the browser (turn your phone sideways) and can be installed as an app.</p>
       <div class="actions">
         <a class="btn los-play" href={PLAY_URL} data-lang-keep>Play</a>
         <a class="btn ghost" href="#story">The story</a>
@@ -34,6 +34,21 @@ const portrait = (id: string) => portraits[`../../game/art/heroes/${id}/portrait
       <p class="los-sig">— {credits.signature}</p>
     </blockquote>
     <p class="lede">In Portuguese the team is <span lang="pt" translate="no">{credits.original_name}</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.</p>
+    <div class="los-team">
+      <div>
+        <h3>How the League got together</h3>
+        <p>{lore.team.origin}</p>
+        <p>{lore.team.clumsy}</p>
+      </div>
+      <div>
+        <h3>Who's in charge?</h3>
+        <p>{lore.team.leader}</p>
+      </div>
+      <div>
+        <h3>The hideout: <span translate="no">{lore.hideout.name}</span></h3>
+        <p>{lore.hideout.about}</p>
+      </div>
+    </div>
   </section>
 
   <section id="heroes">
@@ -43,10 +58,34 @@ const portrait = (id: string) => portraits[`../../game/art/heroes/${id}/portrait
         <li style={`--hero: ${h.color}`}>
           <img src={portrait(h.id).src} alt={`${h.name} (${h.identity}), drawn as a cartoon puppet.`} width="200" height="320" loading="lazy" />
           <h3><span translate="no">{h.name}</span> <small translate="no">({h.identity})</small></h3>
-          <p class="los-power">{h.power}</p>
-          <p>{h.meaning} {h.info}</p>
+          <p class="los-power">Power: {h.power}</p>
+          <p>{h.power_detail}</p>
+          {'catchphrase' in h && <p class="los-catch">“{h.catchphrase}”</p>}
+          <p class="los-words" translate="no">{h.words.join(' ')}</p>
+          <details>
+            <summary>More about <span translate="no">{h.name}</span></summary>
+            <p>{h.personality}</p>
+            {'day_job' in h && <p><strong>When not saving the day:</strong> {h.day_job}</p>}
+            {'joined' in h && <p><strong>How Fifi joined:</strong> {h.joined}</p>}
+            {'laughs_hates' in h && <p>{h.laughs_hates}</p>}
+            <p><strong>Funniest moment:</strong> {h.funny}</p>
+            <p class="los-meaning">{h.meaning}</p>
+          </details>
         </li>
       ))}
+    </ul>
+  </section>
+
+  <section id="villains">
+    <h2>The villains</h2>
+    <ul class="los-people">
+      {lore.villains.map((v) => <li><strong translate="no">{v.name}</strong> ({v.english}), {v.role.toLowerCase()}: {v.about}</li>)}
+    </ul>
+    <h3 class="los-sub">{lore.team.story_title}</h3>
+    <p class="lede">{lore.team.story}</p>
+    <h3 class="los-sub">Backup heroes</h3>
+    <ul class="los-people">
+      {lore.backup_heroes.map((b) => <li><strong translate="no">{b.name}</strong> ({b.english}): {b.about}</li>)}
     </ul>
   </section>
 
@@ -89,7 +128,19 @@ const portrait = (id: string) => portraits[`../../game/art/heroes/${id}/portrait
   .los-heroes h3 { margin: 0; font: 700 calc(22px * var(--scale)) var(--comic); }
   .los-heroes h3 small { font-size: .7em; color: var(--ink-soft); }
   .los-power { margin: 2px 0 6px; font-weight: 700; color: var(--accent); }
-  .los-heroes p { margin: 0 0 4px; }
+  .los-heroes p { margin: 0 0 6px; }
+  .los-catch { font: 700 1em var(--comic); }
+  .los-words { font: 700 .85em var(--comic); color: var(--accent); letter-spacing: .02em; }
+  .los-heroes details { margin-top: 8px; border-top: 2px dashed var(--rule); padding-top: 6px; }
+  .los-heroes summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .los-meaning { color: var(--ink-soft); font-size: .9em; }
+  .los-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 16px; margin-top: 18px; }
+  .los-team > div { background: var(--paper-2); border: 4px solid var(--on-lime); border-radius: var(--radius); padding: 14px 20px; }
+  .los-team h3, .los-sub { font: 700 calc(22px * var(--scale)) var(--comic); margin: 4px 0 6px; }
+  .los-sub { margin-top: 22px; }
+  .los-team p { margin: 0 0 8px; }
+  .los-people { padding-inline-start: 1.2em; max-width: 50rem; }
+  .los-people li { margin: 6px 0; }
   .los-ref { width: 100%; height: auto; border-radius: var(--radius); border: 4px solid var(--on-lime); display: block; }
   .los-credits { padding-inline-start: 1.2em; max-width: 46rem; }
   @media (max-width: 760px) {

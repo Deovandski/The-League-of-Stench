@@ -1,0 +1,44 @@
+{
+  "_about": "The League's world, in Deo's mother's words (legacy/2026-11-29_character_and_story_notes.txt): how the team got together, who leads it, the hideout, the villains and the backup heroes. The game's Story screen and the website both read it. Names stay in Portuguese, with the English in 'english'. The backup heroes are only in the story for now (Deo, 2026-11-29): not playable.",
+  "team": {
+    "origin": "A group of clumsy, ordinary friends accidentally ate an expired, radioactive bean-and-garlic burrito at a neighborhood block party, unlocking their gross superpowers.",
+    "leader": "Nobody is officially in charge—they constantly argue over who is the smelliest, though Super Bafo (Carlos) tries to act like the captain.",
+    "clumsy": "They are super clumsy and often accidentally knock each other out with their powers before they even reach the villain.",
+    "story_title": "The Mega Stink Combo",
+    "story": "When Capitão Fragrância tried to spray the city with lilac perfume, the League teamed up for a \"Mega Stink Combo\" that overloaded his perfume cannons and made him slip on his own soap!"
+  },
+  "hideout": {
+    "name": "Mount Trashmore",
+    "about": "A crooked, multi-level treehouse built out of salvaged trash cans, rusty springs, old mattresses, and broken fans right at the peak of the city's biggest garbage dump. To them, it smells like fresh roses."
+  },
+  "villains": [
+    {
+      "id": "fragrancia",
+      "name": "Capitão Fragrância",
+      "english": "Captain Fragrance",
+      "role": "Arch-nemesis",
+      "about": "An arrogant, overly clean villain who tries to trap the city in giant bubbles of overpowering perfume and soap."
+    },
+    {
+      "id": "sabonete",
+      "name": "Doutor Sabonete",
+      "english": "Dr. Soap",
+      "role": "Villain sidekick",
+      "about": "Capitão Fragrância's assistant who shoots slippery bubbles to trip the heroes."
+    }
+  ],
+  "backup_heroes": [
+    {
+      "id": "meleca",
+      "name": "Super Meleca",
+      "english": "Booger",
+      "about": "A kid hero who stretches giant green boogers like slingshots and sticky webs."
+    },
+    {
+      "id": "suor",
+      "name": "Super Suor",
+      "english": "Sweat",
+      "about": "A super-fast hero who drenches floors in slippery sweat puddles so bad guys wipe out."
+    }
+  ]
+}

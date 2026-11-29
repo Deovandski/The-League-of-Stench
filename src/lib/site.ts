@@ -3,9 +3,12 @@ import config from '../../site.config.json' with { type: 'json' };
 // The app's name, story and credits, and the heroes: one source for the game and the website.
 import creditsJson from '../../game/data/credits.json' with { type: 'json' };
 import heroesJson from '../../game/data/heroes.json' with { type: 'json' };
+import loreJson from '../../game/data/lore.json' with { type: 'json' };
 
 export const credits = creditsJson;
 export const heroes = heroesJson.heroes;
+/** The team, the Mount Trashmore hideout, the villains and the backup heroes (Deo's mother's words). */
+export const lore = loreJson;
 
 export const site = config;
 
@@ -35,6 +38,7 @@ export const REPO_URL = 'https://github.com/Deovandski/The-League-of-Stench';
 /** Header links. Add a page by adding a file under src/pages/ and, if it belongs in the menu, a line here. */
 export const NAV: { href: string; label: string }[] = [
   { href: url('#heroes'), label: 'Heroes' },
+  { href: url('#villains'), label: 'Villains' },
   { href: url('#story'), label: 'Story' },
 ];
 

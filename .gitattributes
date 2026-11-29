@@ -13,3 +13,6 @@
 *.ttf   binary
 *.wav   binary
 *.ogg   binary
+
+# Originals in legacy/ are kept byte for byte (no line-ending changes)
+legacy/** -text

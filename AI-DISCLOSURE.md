@@ -3,7 +3,7 @@
 This repository was built with an AI assistant, **Claude** (by Anthropic), working from Deovandski's originals and direction. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. Keep it up to date as the project grows.
 
 ## The short version
-- **The ideas are human-made.** The League of Stench, its heroes and their smelly powers come from a story Deovandski Skibinski Junior and his mother made up when he was a kid.
+- **The ideas are human-made.** The League of Stench, its heroes and their smelly powers come from a story Deovandski Skibinski Junior and his mother made up when he was a kid. His mother wrote down the heroes' personalities, powers, catchphrases, the team's origin, the Mount Trashmore hideout, the villains and four minigame ideas (`legacy/2026-11-29_character_and_story_notes.txt`).
 - **The game itself is meant to be 100% AI-made, and says so.** That is the point of this project: Deovandski directs, and Claude makes the game from his and his mother's ideas. The reference picture in `legacy/` sets the heroes' names, looks and style.
 - **AI-drawn art.** Claude drew the hero puppets, the clouds and the app icons as code (SVG written by `tools/make_art.py`), redrawing the heroes from the reference picture. No image-generation model was used for them.
 - **AI-made sounds.** Claude synthesized every sound effect from plain waves and noise (`tools/make_audio.py`).
@@ -24,9 +24,10 @@ Modeled on the questions in IBM's [AI Attribution Toolkit](https://www.research.
 
 | Path | Where it comes from | What the AI did |
 |---|---|---|
-| [legacy/](legacy) | The reference picture of the League, given by Deovandski. | Nothing: kept exactly as it came. |
+| [legacy/](legacy) | The reference picture of the League, given by Deovandski, and his mother's character and story notes. | Nothing: kept exactly as they came. |
 | [game/](game) | Deovandski's and his mother's story and heroes; the reference picture. `router.gd`, `screen.gd`, the test runner and `audio.gd` are adapted from [gassy-donkey](https://github.com/Deovandski/gassy-donkey). | Designed and coded by the AI: the screens, the puppet system, the animations and effects, the "fart green" theme, the tests. |
-| [game/data/heroes.json](game/data/heroes.json) | Names, secret identities, colours and the sound words "AARGH! AUGH! BARF!", "BRAAAP! BURP! URP! STINKY!", "BOOM!" and "PEW! STINK-O! SCRUFFY! GAM-PET!" come from the reference picture. | The AI wrote the power and info lines (what each Portuguese name means, and what the picture shows) and placeholder words for Bufa, Chulé and Suvaco. |
+| [game/data/heroes.json](game/data/heroes.json), [game/data/lore.json](game/data/lore.json) | Names, secret identities and colours come from the reference picture. Everything else (personalities, powers, day jobs, catchphrases, likes and hates, funny moments, sound words, the team, hideout, villains and backup heroes) is Deo's mother's, in her words, from `legacy/2026-11-29_character_and_story_notes.txt`. | Copied her words into the data files. The AI wrote only the "what the name means" lines. |
+| [docs/DESIGN.md](docs/DESIGN.md) | Deo's decisions and his mother's four minigame ideas. | The AI wrote the pitches marked "Proposed" (Suvaco's and Fifi's minigames, the run, the boss, the bonus) for Deo to approve. |
 | [game/art/](game/art), [tools/make_art.py](tools/make_art.py) | The reference picture. | **Drawn by the AI** as SVG code: every hero puppet part, the clouds, stink lines, bean emblem and app icons. |
 | [game/audio/](game/audio), [tools/make_audio.py](tools/make_audio.py) | | **Synthesized by the AI** from waves and noise. |
 | [game/fonts/](game/fonts) | Comic Relief (SIL Open Font License), unaltered. | Nothing. |

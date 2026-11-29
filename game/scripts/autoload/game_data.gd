@@ -1,9 +1,11 @@
 extends Node
-## Reads the game's data files once (game/data/*.json). Data, not code: heroes, their rigs and the credits.
+## Reads the game's data files once (game/data/*.json). Data, not code: heroes, their rigs, the League's world
+## (team, hideout, villains, backup heroes) and the credits.
 
 var heroes: Array = []
 var team: Dictionary = {}
 var rigs: Dictionary = {}
+var lore: Dictionary = {}
 var credits: Dictionary = {}
 ## The hero picked on the character select screen (an id from heroes.json).
 var chosen := ""
@@ -13,6 +15,7 @@ func _ready() -> void:
 	team = load_json("res://data/heroes.json")
 	heroes = team.get("heroes", [])
 	rigs = load_json("res://data/rigs.json")
+	lore = load_json("res://data/lore.json")
 	credits = load_json("res://data/credits.json")
 
 
