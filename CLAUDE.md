@@ -4,7 +4,7 @@ This repo is **The League of Stench** (*A Liga da Inhaca*): a goofball superhero
 
 Three parts:
 - `legacy/`: the originals (the reference picture of the League, and Deo's mother's character and story notes). **Never edited.**
-- `game/`: one Godot 4.7 project (GDScript). **Landscape only.** Main menu → character select (every hero idles; tap one and they do their move while their two-page info card shows) → Play → the gimmick games (`scenes/gimmick.tscn`, a placeholder; the plan is in `docs/DESIGN.md`).
+- `game/`: one Godot 4.7 project (GDScript). **Landscape only.** Main menu → character select (every hero idles; tap one and they do their move while their two-page info card shows) → Play → the minigames (`scenes/minigames.tscn`; each minigame is `scenes/minigames/<id>.tscn`). The plan is in `docs/DESIGN.md`.
 - The website: **Astro + TypeScript** from Deovandski-repo-template (`src/`, `content/i18n/`, `tools/*.ts`); the reasons are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). English is written in `src/`; translations are added after the build. The game is exported into `_site/play/` after the site build, once for every language.
 
 ## The game
@@ -12,6 +12,8 @@ Three parts:
 - **Puppets, not sprite sheets:** `tools/make_art.py` draws each hero as SVG parts on one 400 × 640 canvas (feet at y = 620): body, head, action head, and a cape, arms or tail where they move. It writes the pivots to `game/data/rigs.json` (generated: re-run the script, don't edit). `game/scripts/hero/hero_puppet.gd` builds and animates them (idle, and the action with clouds, sound and a word). A hand-made SVG with the same name and canvas replaces any part. See [docs/ART.md](docs/ART.md).
 - **Data, not code:** heroes (names, identities, powers, personalities, catchphrases, words, sounds, colours…) are in `game/data/heroes.json`; the team, the Mount Trashmore hideout, the villains and the backup heroes in `game/data/lore.json`; the name, story note and credits in `game/data/credits.json`. The website reads all three (`src/lib/site.ts`), and `tools/web_postexport.py` reads the credits.
 - **Never invent lore.** Names, identities and looks come from the reference picture; everything about who the heroes are, the team, the hideout and the villains comes from Deo's mother's notes (`legacy/2026-11-29_character_and_story_notes.txt`), in her words, or from Deo. New story needs their say-so; game ideas Claude pitches are marked "Proposed" in `docs/DESIGN.md` until Deo approves. Names stay in Portuguese (the English goes in brackets).
+- **Minigames:** each extends `game/scripts/minigames/minigame.gd` (intro card, countdown, timer, score, the home-turf bonus, Fifi's power-up, results and best score). Their names, goals, home-turf heroes and timings are in `game/data/minigames.json`. Each has a `_bot()` so CI can play it headless (`--param=autoplay:1 --param=quit:1`, see `ci.yml`). Any hero can play any minigame.
+- **Saves:** `game/scripts/autoload/save_manager.gd`, on the player's device only (browser storage on the web). Any change bumps `SaveManager.VERSION`, adds a `_migrate()` step, and updates PRIVACY.md and the site's Privacy section.
 - **Touch first, keyboard too:** everything works by tapping, and with arrows/Enter/Esc or a controller.
 - **Never commit secrets:** keystores, `export_credentials.cfg`, passwords, `.env`.
 - Keep the story note ("a goofball story my mother and I made up…") on the main menu, The Story screen and the website.
@@ -21,8 +23,10 @@ Three parts:
 ```
 godot --headless --path game --import                         # first run / after adding assets
 godot --headless --path game -- --scene=tests                 # tests (must pass)
-godot --path game -- --scene=character_select --param=hero:bafo --screenshot=shot.png --frames=75
+godot --path game --fixed-fps 60 -- --scene=character_select --param=hero:bafo --screenshot=shot.png --frames=75
                                                                # a picture of a screen (needs a display; xvfb-run on a server)
+godot --headless --path game --fixed-fps 60 -- --scene=minigame_soda --param=hero:arroto --param=autoplay:1 --param=quit:1
+                                                               # the bot plays a minigame and prints its score
 npm run build && mkdir -p _site/play && godot --headless --path game --export-release "Web" ../_site/play/index.html && python3 tools/web_postexport.py _site/play
 python3 tools/make_art.py && python3 tools/make_audio.py      # after changing the puppets or the sounds
 ```

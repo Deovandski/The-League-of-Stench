@@ -12,8 +12,10 @@ godot --path game                               # play (or open game/project.god
 godot --headless --path game -- --scene=tests   # tests; exit code 1 on failure
 ```
 Developer options go after `--` (see `game/scripts/autoload/router.gd`):
-- `--scene=<name>`: start on a screen (`main_menu`, `character_select`, `gimmick`, `story`, `tests`).
-- `--param=hero:<id>`: open character select or the gimmick screen with that hero picked (`bufa`, `chule`, `suvaco`, `bafo`, `arroto`, `ramela`, `fifi`).
+- `--scene=<name>`: start on a screen (`main_menu`, `character_select`, `minigames`, `minigame_soda`, `story`, `tests`).
+- `--param=hero:<id>`: open character select, the minigames or a minigame with that hero picked (`bufa`, `chule`, `suvaco`, `bafo`, `arroto`, `ramela`, `fifi`). `--param=page:story` opens the info card on its Story page; `--param=scroll:<px>` scrolls The Story screen.
+- `--param=autoplay:1 --param=quit:1 [--param=seed:4]`: a bot plays the minigame (it never touches your save) and, with `quit:1`, prints `MINIGAME <id> hero=<id> score=<n>`.
+- `--fixed-fps 60` (before `--`): every frame is exactly 1/60 s. Use it for screenshots at a given moment and for the bot.
 - `--screenshot=shot.png --frames=90`: save a picture after 90 frames and quit (needs a display; on a server use `xvfb-run`, and `--audio-driver Dummy` before `--path`).
 - `--mute=1`: no sound.
 

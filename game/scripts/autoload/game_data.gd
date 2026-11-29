@@ -6,6 +6,7 @@ var heroes: Array = []
 var team: Dictionary = {}
 var rigs: Dictionary = {}
 var lore: Dictionary = {}
+var minigames: Dictionary = {}
 var credits: Dictionary = {}
 ## The hero picked on the character select screen (an id from heroes.json).
 var chosen := ""
@@ -16,6 +17,7 @@ func _ready() -> void:
 	heroes = team.get("heroes", [])
 	rigs = load_json("res://data/rigs.json")
 	lore = load_json("res://data/lore.json")
+	minigames = load_json("res://data/minigames.json")
 	credits = load_json("res://data/credits.json")
 
 
@@ -44,3 +46,15 @@ func hero_index(id: String) -> int:
 
 func rig(id: String) -> Dictionary:
 	return rigs.get("heroes", {}).get(id, {})
+
+
+func minigame(id: String) -> Dictionary:
+	for m in minigames.get("minigames", []):
+		if m["id"] == id:
+			return m
+	return {}
+
+
+## True when this hero gets the home-turf bonus in this minigame.
+func home_turf(minigame_id: String, hero_id: String) -> bool:
+	return (minigame(minigame_id).get("heroes", []) as Array).has(hero_id)

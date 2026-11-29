@@ -27,6 +27,13 @@ Where each hero's stink comes from (`fx.origin`, and `origin2` for Suvaco's seco
 | `cloud.svg` | 240 × 190 | every gas cloud, and the drifting clouds behind the menus |
 | `stink.svg` | 120 × 160 | the stink lines rising off Super Chulé's boots |
 | `bean.svg` | 200 × 200 | the League's bean emblem (The Story screen, the app icons) |
+| `ring.svg` | 200 × 80 | Super Chulé's stink waves |
+| `beam.svg` | 300 × 60 | Super Suvaco's armpit lasers (narrow end at the armpit) |
+| `cone.svg` | 320 × 220 | Super Bafo's breath wave; tinted grape for Super Arroto's burp and the Soda Shake & Burp blast |
+| `bottle.svg` | 70 × 160 | Super Arroto's grape soda bottle (her gulp, and the shake meter) |
+| `crust.svg`, `splat.svg` | 48 × 48, 180 × 120 | Super Ramela's eye-crust bomb and the goo it splats into |
+| `drone.svg` | 170 × 140 | Capitão Fragrância's perfume drones (Soda Shake & Burp) |
+| `skyline.svg` | 1280 × 300 | the city at night behind the sky minigames |
 
 ## App icons
 `public/icon.svg` and `public/icons/*.png`, `game/web/icon_*.png` and `game/icon.png`: the bean emblem on fart green, rendered by `tools/make_art.py` with `rsvg-convert`.

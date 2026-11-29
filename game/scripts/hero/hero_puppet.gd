@@ -253,6 +253,11 @@ func _canvas_point(p: Vector2) -> Vector2:
 	return _root.transform * (p - ANCHOR)
 
 
+## Where the hero's chest is right now, in screen coordinates (minigames aim their powers from here).
+func chest_point() -> Vector2:
+	return to_global(_canvas_point(Vector2(200, 330)))
+
+
 func _fx_point(key: String) -> Vector2:
 	var fx: Dictionary = _rig.get("fx", {})
 	var p: Array = fx.get(key, [200, 400])

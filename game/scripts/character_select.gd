@@ -1,8 +1,8 @@
 extends Screen
 ## Pick your stinker: the whole League stands in a row doing their idle animations. Tap (or arrow to) one and
 ## they step forward and do their move over and over while their info card appears. The card has two pages,
-## Power and Story (from data/heroes.json, in Deo's mother's words). Play takes the chosen hero to the gimmick
-## games (scenes/gimmick.tscn is a placeholder for now).
+## Power and Story (from data/heroes.json, in Deo's mother's words). Play takes the chosen hero to the
+## minigames (scenes/minigames.tscn).
 ## --param=hero:<id> opens with that hero picked, --param=page:story on the Story page (screenshots).
 
 const SCALE_IDLE := 0.42
@@ -258,7 +258,7 @@ func _process(_delta: float) -> void:
 func _on_play() -> void:
 	if _picked < 0:
 		return
-	Router.go("gimmick", {"hero": GameData.chosen})
+	Router.go("minigames", {"hero": GameData.chosen})
 
 
 func _unhandled_input(event: InputEvent) -> void:

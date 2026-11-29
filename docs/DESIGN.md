@@ -66,9 +66,9 @@ No music yet. The game keeps a place for songs (`data/music.json`, like Gassy Do
 ### New art (drawn from her descriptions, in the same style, unless Deo sends a reference picture)
 Capitão Fragrância, Doutor Sabonete, perfume drones and cannons, soap bubbles and minions, fans, air fresheners, giant toothbrushes, deodorant sticks, shower heads, Super Arroto's soda bottle, Mount Trashmore, a city skyline, a hall of mirrors.
 
-### Build order
-1. **Animation pass:** each hero's move matches her description (table below). The minigames reuse these moves.
-2. **Minigame framework** (timer, score, Fifi's power-up, the home-turf bonus, results card) and **Soda Shake & Burp** first: tap fast, then time the release; the simplest to play on touch and the least new art.
+### Build order (status 2026-11-29)
+1. ✅ **Animation pass:** each hero's move matches her description (table below). The minigames reuse these moves.
+2. ✅ **Minigame framework** (intro card, countdown, timer, score, Fifi's power-up, the home-turf bonus, results card, saved best scores, a minigame picker) and **Soda Shake & Burp**: tap the left side to shake, the right side to burp along a swinging arrow; more fizz means a longer, wider burp; several drones in one burp score more each; a drone that gets past costs 2 seconds.
 3. **Breath Freeze Tag**, **Sleepy Flick Target Practice**, **Room Clearer**.
 4. Suvaco's and Fifi's minigames, once Deo approves (or changes) the pitches.
 5. **Stink Run** and saved progress.
@@ -101,4 +101,5 @@ Each minigame gets a bot that can play it headless in the tests, like Gassy Donk
 | 2026-11-29 | Fifi as a power-up in every minigame | Kept | Deo said yes; her notes say Fifi's spray "amplifies everyone else's powers". |
 | 2026-11-29 | Backup heroes in the story only | Kept | Deo's choice. |
 | 2026-11-29 | Solo; saves in browser storage; no music until Deo's Suno songs | Kept | Deo's choice. |
+| 2026-11-29 | Soda Shake & Burp controls: left side shakes, right side burps along a swinging arrow; escaped drones cost 2 seconds | Kept | Two big touch zones work with thumbs in landscape, and the swinging arrow is the "time the release" in her idea. The time penalty keeps drones worth stopping without ending the round. *(inferred)* |
 | 2026-11-29 | Flex Laser Gallery (Suvaco), Handstand Snack Guard (Fifi), Stink Run of 4, 1.5× home-turf bonus, boss design, new art drawn from her descriptions | Kept | Claude's pitches from her notes; Deo approved them all. |

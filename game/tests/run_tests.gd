@@ -7,11 +7,13 @@ extends Node
 const SUITES := [
 	"res://tests/test_data.gd",
 	"res://tests/test_puppets.gd",
+	"res://tests/test_minigames.gd",
 ]
 
 
 func _ready() -> void:
 	Audio.muted = true
+	SaveManager.autosave = false
 	var failed := 0
 	var passed := 0
 	for path in SUITES:

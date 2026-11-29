@@ -9,7 +9,8 @@ extends Node
 const SCENES := {
 	"main_menu": "res://scenes/main_menu.tscn",
 	"character_select": "res://scenes/character_select.tscn",
-	"gimmick": "res://scenes/gimmick.tscn",
+	"minigames": "res://scenes/minigames.tscn",
+	"minigame_soda": "res://scenes/minigames/soda.tscn",
 	"story": "res://scenes/story.tscn",
 	"tests": "res://tests/run_tests.tscn",  # developer only: not in exports
 }

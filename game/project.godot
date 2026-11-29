@@ -21,6 +21,7 @@ config/icon="res://icon.png"
 
 [autoload]
 
+SaveManager="*res://scripts/autoload/save_manager.gd"
 GameData="*res://scripts/autoload/game_data.gd"
 Audio="*res://scripts/autoload/audio.gd"
 Router="*res://scripts/autoload/router.gd"
@@ -40,7 +41,7 @@ common/drop_mouse_on_gui_input_disabled=true
 
 [input_devices]
 
-pointing/emulate_touch_from_mouse=true
+pointing/emulate_touch_from_mouse=false
 
 [rendering]
 
