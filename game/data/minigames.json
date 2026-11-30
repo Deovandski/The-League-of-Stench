@@ -61,7 +61,9 @@
       ],
       "goal": "Flex to fire armpit lasers at perfume drones and soap bubbles in a hall of mirrors. Dodge the deodorant sticks and shower heads.",
       "seconds": 60,
-      "scene": ""
+      "scene": "minigame_laser",
+      "how_touch": "Tap the left or right side to flex that arm and fire a laser. Tap both sides together for a double flex (it uses the pump meter). The walls are mirrors: bounced hits score double. Shoot the deodorant sticks, and don't flex under the shower!",
+      "how_keys": "Left and Right flex, Up or Space double flex. F (or Y) for Fifi."
     },
     {
       "id": "snack",

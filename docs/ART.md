@@ -41,6 +41,9 @@ Where each hero's stink comes from (`fx.origin`, and `origin2` for Suvaco's seco
 | `eyedrop.svg` | 80 × 152 | eye drops (Sleepy Flick: they make his eyes water) |
 | `fan.svg` | 160 × 216 | the standing fan that blows clouds away (Room Clearer) |
 | `freshener.svg` | 80 × 160 | the air freshener that shrinks clouds (Room Clearer) |
+| `bubble.svg` | 120 × 120 | soap bubbles (Flex Laser Gallery; tinted lilac for perfume bubbles) |
+| `deodorant.svg` | 70 × 140 | deodorant sticks thrown at Super Suvaco |
+| `shower.svg` | 140 × 80 | the shower head that comes down (Flex Laser Gallery) |
 
 ## App icons
 `public/icon.svg` and `public/icons/*.png`, `game/web/icon_*.png` and `game/icon.png`: the bean emblem on fart green, rendered by `tools/make_art.py` with `rsvg-convert`.
