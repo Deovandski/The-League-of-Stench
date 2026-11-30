@@ -7,7 +7,9 @@
     {
       "id": "soda",
       "name": "Soda Shake & Burp",
-      "heroes": ["arroto"],
+      "heroes": [
+        "arroto"
+      ],
       "goal": "Rapidly tap to shake Super Arroto's soda bottle, then time the release to blast Capitão Fragrância's perfume drones out of the sky.",
       "how_touch": "Tap the left side fast to shake. Tap the right side to burp along the swinging arrow.",
       "how_keys": "Space or Z to shake. Enter or X to burp. F (or Y on a controller) for Fifi.",
@@ -17,15 +19,21 @@
     {
       "id": "freeze",
       "name": "Breath Freeze Tag",
-      "heroes": ["bafo"],
+      "heroes": [
+        "bafo"
+      ],
       "goal": "Use Super Bafo's breath cone to freeze villains in place while avoiding giant flying toothbrushes.",
       "seconds": 60,
-      "scene": ""
+      "scene": "minigame_freeze",
+      "how_touch": "Tap where to breathe: every villain in the breath freezes for 4 seconds. Tap a toothbrush to swat it.",
+      "how_keys": "Left or Right breathes at the nearest villain on that side. Space swats a toothbrush. F (or Y) for Fifi."
     },
     {
       "id": "flick",
       "name": "Sleepy Flick Target Practice",
-      "heroes": ["ramela"],
+      "heroes": [
+        "ramela"
+      ],
       "goal": "Aim and flick eye-crust bombs to glue running villains to the ground before Super Ramela falls asleep.",
       "seconds": 60,
       "scene": ""
@@ -33,7 +41,10 @@
     {
       "id": "room",
       "name": "Room Clearer",
-      "heroes": ["bufa", "chule"],
+      "heroes": [
+        "bufa",
+        "chule"
+      ],
       "goal": "Clear a crowded room of villains before the timer runs out while dodging fans and air fresheners.",
       "seconds": 60,
       "scene": ""
@@ -41,7 +52,9 @@
     {
       "id": "laser",
       "name": "Flex Laser Gallery",
-      "heroes": ["suvaco"],
+      "heroes": [
+        "suvaco"
+      ],
       "goal": "Flex to fire armpit lasers at perfume drones and soap bubbles in a hall of mirrors. Dodge the deodorant sticks and shower heads.",
       "seconds": 60,
       "scene": ""
@@ -49,7 +62,9 @@
     {
       "id": "snack",
       "name": "Handstand Snack Guard",
-      "heroes": ["fifi"],
+      "heroes": [
+        "fifi"
+      ],
       "goal": "Keep Fifi balanced in a handstand and spray Doutor Sabonete's soap minions before they scrub the team's snacks clean.",
       "seconds": 60,
       "scene": ""

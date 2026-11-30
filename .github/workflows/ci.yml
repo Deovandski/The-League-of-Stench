@@ -50,13 +50,14 @@ jobs:
         run: ~/godot/godot --headless --path game --import
       - name: Tests
         run: ~/godot/godot --headless --path game -- --scene=tests
-      - name: The bot plays Soda Shake & Burp (on and off home turf)
+      - name: The bot plays every built minigame (on and off home turf)
         run: |
-          for hero in arroto bafo; do
-            out=$(~/godot/godot --headless --path game --fixed-fps 60 -- --scene=minigame_soda --param=hero:$hero --param=autoplay:1 --param=quit:1 --param=seed:4 --mute=1 | grep MINIGAME)
+          for spec in soda:arroto soda:bafo freeze:bafo freeze:arroto; do
+            game=${spec%%:*}; hero=${spec##*:}
+            out=$(~/godot/godot --headless --path game --fixed-fps 60 -- --scene=minigame_$game --param=hero:$hero --param=autoplay:1 --param=quit:1 --param=seed:4 --mute=1 | grep MINIGAME)
             echo "$out" | tee -a "$GITHUB_STEP_SUMMARY"
             score=$(echo "$out" | sed -n 's/.*score=\([0-9]*\).*/\1/p')
-            [ "${score:-0}" -gt 1000 ] || { echo "::error::the bot only scored ${score:-0} as $hero"; exit 1; }
+            [ "${score:-0}" -gt 1000 ] || { echo "::error::the bot only scored ${score:-0} at $game as $hero"; exit 1; }
           done
 
   translations:

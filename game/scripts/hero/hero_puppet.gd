@@ -12,6 +12,7 @@ const STINK := preload("res://art/fx/stink.svg")
 ## The feet on the 400 x 640 canvas: every part is drawn on that canvas.
 const ANCHOR := Vector2(200, 620)
 const ACTION_EVERY := 2.4
+const WORD_GAP := 0.8
 
 ## How each hero moves when they do their thing (radians and pixels on the canvas). "style" is the effect,
 ## from Deo's mother's notes: Bufa's cloud doubles as a jetpack, Chulé sends stink waves out of his boots,
@@ -57,6 +58,8 @@ var _hop := 0.0
 var _rub := 0.0
 var _spin := 0.0    # 0..1: Fifi's handstand (half a turn around her middle)
 var _bottle: Sprite2D
+var _effects := true
+var _last_word := -10.0
 var _until_action := 0.0
 var _until_puff := 0.0
 var _tween: Tween
@@ -179,7 +182,10 @@ func _process(delta: float) -> void:
 
 ## The hero's move: crouch, pop up with the action face and their effect, sound, a word; then back to idle.
 ## Arroto takes a gulp of soda first; Fifi flips into a handstand while crouching.
-func do_action() -> void:
+## effects = false keeps the pose, face, sound and word but not the clouds and beams: a minigame that draws its own
+## blast (aimed somewhere else) uses that.
+func do_action(effects := true) -> void:
+	_effects = effects
 	if _tween and _tween.is_running():
 		_tween.kill()
 	_spin = 0.0
@@ -220,7 +226,10 @@ func _burst() -> void:
 	Audio.play(str(data.get("sound", "")), randf_range(0.93, 1.08))
 	var count := int(_moves.get("clouds", 6))
 	var size := float(_moves.get("scale", 0.85))
-	match str(_moves.get("style", "")):
+	var style := str(_moves.get("style", "")) if _effects else "none"
+	match style:
+		"none":
+			pass
 		"jetpack":
 			_jetpack(count, size)
 		"rings":
@@ -400,7 +409,13 @@ func _puff(count: int, size: float, big: bool, swirl := false, rainbow := false)
 			_cloud(start, end, s, randf_range(0.9, 1.5), i * 0.03, tint)
 
 
+## A comic word pops up near the stink. Words live on their own (top_level), in screen space: they don't flip
+## when the hero turns around, and they stay on screen near the edges. At most one every WORD_GAP seconds.
 func _word(text: String) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _last_word < WORD_GAP:
+		return
+	_last_word = now
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", UiTheme.FONT_BOLD)
@@ -408,31 +423,28 @@ func _word(text: String) -> void:
 	l.add_theme_color_override("font_color", UiTheme.TOXIC)
 	l.add_theme_constant_override("outline_size", 16)
 	l.add_theme_color_override("font_outline_color", UiTheme.INK)
+	l.top_level = true
 	l.z_index = 5
 	_fx.add_child(l)
 	l.reset_size()
-	l.pivot_offset = l.size / 2
+	var k := absf(_fx.get_global_transform().x.x)
 	var fx: Dictionary = _rig.get("fx", {})
 	var d: Array = fx.get("dir", [1, 0])
 	var at := _fx_point("origin") + Vector2(d[0], d[1]).normalized() * 120 + Vector2(0, -90)
 	at.x = clampf(at.x, -150, 150)
 	at.y = minf(at.y, -200)
-	l.position = at - l.size / 2
-	# keep long words ("BUUUURP-KA-BOOM!") on screen when the hero stands near an edge
-	var k := global_scale.x
+	var center := _fx.to_global(at)
+	var half := l.size * k / 2.0
 	var vw := get_viewport_rect().size.x
-	var left := global_position.x + l.position.x * k
-	var right := left + l.size.x * k
-	if left < 10:
-		l.position.x += (10 - left) / k
-	elif right > vw - 10:
-		l.position.x -= (right - vw + 10) / k
+	center.x = clampf(center.x, half.x + 10.0, vw - half.x - 10.0)
+	l.pivot_offset = l.size / 2
+	l.position = center - l.size / 2
 	l.rotation = randf_range(-0.25, 0.25)
 	l.scale = Vector2.ZERO
 	var tw := l.create_tween()
-	tw.tween_property(l, "scale", Vector2.ONE * 1.15, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(l, "scale", Vector2.ONE, 0.1)
-	tw.parallel().tween_property(l, "position:y", l.position.y - 30, 1.0)
+	tw.tween_property(l, "scale", Vector2.ONE * k * 1.15, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(l, "scale", Vector2.ONE * k, 0.1)
+	tw.parallel().tween_property(l, "position:y", l.position.y - 30 * k, 1.0)
 	tw.tween_property(l, "modulate:a", 0.0, 0.3).set_delay(0.5)
 	tw.tween_callback(l.queue_free)
 
