@@ -27,6 +27,8 @@ var autoplay := false
 var end_title := "TIME'S UP!"
 ## Who runs by as the power-up: Fifi, except in her own minigame (Super Bufa, her best friend).
 var helper_id := "fifi"
+## The boss fight sets this when the League wins (the run records it).
+var won := false
 
 var _amplified_left := 0.0
 var _hud: Control
@@ -376,10 +378,38 @@ func _finish() -> void:
 	_hide_fifi()
 	# the test bot never touches the player's save
 	var is_best := false if autoplay else SaveManager.record(minigame_id, score)
-	if Router.params.get("quit", "") == "1":
-		print("MINIGAME %s hero=%s score=%d" % [minigame_id, hero_id, score])
+	var in_run := GameData.in_run()
+	var run_best := false
+	if in_run:
+		GameData.run_add(score)
+		if minigame_id == "boss":
+			run_best = false if autoplay else SaveManager.record_run(int(GameData.run["total"]), won)
+	if autoplay and in_run:
+		print("RUN %s hero=%s score=%d total=%d%s" % [minigame_id, hero_id, score, int(GameData.run["total"]), " boss=%s" % ("win" if won else "lose") if minigame_id == "boss" else ""])
+		if minigame_id != "boss":
+			Router.go("run_next", run_params())
+			return
+		GameData.end_run()
+		if Router.params.get("quit", "") == "1":
+			get_tree().quit()
+			return
+	elif Router.params.get("quit", "") == "1":
+		print("MINIGAME %s hero=%s score=%d%s" % [minigame_id, hero_id, score, " boss=%s" % ("win" if won else "lose") if minigame_id == "boss" else ""])
 		get_tree().quit()
 		return
+	_show_results(is_best, in_run, run_best)
+
+
+## Router params for the next screen of a run (the hero, and the test bot's settings).
+func run_params() -> Dictionary:
+	var p := {"hero": hero_id}
+	for k in ["autoplay", "seed", "quit"]:
+		if Router.params.has(k):
+			p[k] = Router.params[k]
+	return p
+
+
+func _show_results(is_best: bool, in_run: bool, run_best: bool) -> void:
 	_overlay = PanelContainer.new()
 	_overlay.z_index = 30
 	add_child(_overlay)
@@ -394,12 +424,36 @@ func _finish() -> void:
 	var b := UiTheme.label("NEW BEST!" if is_best else "Best: %d" % SaveManager.best(minigame_id), 28, UiTheme.LIME_LIGHT, true, 6)
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(b)
+	if in_run:
+		var total := UiTheme.label("Run total: %d" % int(GameData.run.get("total", 0)), 30, UiTheme.CREAM, true, 6)
+		total.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(total)
+		if minigame_id == "boss" and run_best:
+			var rb := UiTheme.label("NEW BEST RUN!", 28, UiTheme.TOXIC, true, 6)
+			rb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			v.add_child(rb)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 16)
-	var again := UiTheme.button("Play again", func() -> void: Router.go(str(info.get("scene", "")), {"hero": hero_id}), 220, 64)
-	row.add_child(again)
-	row.add_child(UiTheme.button("Minigames", func() -> void: Router.go("minigames"), 200, 64))
+	var again: Button
+	if in_run and minigame_id != "boss":
+		var label := "Boss fight ›" if GameData.run_next_id() == "boss" else "Next ›"
+		again = UiTheme.button(label, func() -> void: Router.go("run_next", run_params()), 240, 64)
+		row.add_child(again)
+		row.add_child(UiTheme.button("Quit run", func() -> void:
+			GameData.end_run()
+			Router.go("minigames"), 200, 64))
+	elif in_run:
+		GameData.end_run()
+		again = UiTheme.button("New run", func() -> void:
+			GameData.start_run(hero_id)
+			Router.go("run_next", {"hero": hero_id}), 220, 64)
+		row.add_child(again)
+		row.add_child(UiTheme.button("Minigames", func() -> void: Router.go("minigames"), 200, 64))
+	else:
+		again = UiTheme.button("Play again", func() -> void: Router.go(str(info.get("scene", "")), {"hero": hero_id}), 220, 64)
+		row.add_child(again)
+		row.add_child(UiTheme.button("Minigames", func() -> void: Router.go("minigames"), 200, 64))
 	v.add_child(row)
 	_center(_overlay)
 	again.grab_focus.call_deferred()

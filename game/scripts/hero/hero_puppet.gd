@@ -26,6 +26,9 @@ const MOVES := {
 	"arroto": {"style": "burp", "lean": -0.05, "head": -0.22, "hop": 16, "clouds": 6, "scale": 0.8},
 	"ramela": {"style": "crust", "lean": 0.03, "hop": 14, "clouds": 2, "scale": 0.6, "flick": -0.7},
 	"fifi": {"style": "spray", "lean": 0.0, "hop": 24, "clouds": 9, "scale": 0.65, "tail": 0.35, "center": 165},
+	# the villains (the boss fight): a pose and a face, no stink
+	"fragrancia": {"style": "none", "lean": -0.05, "head": -0.1, "hop": 10, "clouds": 0, "scale": 0.6},
+	"sabonete": {"style": "none", "lean": 0.05, "hop": 12, "clouds": 0, "scale": 0.6},
 }
 const RING := preload("res://art/fx/ring.svg")
 const BEAM := preload("res://art/fx/beam.svg")
@@ -76,6 +79,7 @@ func setup(id: String) -> HeroPuppet:
 	_root = Node2D.new()
 	add_child(_root)
 	var pivots: Dictionary = _rig.get("pivots", {})
+	var folder := str(_rig.get("folder", "heroes"))
 	for part in _rig.get("order", []):
 		var pivot := ANCHOR
 		if pivots.has(part):
@@ -85,11 +89,11 @@ func setup(id: String) -> HeroPuppet:
 		node.position = pivot - ANCHOR
 		_root.add_child(node)
 		_pivots[part] = node
-		var s := _sprite("res://art/heroes/%s/%s.svg" % [id, part], pivot)
+		var s := _sprite("res://art/%s/%s/%s.svg" % [folder, id, part], pivot)
 		node.add_child(s)
 		if part == "head":
 			_head_idle = s
-			_head_action = _sprite("res://art/heroes/%s/head_action.svg" % id, pivot)
+			_head_action = _sprite("res://art/%s/%s/head_action.svg" % [folder, id], pivot)
 			_head_action.visible = false
 			node.add_child(_head_action)
 	_fx = Node2D.new()

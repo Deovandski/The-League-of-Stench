@@ -61,6 +61,18 @@ func record(minigame_id: String, score: int) -> bool:
 	return is_best
 
 
+## Records a finished Stink Run; returns true for a new best run.
+func record_run(total: int, boss_beaten: bool) -> bool:
+	data["runs"] = int(data["runs"]) + 1
+	var is_best := total > int(data["best_run"])
+	if is_best:
+		data["best_run"] = total
+	if boss_beaten:
+		data["boss_beaten"] = true
+	save()
+	return is_best
+
+
 func set_last_hero(id: String) -> void:
 	if data["last_hero"] != id:
 		data["last_hero"] = id

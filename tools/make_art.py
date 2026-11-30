@@ -509,6 +509,91 @@ def fifi() -> dict:
     }
 
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# The villains, drawn from Deo's mother's descriptions (game/data/lore.json): no reference picture.
+# ---------------------------------------------------------------------------------------------------------------
+def fragrancia() -> dict:
+    """Capitão Fragrância: "an arrogant, overly clean villain who tries to trap the city in giant bubbles of
+    overpowering perfume and soap." Spotless white and lilac, chin up, a perfume sprayer in hand."""
+    wh, li, pu, gold = "#fbf8ff", "#c9a3f5", "#8e4fc6", "#e8c94a"
+    cape = shape([(140, 214), (260, 214), (300, 360), (330, 600), (290, 582), (250, 604), (200, 584), (150, 604),
+                  (110, 582), (70, 600), (100, 360)], pu, tension=.8)
+    legs = [limb((182, 412), (176, 566), 18, 15, wh), limb((218, 412), (224, 566), 18, 15, wh),
+            boot(150, 196, 550, li, 12), boot(204, 250, 550, li, 12)]
+    body = shape([(140, 210), (260, 210), (266, 280), (244, 360), (246, 420), (154, 420), (156, 360), (134, 280)], wh, tension=.8)
+    sash = poly([(146, 222), (170, 214), (254, 370), (232, 380)], li, 4)
+    belt = shape([(154, 396), (246, 396), (248, 418), (152, 418)], gold, 4.5, tension=.4)
+    arm_l = [limb((146, 226), (104, 318), 17, 14, wh), limb((104, 318), (160, 392), 14, 13, wh), glove((160, 394), 16, li, 30)]
+    arm_r = [limb((254, 226), (300, 190), 17, 14, wh), limb((300, 190), (316, 120), 14, 13, wh), glove((316, 112), 16, li)]
+    sprayer = (shape([(302, 72), (330, 72), (336, 100), (296, 100)], "#efe3ff", 4.5, tension=.4)
+               + limb((336, 84), (352, 80), 4, 4, gold) + ell(360, 78, 11, 11, "#d63a8a", 4))
+    body_svg = [*legs, body, sash, belt, *arm_l, *arm_r, sprayer, emblem(200, 290, 26, li, "#efe3ff", "bottle")]
+
+    def head(action: bool) -> str:
+        neck = limb((200, 176), (200, 214), 13, 14, SKIN)
+        face = shape([(200, 88), (240, 102), (248, 144), (236, 182), (200, 196), (164, 182), (152, 144), (160, 102)], SKIN, 4.5)
+        hair = shape([(150, 120), (152, 78), (184, 56), (232, 56), (258, 84), (250, 120), (236, 96), (200, 90), (168, 98)], "#f2d27a", 4.5, tension=.7)
+        curl = line([(188, 62), (206, 48), (222, 60)], 5, "#d9b75a")
+        parts = [neck, face, hair, curl]
+        if action:
+            # slipping on his own soap: wide eyes, open mouth
+            parts += [eye(180, 136, 12, (0, -0.4)), eye(220, 136, 12, (0, -0.4)),
+                      ell(200, 176, 14, 16, "#7a2b22", 4.5),
+                      line([(166, 114), (190, 108)], 4.5), line([(210, 108), (234, 114)], 4.5)]
+        else:
+            # smug: half-closed eyes, nose in the air, a curly moustache
+            parts += [eye(180, 138, 11, (0.3, -0.2), 0.55), eye(220, 138, 11, (0.3, -0.2), 0.55),
+                      line([(166, 118), (192, 124)], 4.5), line([(208, 124), (234, 118)], 4.5),
+                      line([(170, 168), (186, 160), (200, 164), (214, 160), (230, 168)], 5, "#d9b75a"),
+                      line([(188, 178), (204, 182), (216, 176)], 4)]
+        parts.append(line([(200, 140), (210, 156), (198, 158)], 4))
+        return svg(*parts)
+
+    return {
+        "parts": {"cape": svg(cape), "body": svg(*body_svg), "head": head(False), "head_action": head(True)},
+        "pivots": {"cape": [200, 216], "head": [200, 212]},
+        "fx": {"origin": [360, 78], "dir": [-1, 0.2]},
+    }
+
+
+def sabonete() -> dict:
+    """Doutor Sabonete (Dr. Soap): "Capitão Fragrância's assistant who shoots slippery bubbles to trip the
+    heroes." A short scientist in a lab coat whose head is a bar of soap, with a bubble blaster."""
+    coat, glove_c, soap = "#fbf8ff", "#9fd6e8", "#bfe8f5"
+    legs = [limb((182, 520), (178, 586), 16, 14, "#6c757d"), limb((218, 520), (222, 586), 16, 14, "#6c757d"),
+            boot(152, 198, 576, "#2c2b31", 10), boot(202, 248, 576, "#2c2b31", 10)]
+    coat_body = shape([(150, 360), (250, 360), (268, 450), (272, 536), (128, 536), (132, 450)], coat, tension=.7)
+    lapels = poly([(200, 362), (176, 362), (196, 420)], "#e8e8f0", 3.5) + poly([(200, 362), (224, 362), (204, 420)], "#e8e8f0", 3.5)
+    pocket = f'<rect x="216" y="430" width="30" height="26" fill="#e8e8f0" stroke="{INK}" stroke-width="3"/>' + line([(224, 430), (224, 416)], 4, "#4cc3d9")
+    arm_l = [limb((156, 372), (128, 452), 15, 13, coat), glove((126, 462), 15, glove_c)]
+    arm_r = [limb((244, 372), (286, 430), 15, 13, coat), glove((292, 434), 15, glove_c)]
+    blaster = (shape([(286, 410), (346, 400), (350, 432), (290, 444)], "#4cc3d9", 4.5, tension=.3) + ell(356, 416, 14, 14, "#e8f8ff", 4)
+               + ell(380, 396, 10, 10, "#e8f8ff", 3) + ell(372, 372, 6, 6, "#e8f8ff", 2.5))
+    body_svg = [*legs, coat_body, lapels, pocket, *arm_l, *arm_r, blaster]
+
+    def head(action: bool) -> str:
+        bar = shape([(140, 250), (164, 230), (236, 230), (260, 250), (260, 340), (236, 362), (164, 362), (140, 340)], soap, 5, tension=.5)
+        shine = line([(154, 260), (154, 330)], 7, "#ffffff")
+        goggles = ell(178, 286, 20, 18, "#e8f8ff", 5) + ell(222, 286, 20, 18, "#e8f8ff", 5) + line([(198, 286), (202, 286)], 5) + line([(140, 282), (158, 284)], 5) + line([(242, 284), (260, 282)], 5)
+        bubbles = ell(160, 222, 10, 10, "#ffffff", 3) + ell(244, 218, 8, 8, "#ffffff", 3)
+        parts = [bar, shine, bubbles, goggles]
+        if action:
+            parts += [f'<circle cx="178" cy="286" r="9" fill="{INK}"/><circle cx="222" cy="286" r="9" fill="{INK}"/>', ell(200, 328, 14, 12, "#7a2b22", 4)]
+        else:
+            parts += [f'<circle cx="182" cy="290" r="7" fill="{INK}"/><circle cx="226" cy="290" r="7" fill="{INK}"/>',
+                      line([(180, 330), (200, 322), (222, 330)], 5), line([(160, 262), (190, 270)], 5), line([(210, 270), (240, 262)], 5)]
+        return svg(*parts)
+
+    return {
+        "parts": {"body": svg(*body_svg), "head": head(False), "head_action": head(True)},
+        "pivots": {"head": [200, 360]},
+        "fx": {"origin": [366, 410], "dir": [1, -0.3]},
+    }
+
+
+VILLAINS = {"fragrancia": fragrancia, "sabonete": sabonete}
+
 HEROES = {"bufa": bufa, "chule": chule, "suvaco": suvaco, "bafo": bafo, "arroto": arroto, "ramela": ramela, "fifi": fifi}
 DEFAULT_ORDER = ["tail", "cape", "arm_l", "arm_r", "body", "head"]
 
@@ -730,11 +815,12 @@ def inner(svg_text: str) -> str:
 
 def main() -> None:
     global _CLIP
-    rigs: dict = {"canvas": [W, H], "ground_y": 620, "heroes": {}}
-    for hid, fn in HEROES.items():
+    rigs: dict = {"canvas": [W, H], "ground_y": 620, "heroes": {}, "villains": {}}
+    for hid, fn in [*HEROES.items(), *VILLAINS.items()]:
+        kind = "villains" if hid in VILLAINS else "heroes"
         _CLIP = 0
         spec = fn()
-        folder = ART / "heroes" / hid
+        folder = ART / kind / hid
         if folder.exists():
             shutil.rmtree(folder)
         folder.mkdir(parents=True)
@@ -743,7 +829,7 @@ def main() -> None:
         order = spec.get("order") or [p for p in DEFAULT_ORDER if p in spec["parts"]]
         portrait = svg(*(inner(spec["parts"][p]) for p in order))
         (folder / "portrait.svg").write_text(portrait, encoding="utf-8")
-        rigs["heroes"][hid] = {"order": order, "pivots": spec["pivots"], "fx": spec["fx"]}
+        rigs[kind][hid] = {"order": order, "pivots": spec["pivots"], "fx": spec["fx"], "folder": kind}
     fx = ART / "fx"
     fx.mkdir(parents=True, exist_ok=True)
     (fx / "cloud.svg").write_text(cloud_svg(), encoding="utf-8")
@@ -758,7 +844,7 @@ def main() -> None:
     rigs["_about"] = "Generated by tools/make_art.py: part order (back to front) and pivots on the 400x640 canvas. Re-run the script; don't edit."
     (ROOT / "game/data/rigs.json").write_text(json.dumps(rigs, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     make_icons()
-    print(f"drew {len(HEROES)} heroes into {ART.relative_to(ROOT)}/heroes and rigs into game/data/rigs.json")
+    print(f"drew {len(HEROES)} heroes and {len(VILLAINS)} villains into {ART.relative_to(ROOT)}/heroes and rigs into game/data/rigs.json")
 
 
 def make_icons() -> None:

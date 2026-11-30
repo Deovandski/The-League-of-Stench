@@ -71,8 +71,8 @@ Capitão Fragrância, Doutor Sabonete, perfume drones and cannons, soap bubbles 
 2. ✅ **Minigame framework** (intro card, countdown, timer, score, Fifi's power-up, the home-turf bonus, results card, saved best scores, a minigame picker) and **Soda Shake & Burp**: tap the left side to shake, the right side to burp along a swinging arrow; more fizz means a longer, wider burp; several drones in one burp score more each; a drone that gets past costs 2 seconds.
 3. ✅ **Breath Freeze Tag** (#4), ✅ **Sleepy Flick Target Practice** (#5), ✅ **Room Clearer** (#6).
 4. ✅ **Flex Laser Gallery** (#7), ✅ **Handstand Snack Guard** (#8).
-5. **Stink Run** and saved progress.
-6. **The Mega Stink Combo** boss.
+5. ✅ **Stink Run** (#9) and saved progress.
+6. ✅ **The Mega Stink Combo** boss (#10).
 Each minigame gets a bot that can play it headless in the tests, like Gassy Donkey's.
 
 ### Animation pass (from her power descriptions)
@@ -109,4 +109,7 @@ Each minigame gets a bot that can play it headless in the tests, like Gassy Donk
 | 2026-11-30 | Room Clearer waves of 5, 7, 9, 11 and 13 minions | Kept | The test bot clears them with about 28 s left, so a person can finish too. *(inferred)* |
 | 2026-11-30 | Flex Laser Gallery: fixed laser angles (up-left, up-right); mirror walls bounce a beam once, a bounced hit scores double; tap both sides together for a double flex that uses the pump meter; deodorant sticks thrown at him (a laser knocks them away, a hit = "fresh" for 3 s) and a shower head that comes down (flexing under it = fresh) | Kept | Deo's choices on issue #7. The lasers fire at 25° so they reach the mirrors. |
 | 2026-11-30 | Handstand Snack Guard: drag to balance; tap a minion to spray it; a snack meter (scrubbed clean = round over); lean too far = dizzy 3 s, the spray goes everywhere, snacks included; in Fifi's own game Super Bufa runs by as the power-up | Kept | Deo's choices on issue #8. Any hero can play, so every hero can do a handstand. |
+| 2026-11-30 | Stink Run: four of the six minigames at random, no repeats; a "Next up" card with the running total between them; one hero for the whole run; every minigame stays open in Practice; the minigames screen has a big STINK RUN button above the Practice list | Kept | Deo's choices on issue #9. |
+| 2026-11-30 | Boss fight: Capitão Fragrância and Doutor Sabonete drawn by Claude from her descriptions; generous timing (about 0.6 s to tap a lit icon, a miss takes a little off the meter); a landed bubble traps a hero for 3 s; three heroes trapped at once and he wins | Kept | Deo's choices on issue #10. |
+| 2026-11-30 | The run's points give the boss's combo meter a head start (total ÷ 250,000, at most 35%) | Kept | From the approved plan ("points from the run make the boss easier"). The numbers are Claude's. *(inferred)* |
 | 2026-11-29 | Flex Laser Gallery (Suvaco), Handstand Snack Guard (Fifi), Stink Run of 4, 1.5× home-turf bonus, boss design, new art drawn from her descriptions | Kept | Claude's pitches from her notes; Deo approved them all. |

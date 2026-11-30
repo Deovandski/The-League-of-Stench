@@ -52,13 +52,19 @@ jobs:
         run: ~/godot/godot --headless --path game -- --scene=tests
       - name: The bot plays every built minigame (on and off home turf)
         run: |
-          for spec in soda:arroto soda:bafo freeze:bafo freeze:arroto flick:ramela flick:bufa room:bufa room:chule room:suvaco laser:suvaco laser:bafo snack:fifi snack:bafo; do
+          for spec in soda:arroto soda:bafo freeze:bafo freeze:arroto flick:ramela flick:bufa room:bufa room:chule room:suvaco laser:suvaco laser:bafo snack:fifi snack:bafo boss:bafo; do
             game=${spec%%:*}; hero=${spec##*:}
             out=$(~/godot/godot --headless --path game --fixed-fps 60 -- --scene=minigame_$game --param=hero:$hero --param=autoplay:1 --param=quit:1 --param=seed:4 --mute=1 | grep MINIGAME)
             echo "$out" | tee -a "$GITHUB_STEP_SUMMARY"
             score=$(echo "$out" | sed -n 's/.*score=\([0-9]*\).*/\1/p')
             [ "${score:-0}" -gt 1000 ] || { echo "::error::the bot only scored ${score:-0} at $game as $hero"; exit 1; }
           done
+      - name: The bot plays a whole Stink Run and beats the boss
+        run: |
+          out=$(~/godot/godot --headless --path game --fixed-fps 60 -- --scene=run_next --param=hero:arroto --param=autoplay:1 --param=quit:1 --param=seed:4 --mute=1 | grep RUN)
+          echo "$out" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$(echo "$out" | wc -l)" -eq 5 ] || { echo "::error::a run should be four minigames and the boss"; exit 1; }
+          echo "$out" | tail -1 | grep -q "boss=win" || { echo "::error::the bot didn't beat the boss"; exit 1; }
 
   translations:
     name: Translations (reports only, never blocks)

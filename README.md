@@ -24,7 +24,8 @@ From the reference picture in [legacy/](legacy):
 | Fifi | Mascote Gambá | The League's skunk mascot |
 
 ## What's here so far
-- **The app:** a Godot 4.7 game, landscape only, that plays in the browser and installs as an app. Main menu → **Play** → pick your stinker (every hero idles; tap one and they do their move while their info card appears) → **Play** → the gimmick games, which are next to be built.
+- **The app:** a Godot 4.7 game, landscape only, that plays in the browser and installs as an app. Main menu → **Play** → pick your stinker (every hero idles; tap one and they do their move while their info card appears) → **Play** → a **Stink Run** (four of six minigames, then the **Mega Stink Combo** boss fight against Capitão Fragrância) or **Practice** any minigame on its own. Best scores and runs are saved in the browser.
+- **The minigames:** Soda Shake & Burp, Breath Freeze Tag, Sleepy Flick Target Practice and Room Clearer (my mother's ideas), Flex Laser Gallery and Handstand Snack Guard. Any hero can play any of them; each hero gets a bonus in their own, and Fifi runs by as a power-up.
 - **The art:** every hero redrawn as a cartoon puppet from the reference picture (`tools/make_art.py`), so they can move. Sounds are synthesized (`tools/make_audio.py`).
 - **The website:** Astro + TypeScript from [Deovandski-repo-template](https://github.com/Deovandski/Deovandski-repo-template), in "fart green", with the story, the heroes and a Play button. Translated into 14 languages in batches (see CLAUDE.md).
 

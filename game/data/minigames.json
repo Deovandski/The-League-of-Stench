@@ -1,5 +1,5 @@
 {
-  "_about": "The minigames. 'goal' is Deo's mother's description (legacy/2026-11-29_character_and_story_notes.txt) or, for Suvaco's and Fifi's, Claude's pitch that Deo approved (docs/DESIGN.md). 'heroes' get the home-turf bonus (1.5x points). 'scene' is a key in Router.SCENES; empty means not built yet.",
+  "_about": "The minigames. 'goal' is Deo's mother's description (legacy/2026-11-29_character_and_story_notes.txt) or, for Suvaco's and Fifi's, Claude's pitch that Deo approved (docs/DESIGN.md). 'heroes' get the home-turf bonus (1.5x points). 'scene' is a key in Router.SCENES; empty means not built yet. 'boss': true is the Mega Stink Combo (the end of a Stink Run, also playable on its own).",
   "home_turf_multiplier": 1.5,
   "amplified_multiplier": 2.0,
   "amplified_seconds": 6,
@@ -76,6 +76,17 @@
       "scene": "minigame_snack",
       "how_touch": "Drag left and right to keep the handstand balanced. Tap a minion to spray it before it scrubs the snacks. Lean too far and you get dizzy!",
       "how_keys": "Hold Left or Right to lean, Space sprays the minion closest to the snacks. F (or Y) for the power-up."
+    },
+    {
+      "id": "boss",
+      "name": "The Mega Stink Combo",
+      "heroes": [],
+      "boss": true,
+      "goal": "Capitão Fragrância is trying to trap the city in perfume bubbles. Tap each hero as they light up to build the Mega Stink Combo, and pop his bubbles before they trap the League!",
+      "how_touch": "Tap a hero's icon when it lights up. Tap the lilac bubbles to pop them. If three heroes are trapped at once, he wins!",
+      "how_keys": "1 to 7 tap a hero's icon (Enter taps the lit one). Space pops the lowest bubble. F (or Y) for Fifi.",
+      "seconds": 60,
+      "scene": "minigame_boss"
     }
   ]
 }

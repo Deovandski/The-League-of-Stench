@@ -7,6 +7,7 @@
  "ground_y": 620,
  "heroes": {
   "arroto": {
+   "folder": "heroes",
    "fx": {
     "dir": [
      1,
@@ -34,6 +35,7 @@
    }
   },
   "bafo": {
+   "folder": "heroes",
    "fx": {
     "dir": [
      1,
@@ -61,6 +63,7 @@
    }
   },
   "bufa": {
+   "folder": "heroes",
    "fx": {
     "dir": [
      -1,
@@ -88,6 +91,7 @@
    }
   },
   "chule": {
+   "folder": "heroes",
    "fx": {
     "dir": [
      0,
@@ -115,6 +119,7 @@
    }
   },
   "fifi": {
+   "folder": "heroes",
    "fx": {
     "dir": [
      -1,
@@ -147,6 +152,7 @@
    }
   },
   "ramela": {
+   "folder": "heroes",
    "fx": {
     "dir": [
      1,
@@ -179,6 +185,7 @@
    }
   },
   "suvaco": {
+   "folder": "heroes",
    "fx": {
     "dir": [
      -1,
@@ -211,6 +218,59 @@
     "head": [
      200,
      186
+    ]
+   }
+  }
+ },
+ "villains": {
+  "fragrancia": {
+   "folder": "villains",
+   "fx": {
+    "dir": [
+     -1,
+     0.2
+    ],
+    "origin": [
+     360,
+     78
+    ]
+   },
+   "order": [
+    "cape",
+    "body",
+    "head"
+   ],
+   "pivots": {
+    "cape": [
+     200,
+     216
+    ],
+    "head": [
+     200,
+     212
+    ]
+   }
+  },
+  "sabonete": {
+   "folder": "villains",
+   "fx": {
+    "dir": [
+     1,
+     -0.3
+    ],
+    "origin": [
+     366,
+     410
+    ]
+   },
+   "order": [
+    "body",
+    "head"
+   ],
+   "pivots": {
+    "head": [
+     200,
+     360
     ]
    }
   }

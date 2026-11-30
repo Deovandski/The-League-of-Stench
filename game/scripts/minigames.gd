@@ -1,7 +1,7 @@
 extends Screen
-## Pick a minigame. The chosen hero stands on the left doing their idle; every minigame shows its home-turf
-## heroes and your best score. Ones not built yet say "Coming soon". The Stink Run (four minigames and the
-## Mega Stink Combo boss) comes once enough minigames exist (docs/DESIGN.md).
+## Run or Practice (Deo's choices on issue #9): a big STINK RUN button (four minigames at random, then the
+## Mega Stink Combo boss) above the Practice list, where every minigame (and the boss) can be played on its
+## own. The chosen hero stands on the left; every card shows its home-turf heroes and your best score.
 ## Tap the hero to see their move.
 
 var _puppet: HeroPuppet
@@ -15,6 +15,7 @@ func _ready() -> void:
 	if GameData.hero(id).is_empty():
 		id = str(GameData.heroes[0]["id"])
 	GameData.chosen = id
+	GameData.end_run()
 	SaveManager.set_last_hero(id)
 	var h := GameData.hero(id)
 
@@ -32,6 +33,20 @@ func _ready() -> void:
 	name.set_meta("hero_name", true)
 	add_child(name)
 
+	var run_box := HBoxContainer.new()
+	run_box.add_theme_constant_override("separation", 16)
+	add_child(run_box)
+	var run := UiTheme.button("STINK RUN ›", func() -> void:
+		GameData.start_run(id)
+		Router.go("run_next", {"hero": id}), 340, 72)
+	run.add_theme_font_size_override("font_size", 34)
+	run_box.add_child(run)
+	var run_info := UiTheme.label("Four minigames, then the boss!\nBest run: %d · Runs: %d%s" % [int(SaveManager.data["best_run"]), int(SaveManager.data["runs"]),
+		" · Boss beaten!" if SaveManager.data["boss_beaten"] else ""], 20, UiTheme.LIME_LIGHT, true, 6)
+	run_box.add_child(run_info)
+	var practice := UiTheme.label("Practice", 26, UiTheme.TOXIC, true, 6)
+	add_child(practice)
+
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 16)
@@ -43,22 +58,18 @@ func _ready() -> void:
 		grid.add_child(b)
 		if first == null and not b.disabled:
 			first = b
-	var soon := UiTheme.label("Coming next: the Stink Run (four minigames in a row) and the Mega Stink Combo boss fight!", 20, UiTheme.LIME_LIGHT, true, 6)
-	soon.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(soon)
 
 	var layout := func() -> void:
 		var sz := get_viewport_rect().size
 		_puppet.position = Vector2(clampf(sz.x * 0.16, 150, 260), sz.y - 40)
 		name.size = Vector2(320, 0)
 		name.position = Vector2(_puppet.position.x - 160, 96)
-		grid.position = Vector2(_puppet.position.x + 170, 100)
-		soon.position = Vector2(grid.position.x, sz.y - 60)
-		soon.size = Vector2(sz.x - grid.position.x - 30, 0)
+		run_box.position = Vector2(_puppet.position.x + 170, 92)
+		practice.position = Vector2(run_box.position.x, 176)
+		grid.position = Vector2(run_box.position.x, 212)
 	get_viewport().size_changed.connect(layout)
 	layout.call()
-	if first:
-		first.grab_focus.call_deferred()
+	run.grab_focus.call_deferred()
 
 
 func _card(m: Dictionary, hero_id: String) -> Button:
@@ -66,7 +77,7 @@ func _card(m: Dictionary, hero_id: String) -> Button:
 	var heroes: Array[String] = []
 	for hid in m.get("heroes", []):
 		heroes.append(str(GameData.hero(str(hid)).get("name", hid)))
-	var lines := [str(m["name"]), "Home turf: %s" % " / ".join(heroes)]
+	var lines := [str(m["name"]), "Home turf: %s" % " / ".join(heroes) if not heroes.is_empty() else "The whole League vs Capitão Fragrância"]
 	if built:
 		var best := SaveManager.best(str(m["id"]))
 		lines.append("Best: %d" % best if best > 0 else "Not played yet")
@@ -74,9 +85,9 @@ func _card(m: Dictionary, hero_id: String) -> Button:
 		lines.append("Coming soon")
 	var b := Button.new()
 	b.text = "\n".join(lines)
-	b.custom_minimum_size = Vector2(420, 104)
+	b.custom_minimum_size = Vector2(420, 96)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.add_theme_font_size_override("font_size", 21)
+	b.add_theme_font_size_override("font_size", 19)
 	b.disabled = not built
 	if GameData.home_turf(str(m["id"]), hero_id):
 		b.text = "★ " + b.text

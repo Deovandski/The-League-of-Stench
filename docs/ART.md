@@ -21,6 +21,14 @@ Drawn by `tools/make_art.py`. Every part is an SVG on the same **400 × 640** ca
 
 Where each hero's stink comes from (`fx.origin`, and `origin2` for Suvaco's second armpit) and which way it blows (`fx.dir`) are in `rigs.json` too.
 
+## Villain puppets: `game/art/villains/<id>/`
+Drawn by `tools/make_art.py` from Deo's mother's descriptions (there's no reference picture for them), on the same 400 × 640 canvas and in the same style as the heroes, with `body`, `head`, `head_action` (and `cape` for Capitão Fragrância). Their rigs are under `"villains"` in `game/data/rigs.json`.
+
+| Villain | Look |
+|---|---|
+| `fragrancia` (Capitão Fragrância) | Spotless white suit with a lilac sash, purple cape, a perfume-bottle emblem, a slick blond quiff and a curly moustache, chin up, holding a perfume sprayer. His action face is the shock of slipping on his own soap. |
+| `sabonete` (Doutor Sabonete) | A short scientist in a lab coat with goggles, whose head is a bar of soap, holding a bubble blaster. |
+
 ## Effects: `game/art/fx/`
 | File | Size | Used for |
 |---|---|---|
