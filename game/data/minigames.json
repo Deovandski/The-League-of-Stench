@@ -49,7 +49,9 @@
       ],
       "goal": "Clear a crowded room of villains before the timer runs out while dodging fans and air fresheners.",
       "seconds": 60,
-      "scene": ""
+      "scene": "minigame_room",
+      "how_touch": "Tap to puff a stink cloud there (three puffs, they recharge). Minions that stay in a cloud faint. Tap a fan or an air freshener to break it. Clear five waves!",
+      "how_keys": "Left and Right move the target, Space puffs, X breaks the nearest fan or freshener. F (or Y) for Fifi."
     },
     {
       "id": "laser",

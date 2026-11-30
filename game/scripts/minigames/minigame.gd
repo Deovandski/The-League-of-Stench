@@ -364,7 +364,7 @@ func _finish() -> void:
 		return
 	finished = true
 	running = false
-	time_left = 0.0
+	time_left = maxf(time_left, 0.0)
 	_update_hud()
 	_hide_fifi()
 	# the test bot never touches the player's save

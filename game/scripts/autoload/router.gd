@@ -13,6 +13,7 @@ const SCENES := {
 	"minigame_soda": "res://scenes/minigames/soda.tscn",
 	"minigame_freeze": "res://scenes/minigames/freeze.tscn",
 	"minigame_flick": "res://scenes/minigames/flick.tscn",
+	"minigame_room": "res://scenes/minigames/room.tscn",
 	"story": "res://scenes/story.tscn",
 	"tests": "res://tests/run_tests.tscn",  # developer only: not in exports
 }
