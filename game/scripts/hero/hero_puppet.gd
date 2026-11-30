@@ -60,6 +60,7 @@ var _spin := 0.0    # 0..1: Fifi's handstand (half a turn around her middle)
 var _bottle: Sprite2D
 var _effects := true
 var _last_word := -10.0
+var _handstand := false
 var _until_action := 0.0
 var _until_puff := 0.0
 var _tween: Tween
@@ -121,6 +122,16 @@ static func _sprite(path: String, pivot: Vector2) -> Sprite2D:
 	return s
 
 
+## Holds the hero upside down on their hands (Handstand Snack Guard): a half turn around their middle.
+func set_handstand(on: bool) -> void:
+	_handstand = on
+
+
+## Where the stink comes out right now, in screen coordinates (Fifi's tail, in a handstand too).
+func stink_point() -> Vector2:
+	return to_global(_fx_point("origin"))
+
+
 func set_selected(value: bool) -> void:
 	if value and not selected:
 		_until_action = 0.05
@@ -142,8 +153,8 @@ func _process(delta: float) -> void:
 	var sy := 1.0 + 0.018 * breath + 0.09 * _squash
 	_root.scale = Vector2(sx, sy)
 	# a half turn around the middle for Fifi's handstand: position = c - c.rotated(angle) keeps the middle still
-	var angle := PI * _spin
-	var c := Vector2(0, -float(_moves.get("center", 120)))
+	var angle := PI * (1.0 if _handstand else _spin)
+	var c := Vector2(0, -float(_moves.get("center", 290)))
 	_root.position = Vector2(0, -_hop) + c - c.rotated(angle)
 	_root.rotation = float(_moves.get("lean", 0.0)) * _act + angle
 	if _pivots.has("head"):
@@ -201,7 +212,7 @@ func do_action(effects := true) -> void:
 		_tween.tween_callback(func() -> void: _bottle.visible = false)
 	var hop := float(_moves.get("hop", 16))
 	_tween.tween_property(self, "_squash", -1.0, 0.16).set_trans(Tween.TRANS_SINE)
-	if style == "spray":
+	if style == "spray" and not _handstand:
 		_tween.parallel().tween_property(self, "_spin", 1.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(_burst)
 	_tween.tween_property(self, "_squash", 1.0, 0.09)
@@ -213,7 +224,7 @@ func do_action(effects := true) -> void:
 	_tween.parallel().tween_property(self, "_squash", 0.0, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	_tween.tween_interval(0.75 if style != "jetpack" else 0.4)
 	_tween.tween_property(self, "_act", 0.0, 0.25).set_trans(Tween.TRANS_SINE)
-	if style == "spray":
+	if style == "spray" and not _handstand:
 		_tween.parallel().tween_property(self, "_spin", 0.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(func() -> void:
 		_head_idle.visible = true

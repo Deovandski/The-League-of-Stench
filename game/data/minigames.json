@@ -73,7 +73,9 @@
       ],
       "goal": "Keep Fifi balanced in a handstand and spray Doutor Sabonete's soap minions before they scrub the team's snacks clean.",
       "seconds": 60,
-      "scene": ""
+      "scene": "minigame_snack",
+      "how_touch": "Drag left and right to keep the handstand balanced. Tap a minion to spray it before it scrubs the snacks. Lean too far and you get dizzy!",
+      "how_keys": "Hold Left or Right to lean, Space sprays the minion closest to the snacks. F (or Y) for the power-up."
     }
   ]
 }

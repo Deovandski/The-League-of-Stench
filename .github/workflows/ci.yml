@@ -52,7 +52,7 @@ jobs:
         run: ~/godot/godot --headless --path game -- --scene=tests
       - name: The bot plays every built minigame (on and off home turf)
         run: |
-          for spec in soda:arroto soda:bafo freeze:bafo freeze:arroto flick:ramela flick:bufa room:bufa room:chule room:suvaco laser:suvaco laser:bafo; do
+          for spec in soda:arroto soda:bafo freeze:bafo freeze:arroto flick:ramela flick:bufa room:bufa room:chule room:suvaco laser:suvaco laser:bafo snack:fifi snack:bafo; do
             game=${spec%%:*}; hero=${spec##*:}
             out=$(~/godot/godot --headless --path game --fixed-fps 60 -- --scene=minigame_$game --param=hero:$hero --param=autoplay:1 --param=quit:1 --param=seed:4 --mute=1 | grep MINIGAME)
             echo "$out" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -70,7 +70,7 @@ Capitão Fragrância, Doutor Sabonete, perfume drones and cannons, soap bubbles 
 1. ✅ **Animation pass:** each hero's move matches her description (table below). The minigames reuse these moves.
 2. ✅ **Minigame framework** (intro card, countdown, timer, score, Fifi's power-up, the home-turf bonus, results card, saved best scores, a minigame picker) and **Soda Shake & Burp**: tap the left side to shake, the right side to burp along a swinging arrow; more fizz means a longer, wider burp; several drones in one burp score more each; a drone that gets past costs 2 seconds.
 3. ✅ **Breath Freeze Tag** (#4), ✅ **Sleepy Flick Target Practice** (#5), ✅ **Room Clearer** (#6).
-4. ✅ **Flex Laser Gallery** (#7). Then **Handstand Snack Guard** (#8).
+4. ✅ **Flex Laser Gallery** (#7), ✅ **Handstand Snack Guard** (#8).
 5. **Stink Run** and saved progress.
 6. **The Mega Stink Combo** boss.
 Each minigame gets a bot that can play it headless in the tests, like Gassy Donkey's.
@@ -108,4 +108,5 @@ Each minigame gets a bot that can play it headless in the tests, like Gassy Donk
 | 2026-11-30 | Room Clearer: side view of a perfume shop, the hero stands in the middle; tap to puff (three puffs that recharge); a minion in a cloud for 1 s faints; fans blow clouds away and air fresheners shrink them, tap to break; five waves with a time bonus; Bufa's clouds ignore fans (jetpack), Chulé's are low rolling rings | Kept | Deo's choices on issue #6. |
 | 2026-11-30 | Room Clearer waves of 5, 7, 9, 11 and 13 minions | Kept | The test bot clears them with about 28 s left, so a person can finish too. *(inferred)* |
 | 2026-11-30 | Flex Laser Gallery: fixed laser angles (up-left, up-right); mirror walls bounce a beam once, a bounced hit scores double; tap both sides together for a double flex that uses the pump meter; deodorant sticks thrown at him (a laser knocks them away, a hit = "fresh" for 3 s) and a shower head that comes down (flexing under it = fresh) | Kept | Deo's choices on issue #7. The lasers fire at 25° so they reach the mirrors. |
+| 2026-11-30 | Handstand Snack Guard: drag to balance; tap a minion to spray it; a snack meter (scrubbed clean = round over); lean too far = dizzy 3 s, the spray goes everywhere, snacks included; in Fifi's own game Super Bufa runs by as the power-up | Kept | Deo's choices on issue #8. Any hero can play, so every hero can do a handstand. |
 | 2026-11-29 | Flex Laser Gallery (Suvaco), Handstand Snack Guard (Fifi), Stink Run of 4, 1.5× home-turf bonus, boss design, new art drawn from her descriptions | Kept | Claude's pitches from her notes; Deo approved them all. |

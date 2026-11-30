@@ -44,6 +44,7 @@ Where each hero's stink comes from (`fx.origin`, and `origin2` for Suvaco's seco
 | `bubble.svg` | 120 × 120 | soap bubbles (Flex Laser Gallery; tinted lilac for perfume bubbles) |
 | `deodorant.svg` | 70 × 140 | deodorant sticks thrown at Super Suvaco |
 | `shower.svg` | 140 × 80 | the shower head that comes down (Flex Laser Gallery) |
+| `snacks.svg` | 240 × 170 | the League's snack pile at Mount Trashmore (Handstand Snack Guard) |
 
 ## App icons
 `public/icon.svg` and `public/icons/*.png`, `game/web/icon_*.png` and `game/icon.png`: the bean emblem on fart green, rendered by `tools/make_art.py` with `rsvg-convert`.

@@ -25,6 +25,8 @@ var home_turf := false
 var autoplay := false
 ## The results card's title; a minigame that can end early sets its own ("HE FELL ASLEEP!").
 var end_title := "TIME'S UP!"
+## Who runs by as the power-up: Fifi, except in her own minigame (Super Bufa, her best friend).
+var helper_id := "fifi"
 
 var _amplified_left := 0.0
 var _hud: Control
@@ -195,8 +197,8 @@ func _update_hud() -> void:
 
 # ------------------------------------------------------------------------------------------------ Fifi's power-up
 func _build_fifi() -> void:
-	_fifi = HeroPuppet.new().setup("fifi")
-	_fifi.scale = Vector2.ONE * 0.32
+	_fifi = HeroPuppet.new().setup(helper_id)
+	_fifi.scale = Vector2.ONE * _helper_scale()
 	_fifi.visible = false
 	_fifi.z_index = 8
 	add_child(_fifi)
@@ -213,6 +215,10 @@ func _build_fifi() -> void:
 	add_child(_fifi_button)
 
 
+func _helper_scale() -> float:
+	return 0.32 if helper_id == "fifi" else 0.2
+
+
 func _update_fifi(delta: float) -> void:
 	if _fifi_t < 0.0:
 		_fifi_wait -= delta
@@ -221,7 +227,7 @@ func _update_fifi(delta: float) -> void:
 			var left_to_right := randf() < 0.5
 			_fifi_from = -80.0 if left_to_right else w + 80.0
 			_fifi_to = w + 80.0 if left_to_right else -80.0
-			_fifi.scale = Vector2(0.32 if left_to_right else -0.32, 0.32)
+			_fifi.scale = Vector2(_helper_scale() * (1.0 if left_to_right else -1.0), _helper_scale())
 			_fifi_t = 0.0
 			_fifi.visible = true
 			_fifi_button.visible = true
@@ -242,7 +248,7 @@ func _hide_fifi() -> void:
 	_fifi_wait = randf_range(FIFI_EVERY.x, FIFI_EVERY.y)
 
 
-## Fifi's spray amplifies everyone else's powers (Deo's mother's notes).
+## Fifi's spray amplifies everyone else's powers (Deo's mother's notes); in her own minigame, Super Bufa's cloud.
 func _on_fifi() -> void:
 	if _fifi_t < 0.0 or not running:
 		return
@@ -304,7 +310,8 @@ func _show_intro() -> void:
 	if home_turf:
 		who += " Home turf: ×%s points!" % str(GameData.minigames.get("home_turf_multiplier", 1.5))
 	v.add_child(UiTheme.label(who, 22, UiTheme.TOXIC, true))
-	v.add_child(UiTheme.label("Tap Fifi when she runs by to amplify your power!", 20, UiTheme.CREAM))
+	var helper := "Tap Fifi when she runs by" if helper_id == "fifi" else "Tap %s when he runs by" % GameData.hero(helper_id).get("name", "")
+	v.add_child(UiTheme.label(helper + " to amplify your power!", 20, UiTheme.CREAM))
 	var go := UiTheme.button("GO!", _countdown, 220, 76)
 	go.add_theme_font_size_override("font_size", 38)
 	var center := CenterContainer.new()
