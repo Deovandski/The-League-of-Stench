@@ -69,7 +69,7 @@ Capitão Fragrância, Doutor Sabonete, perfume drones and cannons, soap bubbles 
 ### Build order (status 2026-11-29)
 1. ✅ **Animation pass:** each hero's move matches her description (table below). The minigames reuse these moves.
 2. ✅ **Minigame framework** (intro card, countdown, timer, score, Fifi's power-up, the home-turf bonus, results card, saved best scores, a minigame picker) and **Soda Shake & Burp**: tap the left side to shake, the right side to burp along a swinging arrow; more fizz means a longer, wider burp; several drones in one burp score more each; a drone that gets past costs 2 seconds.
-3. ✅ **Breath Freeze Tag** (#4). Then **Sleepy Flick Target Practice** (#5), **Room Clearer** (#6).
+3. ✅ **Breath Freeze Tag** (#4), ✅ **Sleepy Flick Target Practice** (#5). Then **Room Clearer** (#6).
 4. Suvaco's and Fifi's minigames, once Deo approves (or changes) the pitches.
 5. **Stink Run** and saved progress.
 6. **The Mega Stink Combo** boss.
@@ -104,4 +104,5 @@ Each minigame gets a bot that can play it headless in the tests, like Gassy Donk
 | 2026-11-29 | Soda Shake & Burp controls: left side shakes, right side burps along a swinging arrow; escaped drones cost 2 seconds | Kept | Two big touch zones work with thumbs in landscape, and the swinging arrow is the "time the release" in her idea. The time penalty keeps drones worth stopping without ending the round. *(inferred)* |
 | 2026-11-30 | Breath Freeze Tag: soap minions and perfume drones, mixed; tap where to breathe; "tag" rules (villains run at the hero, frozen ones thaw after 4 s, an unfrozen one reaching the hero stuns 2 s); tap a toothbrush to swat it, a hit makes the hero panic 2 s | Kept | Deo's choices on issue #4 (from 2-3 options each). |
 | 2026-11-30 | Breath Freeze Tag scoring: 50 a freeze; 75 for topping up ice with under 2 s left; nothing for breathing on fresh ice; 25 a swat | Kept | Keeps the "keep them all frozen" idea without rewarding spamming one block, and keeps scores in the same range as Soda Shake & Burp for the Stink Run total. *(inferred)* |
+| 2026-11-30 | Sleepy Flick: slingshot (drag back and let go); a sleep meter that drains, refills a bit with every hit, and ends the round if it runs out; soap minions on three lanes, goggles (head) hits score double; alarm clocks for a big wake-up, eye drops that take the aiming guide away for 3 s | Kept | Deo's choices on issue #5. |
 | 2026-11-29 | Flex Laser Gallery (Suvaco), Handstand Snack Guard (Fifi), Stink Run of 4, 1.5× home-turf bonus, boss design, new art drawn from her descriptions | Kept | Claude's pitches from her notes; Deo approved them all. |

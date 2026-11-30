@@ -23,6 +23,8 @@ var running := false
 var finished := false
 var home_turf := false
 var autoplay := false
+## The results card's title; a minigame that can end early sets its own ("HE FELL ASLEEP!").
+var end_title := "TIME'S UP!"
 
 var _amplified_left := 0.0
 var _hud: Control
@@ -351,6 +353,12 @@ func _countdown() -> void:
 		_start())
 
 
+## Ends the round now (a minigame that can end early calls this).
+func end_now(title: String) -> void:
+	end_title = title
+	_finish()
+
+
 func _finish() -> void:
 	if finished:
 		return
@@ -372,7 +380,7 @@ func _finish() -> void:
 	v.custom_minimum_size = Vector2(560, 0)
 	v.add_theme_constant_override("separation", 12)
 	_overlay.add_child(v)
-	v.add_child(UiTheme.title("TIME'S UP!", 58))
+	v.add_child(UiTheme.title(end_title, 58))
 	var s := UiTheme.label("Score: %d" % score, 40, UiTheme.TOXIC, true, 8)
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(s)

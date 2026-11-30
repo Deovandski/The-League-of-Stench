@@ -36,7 +36,9 @@
       ],
       "goal": "Aim and flick eye-crust bombs to glue running villains to the ground before Super Ramela falls asleep.",
       "seconds": 60,
-      "scene": ""
+      "scene": "minigame_flick",
+      "how_touch": "Drag back and let go to flick, like a slingshot. Hit minions to glue them (the goggles score double). Every hit keeps him awake; hit alarm clocks for a big wake-up, and the eye drops before they reach him.",
+      "how_keys": "Up and Down aim, Left and Right set the power, Space flicks. F (or Y) for Fifi."
     },
     {
       "id": "room",
