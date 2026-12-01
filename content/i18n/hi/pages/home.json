@@ -115,10 +115,6 @@
   "en": "The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.",
   "t": "वह चित्र जिससे गेम के सारे हीरो बनाए गए हैं। गेम उन्हें उसी कार्टून शैली में कठपुतलियों के रूप में दोबारा बनाता है, ताकि वे हिल-डुल सकें।"
  },
- "4b61faf9f5f4": {
-  "en": "The game saves your progress (best scores, runs, unlocked minigames and the last hero you picked) in this browser's storage, so you can carry on next time. It never leaves your device, and clearing the site's data wipes it. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "गेम आपकी प्रगति (सबसे अच्छे स्कोर, रन, अनलॉक किए गए मिनीगेम और आख़िरी बार चुना गया हीरो) इस ब्राउज़र के स्टोरेज में सहेजता है, ताकि आप अगली बार वहीं से शुरू कर सकें। यह कभी आपके डिवाइस से बाहर नहीं जाती, और साइट का डेटा मिटाने पर हट जाती है। इस साइट पर भाषा और टेक्स्ट साइज़ के आपके चुनाव भी सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं।"
- },
  "4ce5520bda34": {
   "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
   "t": "पुर्तगाली में टीम का नाम <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span> है, और हीरो अपने पुर्तगाली नाम ही रखते हैं। हर एक के पास एक बदबूदार सुपरपावर है।"
@@ -334,6 +330,10 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "जैसे ही वह अपने विशाल जूतों के फ़ीते खोलता है, हरी बदबू की लहरें निकलती हैं जिनसे खलनायकों को तुरंत चक्कर और उबकाई आने लगती है। वह पैर की उँगलियों से बदबू बम भी उछाल सकता है।"
+ },
+ "d310643bc3f1": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "गेम आपकी प्रगति (सबसे अच्छे स्कोर, रन, खेले गए मिनीगेम और आख़िरी बार चुना गया हीरो) और आपकी साउंड सेटिंग इस ब्राउज़र के स्टोरेज में सहेजता है, ताकि आप अगली बार वहीं से शुरू कर सकें। यह कभी आपके डिवाइस से बाहर नहीं जाती। गेम में Settings › Clear my saves आपकी प्रगति मिटा देता है, और साइट का डेटा मिटाने पर सब कुछ हट जाता है। इस साइट पर भाषा और टेक्स्ट साइज़ के आपके चुनाव भी सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं।"
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

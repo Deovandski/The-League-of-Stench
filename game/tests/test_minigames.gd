@@ -73,3 +73,39 @@ func test_villains_have_rigs() -> void:
 		var p := HeroPuppet.new().setup(v)
 		check(p.get_child(0).get_child_count() >= 2, "%s builds" % v)
 		p.free()
+
+
+func test_sound_setting_and_clearing_saves() -> void:
+	var was_data := SaveManager.data.duplicate(true)
+	# an old version-1 save gets the sound setting, and keeps its scores
+	var old := {"version": 1, "best": {"soda": 700}, "best_run": 0, "runs": 2, "boss_beaten": false, "practice": ["soda"], "last_hero": "bafo"}
+	var migrated := SaveManager._migrate(old.duplicate(true))
+	check_eq(int(migrated["version"]), SaveManager.VERSION, "migrated to the current version")
+	check_eq(float(migrated["sound"]), 1.0, "old saves start loud")
+	check_eq(int((migrated["best"] as Dictionary)["soda"]), 700, "scores survive the migration")
+	SaveManager.data = SaveManager.fresh()
+	SaveManager.data.merge(migrated, true)
+	SaveManager.set_sound(0.4)
+	check_eq(SaveManager.sound(), 0.4, "sound level is kept")
+	SaveManager.clear_progress()
+	check_eq(SaveManager.best("soda"), 0, "clearing removes best scores")
+	check_eq(int(SaveManager.data["runs"]), 0, "clearing removes runs")
+	check_eq(str(SaveManager.data["last_hero"]), "", "clearing removes the last hero")
+	check_eq(SaveManager.sound(), 0.4, "clearing keeps the sound setting")
+	SaveManager.data = was_data
+
+
+func test_pause_and_resume() -> void:
+	var game: Minigame = load("res://scenes/minigames/soda.tscn").instantiate()
+	tree.root.add_child(game)
+	game.running = true
+	game.pause()
+	check(tree.paused, "pausing pauses the game")
+	check(is_instance_valid(game._pause_menu), "the pause menu shows")
+	check_eq(game._pause_menu.process_mode, Node.PROCESS_MODE_ALWAYS, "the pause menu works while paused")
+	game.resume()
+	check(not tree.paused, "resume unpauses")
+	game.finished = true
+	game.pause()
+	check(not tree.paused, "a finished round can't be paused")
+	game.free()

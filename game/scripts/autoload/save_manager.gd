@@ -3,10 +3,12 @@ extends Node
 ## for the site (IndexedDB), so it stays in that browser and is never sent anywhere. See PRIVACY.md.
 ##
 ## What's saved: the best score in each minigame, the best run, runs finished, whether the boss was beaten,
-## the minigames unlocked for Practice, and the last hero picked. Change the shape? Bump VERSION and add a
-## step to _migrate().
+## the minigames played, the last hero picked, and the sound level (a setting, not progress: clearing the saves
+## keeps it). Change the shape? Bump VERSION and add a step to _migrate().
 
-const VERSION := 1
+const VERSION := 2
+## The sound levels the game offers (Off, Quiet, Loud); a save holds one of them.
+const SOUND_LEVELS := [0.0, 0.4, 1.0]
 const DEFAULT_PATH := "user://league_save.json"
 
 var path := DEFAULT_PATH
@@ -20,7 +22,7 @@ func _ready() -> void:
 
 
 static func fresh() -> Dictionary:
-	return {"version": VERSION, "best": {}, "best_run": 0, "runs": 0, "boss_beaten": false, "practice": [], "last_hero": ""}
+	return {"version": VERSION, "best": {}, "best_run": 0, "runs": 0, "boss_beaten": false, "practice": [], "last_hero": "", "sound": 1.0}
 
 
 func load_save() -> void:
@@ -33,7 +35,10 @@ func load_save() -> void:
 
 
 static func _migrate(d: Dictionary) -> Dictionary:
-	# version 1 is the first: nothing to change yet
+	var from := int(d.get("version", 1))
+	if from < 2:
+		# version 2 adds the sound setting
+		d["sound"] = 1.0
 	d["version"] = VERSION
 	return d
 
@@ -77,6 +82,23 @@ func set_last_hero(id: String) -> void:
 	if data["last_hero"] != id:
 		data["last_hero"] = id
 		save()
+
+
+func sound() -> float:
+	return clampf(float(data.get("sound", 1.0)), 0.0, 1.0)
+
+
+func set_sound(level: float) -> void:
+	data["sound"] = clampf(level, 0.0, 1.0)
+	save()
+
+
+## "Clear my saves": every score, run and the last hero go; the sound setting stays.
+func clear_progress() -> void:
+	var keep := sound()
+	data = fresh()
+	data["sound"] = keep
+	save()
 
 
 func reset() -> void:

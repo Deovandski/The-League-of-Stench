@@ -1,8 +1,8 @@
 extends Screen
 ## Run or Practice (Deo's choices on issue #9): a big STINK RUN button (four minigames at random, then the
 ## Mega Stink Combo boss) above the Practice list, where every minigame (and the boss) can be played on its
-## own. The chosen hero stands on the left; every card shows its home-turf heroes and your best score.
-## Tap the hero to see their move.
+## own. The chosen hero stands on the left; every card shows its home-turf heroes and your best score, and its
+## "?" shows how to play it. Tap the hero to see their move.
 
 var _puppet: HeroPuppet
 
@@ -70,6 +70,8 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(layout)
 	layout.call()
 	run.grab_focus.call_deferred()
+	if Router.params.get("open", "") == "help":
+		_how_to_play.call_deferred(GameData.minigame("soda"), id)
 
 
 func _card(m: Dictionary, hero_id: String) -> Button:
@@ -95,7 +97,27 @@ func _card(m: Dictionary, hero_id: String) -> Button:
 		b.pressed.connect(func() -> void:
 			Audio.play("click")
 			Router.go(str(m["scene"]), {"hero": hero_id}))
+		# a "?" badge on the card's top-right corner, clear of its text: how to play it
+		var help := UiTheme.button("?", func() -> void: _how_to_play(m, hero_id), 42, 42)
+		help.add_theme_font_size_override("font_size", 22)
+		var tight := UiTheme._button_box("normal")
+		tight.content_margin_left = 4
+		tight.content_margin_right = 4
+		tight.content_margin_top = 0
+		tight.content_margin_bottom = 4
+		tight.set_corner_radius_all(21)
+		tight.set_border_width_all(4)
+		help.add_theme_stylebox_override("normal", tight)
+		help.tooltip_text = "How to play"
+		help.position = Vector2(420 - 30, -14)
+		b.add_child(help)
 	return b
+
+
+func _how_to_play(m: Dictionary, hero_id: String) -> void:
+	var d := Dialog.open(self, 760)
+	HowToPlay.fill(d.box, m)
+	d.add_buttons([["Play ›", func() -> void: Router.go(str(m["scene"]), {"hero": hero_id})], ["Close", d.close]])
 
 
 func _gui_input(event: InputEvent) -> void:

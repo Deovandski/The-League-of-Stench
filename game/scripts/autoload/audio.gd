@@ -1,6 +1,7 @@
 extends Node
 ## Plays sound effects: game/audio/sfx/<name>.wav (made by tools/make_audio.py). On the web, browsers only
-## allow sound after the first tap or key press, which every screen here starts with anyway.
+## allow sound after the first tap or key press, which every screen here starts with anyway. The player's
+## sound level (Off, Quiet, Loud: SaveManager) sets the master volume.
 
 const SFX_DIR := "res://audio/sfx/"
 const VOICES := 8
@@ -17,6 +18,13 @@ func _ready() -> void:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
 		_players.append(p)
+	set_level(SaveManager.sound())
+
+
+## Sets the master volume: 0 is off, 1 is full.
+func set_level(level: float) -> void:
+	AudioServer.set_bus_mute(0, level <= 0.0)
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(level, 0.001)))
 
 
 func play(sfx_name: String, pitch := 1.0, volume_db := 0.0) -> void:

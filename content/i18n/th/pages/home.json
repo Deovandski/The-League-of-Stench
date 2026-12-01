@@ -115,10 +115,6 @@
   "en": "The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.",
   "t": "ภาพที่ใช้วาดฮีโร่ทุกตัวในเกม เกมวาดพวกเขาใหม่เป็นหุ่นในสไตล์การ์ตูนแบบเดียวกัน เพื่อให้ขยับได้"
  },
- "4b61faf9f5f4": {
-  "en": "The game saves your progress (best scores, runs, unlocked minigames and the last hero you picked) in this browser's storage, so you can carry on next time. It never leaves your device, and clearing the site's data wipes it. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "เกมจะบันทึกความคืบหน้าของคุณ (คะแนนสูงสุด จำนวนรอบ มินิเกมที่ปลดล็อก และฮีโร่ที่เลือกล่าสุด) ไว้ในพื้นที่เก็บข้อมูลของเบราว์เซอร์นี้ เพื่อให้เล่นต่อได้ครั้งหน้า ข้อมูลไม่เคยออกจากอุปกรณ์ของคุณ และจะหายไปเมื่อล้างข้อมูลเว็บไซต์ ตัวเลือกภาษาและขนาดตัวอักษรบนเว็บไซต์นี้ก็บันทึกไว้ในเบราว์เซอร์นี้เท่านั้นเช่นกัน"
- },
  "4ce5520bda34": {
   "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
   "t": "ในภาษาโปรตุเกส ทีมนี้ชื่อ <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span> และฮีโร่ก็ใช้ชื่อภาษาโปรตุเกสเหมือนเดิม ทุกคนมีพลังพิเศษที่เหม็นสุดๆ"
@@ -334,6 +330,10 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "ทันทีที่แก้เชือกรองเท้าบูตยักษ์ คลื่นกลิ่นเหม็นสีเขียวก็ทะลักออกมา ทำให้วายร้ายคลื่นไส้และเวียนหัวทันที เขายังเตะระเบิดเหม็นด้วยนิ้วเท้าได้อีกด้วย"
+ },
+ "d310643bc3f1": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "เกมจะบันทึกความคืบหน้าของคุณ (คะแนนสูงสุด จำนวนรอบ มินิเกมที่เคยเล่น และฮีโร่ที่เลือกล่าสุด) และการตั้งค่าเสียงไว้ในพื้นที่เก็บข้อมูลของเบราว์เซอร์นี้ เพื่อให้เล่นต่อได้ครั้งหน้า ข้อมูลไม่เคยออกจากอุปกรณ์ของคุณ ใช้ Settings › Clear my saves ในเกมเพื่อล้างความคืบหน้า และการล้างข้อมูลเว็บไซต์จะลบทุกอย่าง ตัวเลือกภาษาและขนาดตัวอักษรบนเว็บไซต์นี้ก็บันทึกไว้ในเบราว์เซอร์นี้เท่านั้นเช่นกัน"
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

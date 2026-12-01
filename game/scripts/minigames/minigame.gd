@@ -3,7 +3,8 @@ extends Screen
 ## Everything the minigames share (docs/DESIGN.md): the intro card with the goal and how to play, a 3-2-1
 ## countdown, the timer and score bar, the home-turf bonus (1.5x points when the hero plays their own
 ## minigame), Fifi's power-up (tap her when she scurries past and the hero's power is amplified for a few
-## seconds), and the results card with the best score (saved by SaveManager).
+## seconds), the pause menu (the corner button, Escape or a controller's Start, and by itself when the game
+## goes to the background), and the results card with the best score (saved by SaveManager).
 ##
 ## A minigame extends this, calls setup_minigame("<id>") at the end of its _ready(), and overrides:
 ##   _start()          once, when the countdown ends
@@ -36,7 +37,9 @@ var _timer_label: Label
 var _score_label: Label
 var _badges: Label
 var _overlay: Control
-var _quit: Button
+var _corner: Button
+var _counting := false
+var _pause_menu: Dialog
 var _fifi: HeroPuppet
 var _fifi_button: Button
 var _fifi_t := -1.0
@@ -61,6 +64,9 @@ func setup_minigame(id: String) -> void:
 	_build_fifi()
 	if autoplay:
 		_countdown()
+	elif Router.params.get("open", "") == "pause":
+		_countdown()
+		pause.call_deferred()
 	else:
 		_show_intro()
 
@@ -108,7 +114,7 @@ func lose_time(seconds: float, where: Vector2) -> void:
 
 
 ## A screen press for the minigame: a real touch (any finger) or a real mouse click, never the copy Godot makes
-## of a touch as a mouse click, and never a press on the Quit button or on Fifi. Returns the position, or null.
+## of a touch as a mouse click, and never a press on the corner button or on Fifi. Returns the position, or null.
 func press_position(event: InputEvent) -> Variant:
 	var pos: Vector2
 	if event is InputEventScreenTouch and event.pressed:
@@ -117,7 +123,7 @@ func press_position(event: InputEvent) -> Variant:
 		pos = event.position
 	else:
 		return null
-	if _quit and _quit.get_global_rect().has_point(pos):
+	if _corner and _corner.visible and _corner.get_global_rect().has_point(pos):
 		return null
 	if _fifi_button.visible and _fifi_button.get_global_rect().has_point(pos):
 		return null
@@ -179,7 +185,12 @@ func _build_hud() -> void:
 	_badges = UiTheme.label("", 22, UiTheme.LIME_LIGHT, true, 6)
 	_badges.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hud.add_child(_badges)
-	_quit = add_back_button("‹ Quit")
+	# "‹ Back" on the intro card, "II Pause" once the countdown starts, hidden on the results card
+	_corner = UiTheme.button("‹ Back", _on_corner, 170, 60)
+	_corner.add_theme_font_size_override("font_size", 24)
+	_corner.position = Vector2(20, 18)
+	_corner.focus_mode = Control.FOCUS_NONE
+	add_child(_corner)
 	_update_hud()
 
 
@@ -272,7 +283,7 @@ func _on_fifi() -> void:
 	# she stays a moment to finish her handstand, then scurries off
 	_fifi_t = -1.0
 	_fifi_button.visible = false
-	get_tree().create_timer(1.3).timeout.connect(func() -> void:
+	get_tree().create_timer(1.3, false).timeout.connect(func() -> void:
 		if is_instance_valid(_fifi):
 			_fifi.visible = false
 			_fifi.position = at)
@@ -280,7 +291,14 @@ func _on_fifi() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	super(event)
+	if finished:
+		super(event)
+		return
+	var start_pad: bool = event is InputEventJoypadButton and event.pressed and (event as InputEventJoypadButton).button_index == JOY_BUTTON_START
+	if event.is_action_pressed("ui_cancel") or start_pad:
+		get_viewport().set_input_as_handled()
+		_on_corner()
+		return
 	var fifi_key: bool = event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).physical_keycode == KEY_F
 	var fifi_pad: bool = event is InputEventJoypadButton and event.pressed and (event as InputEventJoypadButton).button_index == JOY_BUTTON_Y
 	if fifi_key or fifi_pad:
@@ -297,16 +315,7 @@ func _show_intro() -> void:
 	v.custom_minimum_size = Vector2(760, 0)
 	v.add_theme_constant_override("separation", 10)
 	_overlay.add_child(v)
-	v.add_child(UiTheme.title(str(info.get("name", "")).to_upper(), 50))
-	var goal := UiTheme.label(str(info.get("goal", "")), 22, UiTheme.CREAM)
-	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(goal)
-	for line in [["Touch", info.get("how_touch", "")], ["Keys", info.get("how_keys", "")]]:
-		if str(line[1]) == "":
-			continue
-		var l := UiTheme.label("%s: %s" % line, 20, UiTheme.LIME_LIGHT)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(l)
+	HowToPlay.fill(v, info)
 	var h := GameData.hero(hero_id)
 	var who := "Playing as %s." % h.get("name", "")
 	if home_turf:
@@ -337,7 +346,10 @@ func _center(c: Control) -> void:
 func _countdown() -> void:
 	if is_instance_valid(_overlay):
 		_overlay.queue_free()
+	_counting = true
+	_corner.text = "II Pause"
 	if autoplay:
+		_counting = false
 		running = true
 		_start()
 		return
@@ -358,6 +370,7 @@ func _countdown() -> void:
 		tw.tween_interval(0.2)
 	tw.tween_callback(func() -> void:
 		l.queue_free()
+		_counting = false
 		running = true
 		_start())
 
@@ -373,6 +386,10 @@ func _finish() -> void:
 		return
 	finished = true
 	running = false
+	_corner.visible = false
+	if is_instance_valid(_pause_menu):
+		_pause_menu.queue_free()
+		get_tree().paused = false
 	time_left = maxf(time_left, 0.0)
 	_update_hud()
 	_hide_fifi()
@@ -403,7 +420,7 @@ func _finish() -> void:
 ## Router params for the next screen of a run (the hero, and the test bot's settings).
 func run_params() -> Dictionary:
 	var p := {"hero": hero_id}
-	for k in ["autoplay", "seed", "quit"]:
+	for k in ["autoplay", "seed", "quit", "lose"]:
 		if Router.params.has(k):
 			p[k] = Router.params[k]
 	return p
@@ -461,3 +478,51 @@ func _show_results(is_best: bool, in_run: bool, run_best: bool) -> void:
 	var words: Array = h.get("words", [])
 	if not words.is_empty():
 		Audio.play(str(h.get("sound", "")))
+
+
+# ------------------------------------------------------------------------------------------------ pause
+func _on_corner() -> void:
+	if finished:
+		return
+	if running or _counting:
+		pause()
+	else:
+		Router.go(back_to)
+
+
+## Pauses the round and shows the pause menu: Resume, the sound setting, how to play, and Quit.
+func pause() -> void:
+	if finished or autoplay or is_instance_valid(_pause_menu) or not (running or _counting):
+		return
+	get_tree().paused = true
+	_pause_menu = Dialog.open(self, 720)
+	_pause_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+	# Escape, B or Start closes it, which resumes
+	_pause_menu.closed.connect(resume)
+	_pause_menu.box.add_child(UiTheme.title("PAUSED", 64))
+	HowToPlay.fill(_pause_menu.box, info, false)
+	_pause_menu.box.add_child(SoundSetting.new())
+	var quit_text := "Quit run" if GameData.in_run() else "Quit"
+	_pause_menu.add_buttons([["Resume", resume], [quit_text, func() -> void:
+		GameData.end_run()
+		Router.go(back_to)]])
+
+
+func resume() -> void:
+	if is_instance_valid(_pause_menu):
+		_pause_menu.queue_free()
+	get_tree().paused = false
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			if finished:
+				Router.go(back_to)
+			elif is_instance_valid(_pause_menu):
+				resume()
+			else:
+				_on_corner()
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
+			# a call, a notification or another tab: don't lose the round
+			pause()

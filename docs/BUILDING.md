@@ -14,7 +14,8 @@ godot --headless --path game -- --scene=tests   # tests; exit code 1 on failure
 Developer options go after `--` (see `game/scripts/autoload/router.gd`):
 - `--scene=<name>`: start on a screen (`main_menu`, `character_select`, `minigames`, `minigame_soda`, `minigame_freeze`, `minigame_flick`, `minigame_room`, `minigame_laser`, `minigame_snack`, `minigame_boss`, `run_next` (a Stink Run: with `--param=autoplay:1 --param=quit:1` the bot plays a whole run and prints a `RUN` line per game), `story`, `tests`).
 - `--param=hero:<id>`: open character select, the minigames or a minigame with that hero picked (`bufa`, `chule`, `suvaco`, `bafo`, `arroto`, `ramela`, `fifi`). `--param=page:story` opens the info card on its Story page; `--param=scroll:<px>` scrolls The Story screen.
-- `--param=autoplay:1 --param=quit:1 [--param=seed:4]`: a bot plays the minigame (it never touches your save) and, with `quit:1`, prints `MINIGAME <id> hero=<id> score=<n>`.
+- `--param=autoplay:1 --param=quit:1 [--param=seed:4]`: a bot plays the minigame (it never touches your save) and, with `quit:1`, prints `MINIGAME <id> hero=<id> score=<n>`. Add `--param=lose:1` and the bot loses the boss fight on purpose (`boss=lose`), so CI checks the losing ending too.
+- `--param=open:<name>`: open a pop-up straight away, for a screenshot: `settings` (main menu), `help` (how to play, on the minigames screen) or `pause` (a minigame's pause menu).
 - `--fixed-fps 60` (before `--`): every frame is exactly 1/60 s. Use it for screenshots at a given moment and for the bot.
 - `--screenshot=shot.png --frames=90`: save a picture after 90 frames and quit (needs a display; on a server use `xvfb-run`, and `--audio-driver Dummy` before `--path`).
 - `--mute=1`: no sound.

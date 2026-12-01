@@ -115,10 +115,6 @@
   "en": "The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.",
   "t": "游戏里所有英雄都是照着这张图画的。为了让他们能动起来，游戏用同样的卡通风格把他们重新画成了木偶。"
  },
- "4b61faf9f5f4": {
-  "en": "The game saves your progress (best scores, runs, unlocked minigames and the last hero you picked) in this browser's storage, so you can carry on next time. It never leaves your device, and clearing the site's data wipes it. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "游戏会把你的进度（最高分、闯关次数、解锁的小游戏和上次选的英雄）保存在这个浏览器的存储空间里，方便你下次接着玩。这些数据从不离开你的设备，清除网站数据就会删掉。你在本网站选择的语言和文字大小，也只保存在这个浏览器里。"
- },
  "4ce5520bda34": {
   "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
   "t": "在葡萄牙语里，这支队伍叫 <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>，英雄们也保留葡萄牙语名字。每个人都有一种臭臭的超能力。"
@@ -334,6 +330,10 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "他一解开那双巨大的靴子，绿色的臭波就涌出来，反派立刻头晕恶心。他还能用脚趾踢出臭气弹。"
+ },
+ "d310643bc3f1": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "游戏会把你的进度（最高分、闯关次数、玩过的小游戏和上次选的英雄）和声音设置保存在这个浏览器的存储空间里，方便你下次接着玩。这些数据从不离开你的设备。在游戏里用 Settings › Clear my saves 可以清除进度，清除网站数据则会删掉全部内容。你在本网站选择的语言和文字大小，也只保存在这个浏览器里。"
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

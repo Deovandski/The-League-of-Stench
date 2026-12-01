@@ -115,10 +115,6 @@
   "en": "The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.",
   "t": "Gambar yang menjadi dasar semua pahlawan di gim ini. Gim ini menggambar ulang mereka sebagai boneka dengan gaya kartun yang sama agar bisa bergerak."
  },
- "4b61faf9f5f4": {
-  "en": "The game saves your progress (best scores, runs, unlocked minigames and the last hero you picked) in this browser's storage, so you can carry on next time. It never leaves your device, and clearing the site's data wipes it. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "Gim ini menyimpan kemajuanmu (skor terbaik, putaran, gim mini yang terbuka, dan pahlawan terakhir yang dipilih) di penyimpanan peramban ini, agar kamu bisa melanjutkan lain kali. Data itu tidak pernah keluar dari perangkatmu, dan menghapus data situs akan menghapusnya. Pilihan Bahasa dan Ukuran teks di situs ini juga hanya disimpan di peramban ini."
- },
  "4ce5520bda34": {
   "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
   "t": "Dalam bahasa Portugis, tim ini bernama <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, dan para pahlawannya tetap memakai nama Portugis mereka. Masing-masing punya kekuatan super yang bau."
@@ -334,6 +330,10 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "Begitu ia membuka tali sepatu bot raksasanya, gelombang bau hijau meluap keluar dan membuat penjahat langsung mual dan pusing. Ia juga bisa menendang bom bau dengan jari kakinya."
+ },
+ "d310643bc3f1": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "Gim ini menyimpan kemajuanmu (skor terbaik, putaran, gim mini yang pernah dimainkan, dan pahlawan terakhir yang dipilih) serta pengaturan suaramu di penyimpanan peramban ini, agar kamu bisa melanjutkan lain kali. Data itu tidak pernah keluar dari perangkatmu. Settings › Clear my saves di dalam gim menghapus kemajuanmu, dan menghapus data situs akan menghapus semuanya. Pilihan Bahasa dan Ukuran teks di situs ini juga hanya disimpan di peramban ini."
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

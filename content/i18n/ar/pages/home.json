@@ -115,10 +115,6 @@
   "en": "The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.",
   "t": "الصورة التي رُسم منها كل أبطال اللعبة. تعيد اللعبة رسمهم كدمى بالأسلوب الكرتوني نفسه حتى يتحركوا."
  },
- "4b61faf9f5f4": {
-  "en": "The game saves your progress (best scores, runs, unlocked minigames and the last hero you picked) in this browser's storage, so you can carry on next time. It never leaves your device, and clearing the site's data wipes it. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "تحفظ اللعبة تقدّمك (أفضل النتائج والجولات والألعاب الصغيرة المفتوحة وآخر بطل اخترته) في مساحة تخزين هذا المتصفح، حتى تكمل في المرة القادمة. لا يغادر جهازك أبدًا، ويُحذف إذا مسحت بيانات الموقع. كذلك تُحفظ اختياراتك للغة وحجم النص في هذا الموقع في هذا المتصفح فقط."
- },
  "4ce5520bda34": {
   "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
   "t": "بالبرتغالية اسم الفريق <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>، ويحتفظ الأبطال بأسمائهم البرتغالية. لكل واحد منهم قوة خارقة نتنة."
@@ -334,6 +330,10 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "ما إن يفك رباط حذائه العملاق حتى تفيض موجات نتنة خضراء تُصيب الأشرار بالغثيان والدوار فورًا. ويستطيع أيضًا ركل قنابل الرائحة بأصابع قدميه."
+ },
+ "d310643bc3f1": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "تحفظ اللعبة تقدّمك (أفضل النتائج والجولات والألعاب الصغيرة التي لعبتها وآخر بطل اخترته) وإعداد الصوت في مساحة تخزين هذا المتصفح، حتى تكمل في المرة القادمة. لا يغادر جهازك أبدًا. يمسح خيار Settings › Clear my saves في اللعبة تقدّمك، ومسح بيانات الموقع يحذف كل شيء. كذلك تُحفظ اختياراتك للغة وحجم النص في هذا الموقع في هذا المتصفح فقط."
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

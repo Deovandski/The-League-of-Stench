@@ -255,9 +255,9 @@ func _mega_combo() -> void:
 	banner.z_index = 20
 	add_child(banner)
 	for i in heroes.size():
-		get_tree().create_timer(i * 0.12).timeout.connect(heroes[i].do_action)
+		get_tree().create_timer(i * 0.12, false).timeout.connect(heroes[i].do_action)
 	# his cannons overload, and he slips on his own soap
-	get_tree().create_timer(0.9).timeout.connect(func() -> void:
+	get_tree().create_timer(0.9, false).timeout.connect(func() -> void:
 		_boss.do_action(false)
 		_sidekick.do_action(false)
 		var tw := _boss.create_tween().set_parallel()
@@ -267,7 +267,7 @@ func _mega_combo() -> void:
 		word.position = _boss.position + Vector2(-120, -260)
 		word.z_index = 20
 		add_child(word))
-	get_tree().create_timer(2.4).timeout.connect(func() -> void:
+	get_tree().create_timer(2.4, false).timeout.connect(func() -> void:
 		banner.queue_free()
 		var bonus := int(ceil(time_left)) * POINTS_PER_SECOND_LEFT
 		if bonus > 0:
@@ -283,7 +283,7 @@ func _lose() -> void:
 	word.position = _boss.position + Vector2(-300, -300)
 	word.z_index = 20
 	add_child(word)
-	get_tree().create_timer(1.6).timeout.connect(func() -> void: end_now("CAPITÃO FRAGRÂNCIA WINS!"))
+	get_tree().create_timer(1.6, false).timeout.connect(func() -> void: end_now("CAPITÃO FRAGRÂNCIA WINS!"))
 
 
 ## The combo meter, the hero icons (lit, trapped), and a hint.
@@ -358,7 +358,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## The test bot: taps the lit icon a moment after it lights up, and pops bubbles that are getting close.
+## With --param=lose:1 it does nothing, so the bubbles land and Capitão Fragrância wins (CI tests that ending).
 func _bot(delta: float) -> void:
+	if Router.params.get("lose", "") == "1":
+		return
 	_bot_wait -= delta
 	if _bot_wait > 0.0:
 		return

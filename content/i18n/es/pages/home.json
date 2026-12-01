@@ -115,10 +115,6 @@
   "en": "The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.",
   "t": "La imagen en la que se basan todos los héroes del juego. El juego los vuelve a dibujar como marionetas con el mismo estilo de dibujos animados, para que puedan moverse."
  },
- "4b61faf9f5f4": {
-  "en": "The game saves your progress (best scores, runs, unlocked minigames and the last hero you picked) in this browser's storage, so you can carry on next time. It never leaves your device, and clearing the site's data wipes it. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "El juego guarda tu progreso (mejores puntuaciones, partidas, minijuegos desbloqueados y el último héroe elegido) en el almacenamiento de este navegador, para que sigas la próxima vez. Nunca sale de tu dispositivo, y borrar los datos del sitio lo elimina. Tus opciones de Idioma y Tamaño del texto en este sitio también se guardan solo en este navegador."
- },
  "4ce5520bda34": {
   "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
   "t": "En portugués, el equipo se llama <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, y los héroes conservan sus nombres en portugués. Cada uno tiene un superpoder apestoso."
@@ -334,6 +330,10 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "En cuanto se desata sus botas gigantes, salen ondas verdes de peste que marean y revuelven el estómago a los malos al instante. También lanza bombas fétidas de una patada."
+ },
+ "d310643bc3f1": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "El juego guarda tu progreso (mejores puntuaciones, partidas, los minijuegos que has jugado y el último héroe que elegiste) y tu ajuste de sonido en el almacenamiento de este navegador, para que puedas seguir la próxima vez. Nunca sale de tu dispositivo. Settings › Clear my saves en el juego borra tu progreso, y borrar los datos del sitio lo borra todo. Tus elecciones de Idioma y Tamaño del texto en esta web también se guardan solo en este navegador."
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

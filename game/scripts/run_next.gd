@@ -16,7 +16,7 @@ func _ready() -> void:
 		GameData.start_run(hero_id, int(Router.params.get("seed", -1)))
 	hero_id = str(GameData.run["hero"])
 	var params := {"hero": hero_id}
-	for k in ["autoplay", "seed", "quit"]:
+	for k in ["autoplay", "seed", "quit", "lose"]:
 		if Router.params.has(k):
 			params[k] = Router.params[k]
 	var next := GameData.run_next_id()

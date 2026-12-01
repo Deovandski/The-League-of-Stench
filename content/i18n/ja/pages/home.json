@@ -115,10 +115,6 @@
   "en": "The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.",
   "t": "ゲームのヒーローたちはみんな、この絵をもとに描かれています。動かせるように、ゲームでは同じカートゥーン風のパペットとして描き直しています。"
  },
- "4b61faf9f5f4": {
-  "en": "The game saves your progress (best scores, runs, unlocked minigames and the last hero you picked) in this browser's storage, so you can carry on next time. It never leaves your device, and clearing the site's data wipes it. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "ゲームは、次回続きから遊べるように、進み具合（ベストスコア、ラン、解放したミニゲーム、最後に選んだヒーロー）をこのブラウザの保存領域に保存します。データがあなたの端末から出ることはなく、サイトのデータを消すと削除されます。このサイトの「言語」と「文字サイズ」の設定も、このブラウザにだけ保存されます。"
- },
  "4ce5520bda34": {
   "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
   "t": "ポルトガル語ではチーム名は <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span> で、ヒーローたちもポルトガル語の名前のままです。みんなそれぞれ、くさ〜いスーパーパワーを持っています。"
@@ -334,6 +330,10 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "巨大なブーツのひもをほどくと、緑の悪臭の波があふれ出し、悪役はたちまち気持ち悪くなってクラクラします。足の指で臭い爆弾をけることもできます。"
+ },
+ "d310643bc3f1": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "ゲームは、次回続きから遊べるように、進み具合（ベストスコア、ラン、遊んだミニゲーム、最後に選んだヒーロー）とサウンド設定をこのブラウザの保存領域に保存します。データがあなたの端末から出ることはありません。ゲームの Settings › Clear my saves で進み具合を消せて、サイトのデータを消すとすべて削除されます。このサイトの「言語」と「文字サイズ」の設定も、このブラウザにだけ保存されます。"
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

@@ -65,6 +65,11 @@ jobs:
           echo "$out" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$(echo "$out" | wc -l)" -eq 5 ] || { echo "::error::a run should be four minigames and the boss"; exit 1; }
           echo "$out" | tail -1 | grep -q "boss=win" || { echo "::error::the bot didn't beat the boss"; exit 1; }
+      - name: The bot loses to the boss on purpose (the losing ending still works)
+        run: |
+          out=$(~/godot/godot --headless --path game --fixed-fps 60 -- --scene=minigame_boss --param=hero:bafo --param=autoplay:1 --param=quit:1 --param=seed:4 --param=lose:1 --mute=1 | grep MINIGAME)
+          echo "$out"
+          echo "$out" | grep -q "boss=lose" || { echo "::error::the boss's losing ending didn't finish"; exit 1; }
 
   translations:
     name: Translations (reports only, never blocks)

@@ -5,6 +5,7 @@ extends Node
 ##   --scene=<name>          open this screen first (a key of SCENES)
 ##   --screenshot=<file.png> save a picture of the screen after --frames=<n> frames (default 90), then quit
 ##   --param=<key>:<value>   pass a setting to the first screen (for example hero:bafo)
+##   --param=open:<name>     open a pop-up for a screenshot: settings (main menu), help (Practice), pause (minigame)
 
 const SCENES := {
 	"main_menu": "res://scenes/main_menu.tscn",

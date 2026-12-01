@@ -62,7 +62,7 @@ Capitão Fragrância fires lilac-perfume bubbles from his cannons over the city.
 Godot's web export keeps saves in the browser's own storage for the site (IndexedDB, the same idea as local storage). Saved: the best score in each minigame, the best run, runs finished, whether the boss was beaten, the unlocked Practice minigames and the last hero picked. Nothing leaves the device; PRIVACY.md and the site's Privacy section get updated when this is built.
 
 ### Music
-No music yet. The game keeps a place for songs (`data/music.json`, like Gassy Donkey) so Deo's Suno songs drop in later. They'll be credited, and AI-DISCLOSURE.md will get a row for AI-made music.
+No music yet. When Deo's Suno songs are ready, the game gets a place for them (`data/music.json`, like Gassy Donkey; not built yet, see issue #11). They'll be credited, and AI-DISCLOSURE.md will get a row for AI-made music.
 
 ### New art (drawn from her descriptions, in the same style, unless Deo sends a reference picture)
 Capitão Fragrância, Doutor Sabonete, perfume drones and cannons, soap bubbles and minions, fans, air fresheners, giant toothbrushes, deodorant sticks, shower heads, Super Arroto's soda bottle, Mount Trashmore, a city skyline, a hall of mirrors.
@@ -114,3 +114,4 @@ Each minigame gets a bot that can play it headless in the tests, like Gassy Donk
 | 2026-11-30 | Boss fight: Capitão Fragrância and Doutor Sabonete drawn by Claude from her descriptions; generous timing (about 0.6 s to tap a lit icon, a miss takes a little off the meter); a landed bubble traps a hero for 3 s; three heroes trapped at once and he wins | Kept | Deo's choices on issue #10. |
 | 2026-11-30 | The run's points give the boss's combo meter a head start (total ÷ 250,000, at most 35%) | Kept | From the approved plan ("points from the run make the boss easier"). The numbers are Claude's. *(inferred)* |
 | 2026-11-29 | Flex Laser Gallery (Suvaco), Handstand Snack Guard (Fifi), Stink Run of 4, 1.5× home-turf bonus, boss design, new art drawn from her descriptions | Kept | Claude's pitches from her notes; Deo approved them all. |
+| 2026-11-30 | Game polish (issue #11): a sound setting (Off / Quiet / Loud) in Settings on the main menu and in the pause menu, saved on the device; "Clear my saves" in Settings (asks first, keeps the sound setting); a pause menu in every minigame (the corner button, Escape or Start, and by itself when the game goes to the background) showing how to play; a "?" on each Practice card for how to play; a CI bot that loses to the boss on purpose | Kept | From the list Deo approved on #11 ("finish the game based on the open tickets"). Three sound levels instead of a slider are big enough to tap on a phone; the details are Claude's. *(inferred)* |
