@@ -1,6 +1,6 @@
 {
  "_about": "How names and recurring terms are written in this language, so they are always spelled the same. Names are written by sound, never translated (the author's rule). Spellings come from HusbandOutWorld's content/i18n/<lang>/glossary.json where it has them, so the series reads the same on every site; correct a name there and here together. Add this project's own names here the first time you translate them.",
- "rule": "Standard Hindi. Story names in Devanagari, by sound. First versions here; HusbandOutWorld has no Hindi glossary yet, so copy these there when it does. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is.",
+ "rule": "Standard Hindi. Story names in Devanagari, by sound. First versions here; HusbandOutWorld has no Hindi glossary yet, so copy these there when it does. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is. League of Stench names: written by sound, except inside translate=\"no\" spans (the hero-card headings and the villains' bold names), which keep the Portuguese.",
  "keep_as_is": [
   "A Husband Out of This World",
   "#HusbandOutWorld",
@@ -8,7 +8,10 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "The League of Stench",
+  "A Liga da Inhaca",
+  "Mount Trashmore"
  ],
  "names": {
   "Vraki": "व्राकी",
@@ -16,7 +19,25 @@
   "Ganyrami": "गनिरामी",
   "Paulin": "पॉलिन",
   "Harry": "हैरी",
-  "The Prosperity Treaty": "समृद्धि संधि"
+  "The Prosperity Treaty": "समृद्धि संधि",
+  "Super Bufa": "सुपर बूफ़ा",
+  "Super Chulé": "सुपर शुले",
+  "Super Suvaco": "सुपर सुवाको",
+  "Super Bafo": "सुपर बाफ़ो",
+  "Super Arroto": "सुपर अहोतू",
+  "Super Ramela": "सुपर हामेला",
+  "Fifi": "फ़ीफ़ी",
+  "Raul": "हाउल",
+  "Jorge": "जॉर्जी",
+  "Beto": "बेटो",
+  "Carlos": "कार्लोस",
+  "Clara": "क्लारा",
+  "Afonso": "अफ़ोंसो",
+  "Mascote Gambá": "मास्कोची गांबा",
+  "Capitão Fragrância": "कापितांव फ़्रागरांसिया",
+  "Doutor Sabonete": "दोतोर साबोनेची",
+  "Super Meleca": "सुपर मेलेका",
+  "Super Suor": "सुपर सुओर"
  },
  "terms": {
   "Vraki typeface": "व्राकी टाइपफ़ेस",
@@ -24,6 +45,12 @@
   "converter": "कन्वर्टर",
   "Settings": "सेटिंग्स",
   "Text size": "टेक्स्ट का आकार",
-  "Language": "भाषा"
+  "Language": "भाषा",
+  "Captain Fragrance": "कैप्टन ख़ुशबू",
+  "Dr. Soap": "डॉक्टर साबुन",
+  "Booger": "नाक का मैल",
+  "Sweat": "पसीना",
+  "skunk": "स्कंक",
+  "Mega Stink Combo": "मेगा बदबू कॉम्बो"
  }
 }

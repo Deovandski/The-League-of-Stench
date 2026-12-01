@@ -3,6 +3,7 @@
 This repository was built with an AI assistant, **Claude** (by Anthropic), working from Deovandski's originals and direction. This page says plainly which parts are human work, which parts the AI wrote, and how the two fit together. Keep it up to date as the project grows.
 
 ## The short version
+- **A vibe-coded throwaway.** This is a simple, gimmick-based game made for fun, mostly by prompting Claude and steering it, not a carefully engineered product.
 - **The ideas are human-made.** The League of Stench, its heroes and their smelly powers come from a story Deovandski Skibinski Junior and his mother made up when he was a kid. His mother wrote down the heroes' personalities, powers, catchphrases, the team's origin, the Mount Trashmore hideout, the villains and four minigame ideas (`legacy/2026-11-29_character_and_story_notes.txt`), **using Gemini (Google) to help jog her memory and write them up**.
 - **Why AI at all:** part of this project is Deovandski coaching his mother and father on using AI, and polishing his own skills. So AI help is part of the story, and this page says where.
 - **The game itself is meant to be 100% AI-made, and says so.** That is the point of this project: Deovandski directs, and Claude makes the game from his and his mother's ideas. The reference picture in `legacy/` sets the heroes' names, looks and style.

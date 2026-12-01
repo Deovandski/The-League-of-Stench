@@ -1,6 +1,6 @@
 {
  "_about": "How names and recurring terms are written in this language, so they are always spelled the same. Names are written by sound, never translated (the author's rule). Spellings come from HusbandOutWorld's content/i18n/<lang>/glossary.json where it has them, so the series reads the same on every site; correct a name there and here together. Add this project's own names here the first time you translate them.",
- "rule": "Story names in Arabic letters, by sound (ف for v, غ for hard g), as in HusbandOutWorld. Right to left. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is.",
+ "rule": "Story names in Arabic letters, by sound (ف for v, غ for hard g), as in HusbandOutWorld. Right to left. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is. League of Stench names: written by sound, except inside translate=\"no\" spans (the hero-card headings and the villains' bold names), which keep the Portuguese.",
  "keep_as_is": [
   "A Husband Out of This World",
   "#HusbandOutWorld",
@@ -8,7 +8,10 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "The League of Stench",
+  "A Liga da Inhaca",
+  "Mount Trashmore"
  ],
  "names": {
   "Vraki": "فراكي",
@@ -16,7 +19,25 @@
   "Ganyrami": "غانيرامي",
   "Paulin": "باولين",
   "Harry": "هاري",
-  "The Prosperity Treaty": "معاهدة الرخاء"
+  "The Prosperity Treaty": "معاهدة الرخاء",
+  "Super Bufa": "سوبر بوفا",
+  "Super Chulé": "سوبر شوليه",
+  "Super Suvaco": "سوبر سوفاكو",
+  "Super Bafo": "سوبر بافو",
+  "Super Arroto": "سوبر أروتو",
+  "Super Ramela": "سوبر هاميلا",
+  "Fifi": "فيفي",
+  "Raul": "هاوُل",
+  "Jorge": "جورجي",
+  "Beto": "بيتو",
+  "Carlos": "كارلوس",
+  "Clara": "كلارا",
+  "Afonso": "أفونسو",
+  "Mascote Gambá": "ماسكوتشي غامبا",
+  "Capitão Fragrância": "كابيتاو فراغرانسيا",
+  "Doutor Sabonete": "دوتور سابونيتشي",
+  "Super Meleca": "سوبر ميليكا",
+  "Super Suor": "سوبر سوور"
  },
  "terms": {
   "Vraki typeface": "خط فراكي الطباعي",
@@ -24,6 +45,12 @@
   "converter": "المحوِّل",
   "Settings": "الإعدادات",
   "Text size": "حجم النص",
-  "Language": "اللغة"
+  "Language": "اللغة",
+  "Captain Fragrance": "الكابتن عطر",
+  "Dr. Soap": "الدكتور صابون",
+  "Booger": "المخاط",
+  "Sweat": "العرق",
+  "skunk": "ظربان",
+  "Mega Stink Combo": "الكومبو النتن الخارق"
  }
 }

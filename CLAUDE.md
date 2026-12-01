@@ -1,6 +1,6 @@
 # Instructions for Claude agents
 
-This repo is **The League of Stench** (*A Liga da Inhaca*): a goofball superhero story Deovandski and his mother made up when he was a kid, brought to life as a gimmick-based game, in the spirit of Rayman Raving Rabbids. The heroes' superpowers are bad smells. Deovandski Skibinski Junior is the technical architect; agents work under his direction. The goal is that the game itself is 100% AI-made, from his and his mother's ideas. He has allowed direct commits to `main` for now.
+This repo is **The League of Stench** (*A Liga da Inhaca*): a vibe-coded, throwaway, simple gimmick-based game, in the spirit of Rayman Raving Rabbids, brought to life from a goofball superhero story Deovandski and his mother made up when he was a kid. Keep it simple and fun; it isn't meant to be a polished product. The heroes' superpowers are bad smells. Deovandski Skibinski Junior is the technical architect; agents work under his direction. The goal is that the game itself is 100% AI-made, from his and his mother's ideas. He has allowed direct commits to `main` for now.
 
 Three parts:
 - `legacy/`: the originals (the reference picture of the League, and Deo's mother's character and story notes). **Never edited.**

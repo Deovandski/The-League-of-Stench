@@ -1,4 +1,8 @@
 {
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "รูปก่อนหน้า"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "คุณกำลังใช้แอปที่ติดตั้งแล้ว"
@@ -11,6 +15,10 @@
   "en": "Main",
   "t": "เมนูหลัก"
  },
+ "765759c52c9e": {
+  "en": "Heroes",
+  "t": "ฮีโร่"
+ },
  "798e44a5e57b": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT license</a>.",
   "t": "สร้างโดย <a href=\"https://github.com/Deovandski\">Deovandski</a> © 2026 Deovandski Skibinski Junior โค้ดอยู่ภายใต้<a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">สัญญาอนุญาต MIT</a>"
@@ -18,6 +26,10 @@
  "85bd07adec7a": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacy</a>.",
   "t": "สร้างขึ้นด้วยความช่วยเหลือของ AI จากผลงานต้นฉบับของผู้เขียน: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">การเปิดเผยการใช้ AI</a> <a href=\"/The-League-of-Stench/#privacy\">ความเป็นส่วนตัว</a>"
+ },
+ "86b4ba2ff945": {
+  "en": "Story",
+  "t": "เรื่องราว"
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -31,9 +43,17 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "ไม่เห็นปุ่มติดตั้ง? เปิดหน้านี้ใน Chrome (⋮ → เปิดใน Chrome) แล้ว ⋮ → ติดตั้งแอป"
  },
+ "b04afe26f2f2": {
+  "en": "Villains",
+  "t": "วายร้าย"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "สถิติสำหรับคนเนิร์ด"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "ขยาย"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -59,6 +79,10 @@
   "en": "Privacy",
   "t": "ความเป็นส่วนตัว"
  },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "รูปภาพ"
+ },
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "อยากให้เพิ่มภาษาไหม?"
@@ -74,5 +98,9 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "แอป"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "รูปถัดไป"
  }
 }

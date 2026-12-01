@@ -1,4 +1,8 @@
 {
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "Foto anterior"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Você está usando o app instalado."
@@ -11,6 +15,10 @@
   "en": "Main",
   "t": "Principal"
  },
+ "765759c52c9e": {
+  "en": "Heroes",
+  "t": "Heróis"
+ },
  "798e44a5e57b": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT license</a>.",
   "t": "Feito por <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Código sob a <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">licença MIT</a>."
@@ -18,6 +26,10 @@
  "85bd07adec7a": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacy</a>.",
   "t": "Feito com ajuda de IA a partir dos originais do autor: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">divulgação de IA</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacidade</a>."
+ },
+ "86b4ba2ff945": {
+  "en": "Story",
+  "t": "História"
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -31,9 +43,17 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "Sem botão de instalar? Abra esta página no Chrome (⋮ → Abrir no Chrome), depois ⋮ → Instalar app."
  },
+ "b04afe26f2f2": {
+  "en": "Villains",
+  "t": "Vilões"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Estatísticas para nerds"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "Ampliar"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -59,6 +79,10 @@
   "en": "Privacy",
   "t": "Privacidade"
  },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "Foto"
+ },
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "Quer que um idioma seja adicionado?"
@@ -74,5 +98,9 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "App"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "Próxima foto"
  }
 }

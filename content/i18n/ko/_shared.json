@@ -1,4 +1,8 @@
 {
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "이전 사진"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "설치된 앱으로 보고 있어요."
@@ -11,6 +15,10 @@
   "en": "Main",
   "t": "메인"
  },
+ "765759c52c9e": {
+  "en": "Heroes",
+  "t": "히어로"
+ },
  "798e44a5e57b": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT license</a>.",
   "t": "<a href=\"https://github.com/Deovandski\">Deovandski</a> 제작. © 2026 Deovandski Skibinski Junior. 코드는 <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT 라이선스</a>를 따릅니다."
@@ -18,6 +26,10 @@
  "85bd07adec7a": {
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacy</a>.",
   "t": "작가의 원작을 바탕으로 AI의 도움을 받아 만들었습니다: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI 공개</a>. <a href=\"/The-League-of-Stench/#privacy\">개인정보</a>."
+ },
+ "86b4ba2ff945": {
+  "en": "Story",
+  "t": "이야기"
  },
  "89b86ab0e66f": {
   "en": "Language",
@@ -31,9 +43,17 @@
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "설치 버튼이 없나요? 이 페이지를 Chrome에서 열고(⋮ → Chrome에서 열기), ⋮ → 앱 설치."
  },
+ "b04afe26f2f2": {
+  "en": "Villains",
+  "t": "악당"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "전문가용 통계"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "크게 보기"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -59,6 +79,10 @@
   "en": "Privacy",
   "t": "개인정보"
  },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "사진"
+ },
  "d36880a182c5": {
   "en": "Want a language added?",
   "t": "추가하고 싶은 언어가 있나요?"
@@ -74,5 +98,9 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "앱"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "다음 사진"
  }
 }

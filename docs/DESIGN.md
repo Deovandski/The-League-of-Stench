@@ -3,6 +3,7 @@
 What the game is, where each idea came from, and why. Add a row to the ideas log whenever an idea is proposed, kept, cut or changed. Mark reasons you worked out yourself *(inferred)*; if you can't tell, write **Why: ask Deo**.
 
 ## From Deo
+- A vibe-coded, throwaway, simple gimmick-based game (Deo, 2026-11-30): for fun, not a polished product.
 - The League of Stench (*A Liga da Inhaca*) is a story Deo and his mother made up when he was a kid.
 - A gimmick-based game, like Rayman Raving Rabbids.
 - Godot, like Sinoi the Fisherman, Superb Hawk and Gassy Donkey, with the same website-plus-app setup.

@@ -1,6 +1,6 @@
 {
  "_about": "How names and recurring terms are written in this language, so they are always spelled the same. Names are written by sound, never translated (the author's rule). Spellings come from HusbandOutWorld's content/i18n/<lang>/glossary.json where it has them, so the series reads the same on every site; correct a name there and here together. Add this project's own names here the first time you translate them.",
- "rule": "Brazilian Portuguese. Story names stay exactly as in English. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is.",
+ "rule": "Brazilian Portuguese. Story names stay exactly as in English. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is. League of Stench names (heroes, Fifi, villains) stay in Portuguese, exactly as written.",
  "keep_as_is": [
   "A Husband Out of This World",
   "#HusbandOutWorld",
@@ -8,7 +8,28 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "The League of Stench",
+  "A Liga da Inhaca",
+  "Mount Trashmore",
+  "Super Bufa",
+  "Super Chulé",
+  "Super Suvaco",
+  "Super Bafo",
+  "Super Arroto",
+  "Super Ramela",
+  "Fifi",
+  "Raul",
+  "Jorge",
+  "Beto",
+  "Carlos",
+  "Clara",
+  "Afonso",
+  "Mascote Gambá",
+  "Capitão Fragrância",
+  "Doutor Sabonete",
+  "Super Meleca",
+  "Super Suor"
  ],
  "names": {
   "The Prosperity Treaty": "o Tratado da Prosperidade"
@@ -19,6 +40,12 @@
   "converter": "conversor",
   "Settings": "Configurações",
   "Text size": "Tamanho do texto",
-  "Language": "Idioma"
+  "Language": "Idioma",
+  "Captain Fragrance": "Captain Fragrance",
+  "Dr. Soap": "Dr. Soap",
+  "Booger": "Booger",
+  "Sweat": "Sweat",
+  "skunk": "gambá",
+  "Mega Stink Combo": "Mega Combo Fedido"
  }
 }

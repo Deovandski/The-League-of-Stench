@@ -1,6 +1,6 @@
 {
  "_about": "How names and recurring terms are written in this language, so they are always spelled the same. Names are written by sound, never translated (the author's rule). Spellings come from HusbandOutWorld's content/i18n/<lang>/glossary.json where it has them, so the series reads the same on every site; correct a name there and here together. Add this project's own names here the first time you translate them.",
- "rule": "Simplified Chinese. Story names in Chinese characters chosen for sound, as in HusbandOutWorld. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is.",
+ "rule": "Simplified Chinese. Story names in Chinese characters chosen for sound, as in HusbandOutWorld. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is. League of Stench names: written by sound, except inside translate=\"no\" spans (the hero-card headings and the villains' bold names), which keep the Portuguese.",
  "keep_as_is": [
   "A Husband Out of This World",
   "#HusbandOutWorld",
@@ -8,7 +8,10 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "The League of Stench",
+  "A Liga da Inhaca",
+  "Mount Trashmore"
  ],
  "names": {
   "Vraki": "弗拉基",
@@ -16,7 +19,25 @@
   "Ganyrami": "加尼拉米",
   "Paulin": "保林",
   "Harry": "哈利",
-  "The Prosperity Treaty": "《繁荣条约》"
+  "The Prosperity Treaty": "《繁荣条约》",
+  "Super Bufa": "苏帕·布法",
+  "Super Chulé": "苏帕·舒雷",
+  "Super Suvaco": "苏帕·苏瓦科",
+  "Super Bafo": "苏帕·巴佛",
+  "Super Arroto": "苏帕·阿霍图",
+  "Super Ramela": "苏帕·哈梅拉",
+  "Fifi": "菲菲",
+  "Raul": "哈乌尔",
+  "Jorge": "若尔热",
+  "Beto": "贝托",
+  "Carlos": "卡洛斯",
+  "Clara": "克拉拉",
+  "Afonso": "阿方索",
+  "Mascote Gambá": "马斯科奇·甘巴",
+  "Capitão Fragrância": "卡皮唐·弗拉格朗西亚",
+  "Doutor Sabonete": "多托尔·萨博内奇",
+  "Super Meleca": "苏帕·梅莱卡",
+  "Super Suor": "苏帕·苏奥尔"
  },
  "terms": {
   "Vraki typeface": "弗拉基字体",
@@ -24,6 +45,12 @@
   "converter": "转换器",
   "Settings": "设置",
   "Text size": "文字大小",
-  "Language": "语言"
+  "Language": "语言",
+  "Captain Fragrance": "香氛船长",
+  "Dr. Soap": "肥皂博士",
+  "Booger": "鼻屎",
+  "Sweat": "汗水",
+  "skunk": "臭鼬",
+  "Mega Stink Combo": "超级臭臭连击"
  }
 }

@@ -1,6 +1,6 @@
 {
  "_about": "How names and recurring terms are written in this language, so they are always spelled the same. Names are written by sound, never translated (the author's rule). Spellings come from HusbandOutWorld's content/i18n/<lang>/glossary.json where it has them, so the series reads the same on every site; correct a name there and here together. Add this project's own names here the first time you translate them.",
- "rule": "Story names in Hangul, by sound, as in HusbandOutWorld. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is.",
+ "rule": "Story names in Hangul, by sound, as in HusbandOutWorld. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is. League of Stench names: written by sound, except inside translate=\"no\" spans (the hero-card headings and the villains' bold names), which keep the Portuguese.",
  "keep_as_is": [
   "A Husband Out of This World",
   "#HusbandOutWorld",
@@ -8,7 +8,10 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "The League of Stench",
+  "A Liga da Inhaca",
+  "Mount Trashmore"
  ],
  "names": {
   "Vraki": "브라키",
@@ -16,7 +19,25 @@
   "Ganyrami": "가니라미",
   "Paulin": "파울린",
   "Harry": "해리",
-  "The Prosperity Treaty": "《번영 조약》"
+  "The Prosperity Treaty": "《번영 조약》",
+  "Super Bufa": "수퍼 부파",
+  "Super Chulé": "수퍼 슐레",
+  "Super Suvaco": "수퍼 수바쿠",
+  "Super Bafo": "수퍼 바포",
+  "Super Arroto": "수퍼 아호투",
+  "Super Ramela": "수퍼 하멜라",
+  "Fifi": "피피",
+  "Raul": "하우",
+  "Jorge": "조르지",
+  "Beto": "베투",
+  "Carlos": "카를루스",
+  "Clara": "클라라",
+  "Afonso": "아폰수",
+  "Mascote Gambá": "마스코치 감바",
+  "Capitão Fragrância": "카피탕 프라그란시아",
+  "Doutor Sabonete": "도토르 사보네치",
+  "Super Meleca": "수퍼 멜레카",
+  "Super Suor": "수퍼 수오르"
  },
  "terms": {
   "Vraki typeface": "브라키 서체",
@@ -24,6 +45,12 @@
   "converter": "변환기",
   "Settings": "설정",
   "Text size": "글자 크기",
-  "Language": "언어"
+  "Language": "언어",
+  "Captain Fragrance": "향기 대장",
+  "Dr. Soap": "비누 박사",
+  "Booger": "코딱지",
+  "Sweat": "땀",
+  "skunk": "스컹크",
+  "Mega Stink Combo": "메가 냄새 콤보"
  }
 }

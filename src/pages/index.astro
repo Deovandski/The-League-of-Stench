@@ -12,11 +12,11 @@ const portrait = (id: string) => portraits[`../../game/art/heroes/${id}/portrait
 <Base title={SITE_NAME} description={SITE_DESCRIPTION}>
   <div class="hero los-hero">
     <div>
-      <span class="badge">Six minigames, the Stink Run and the boss fight</span>
+      <span class="badge">A vibe-coded throwaway gimmick game</span>
       <h1><span translate="no">{SITE_NAME}</span>
         <span class="sub">{credits.tagline}</span>
       </h1>
-      <p class="lead">A group of clumsy friends ate an expired, radioactive bean-and-garlic burrito and got gross superpowers. Meet Super Bufa, Super Chulé, Super Suvaco, Super Bafo, Super Arroto, Super Ramela and their skunk Fifi, pick your stinker, and take on six silly minigames and Capitão Fragrância himself. It plays right here in the browser (turn your phone sideways) and can be installed as an app.</p>
+      <p class="lead">A group of clumsy friends ate an expired, radioactive bean-and-garlic burrito and got gross superpowers. Meet Super Bufa, Super Chulé, Super Suvaco, Super Bafo, Super Arroto, Super Ramela and their skunk Fifi, pick your stinker, and take on six silly minigames and Capitão Fragrância himself. It's a simple, vibe-coded, throwaway game made for fun with Claude. It plays right here in the browser (turn your phone sideways) and can be installed as an app.</p>
       <div class="actions">
         <a class="btn los-play" href={PLAY_URL} data-lang-keep>Play</a>
         <a class="btn ghost" href="#story">The story</a>
@@ -61,7 +61,7 @@ const portrait = (id: string) => portraits[`../../game/art/heroes/${id}/portrait
           <p class="los-power">Power: {h.power}</p>
           <p>{h.power_detail}</p>
           {'catchphrase' in h && <p class="los-catch">“{h.catchphrase}”</p>}
-          <p class="los-words" translate="no">{h.words.join(' ')}</p>
+          <p class="los-words" translate="no" dir="ltr" lang="en">{h.words.join(' ')}</p>
           <details>
             <summary>More about <span translate="no">{h.name}</span></summary>
             <p>{h.personality}</p>
@@ -131,6 +131,7 @@ const portrait = (id: string) => portraits[`../../game/art/heroes/${id}/portrait
   .los-heroes p { margin: 0 0 6px; }
   .los-catch { font: 700 1em var(--comic); }
   .los-words { font: 700 .85em var(--comic); color: var(--accent); letter-spacing: .02em; }
+  :global(html[dir="rtl"]) .los-words { text-align: right; }
   .los-heroes details { margin-top: 8px; border-top: 2px dashed var(--rule); padding-top: 6px; }
   .los-heroes summary { cursor: pointer; font-weight: 700; color: var(--accent); }
   .los-meaning { color: var(--ink-soft); font-size: .9em; }

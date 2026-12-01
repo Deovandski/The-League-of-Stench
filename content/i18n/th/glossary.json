@@ -1,6 +1,6 @@
 {
  "_about": "How names and recurring terms are written in this language, so they are always spelled the same. Names are written by sound, never translated (the author's rule). Spellings come from HusbandOutWorld's content/i18n/<lang>/glossary.json where it has them, so the series reads the same on every site; correct a name there and here together. Add this project's own names here the first time you translate them.",
- "rule": "Story names in Thai script, by sound. First versions here; HusbandOutWorld has no Thai glossary yet, so copy these there when it does. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is.",
+ "rule": "Story names in Thai script, by sound. First versions here; HusbandOutWorld has no Thai glossary yet, so copy these there when it does. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is. League of Stench names: written by sound, except inside translate=\"no\" spans (the hero-card headings and the villains' bold names), which keep the Portuguese.",
  "keep_as_is": [
   "A Husband Out of This World",
   "#HusbandOutWorld",
@@ -8,7 +8,10 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "The League of Stench",
+  "A Liga da Inhaca",
+  "Mount Trashmore"
  ],
  "names": {
   "Vraki": "วรากี",
@@ -16,7 +19,25 @@
   "Ganyrami": "กานิรามิ",
   "Paulin": "เปาลิน",
   "Harry": "แฮร์รี",
-  "The Prosperity Treaty": "สนธิสัญญาแห่งความรุ่งเรือง"
+  "The Prosperity Treaty": "สนธิสัญญาแห่งความรุ่งเรือง",
+  "Super Bufa": "ซูเปอร์บูฟา",
+  "Super Chulé": "ซูเปอร์ชูเล",
+  "Super Suvaco": "ซูเปอร์ซูวาโก",
+  "Super Bafo": "ซูเปอร์บาโฟ",
+  "Super Arroto": "ซูเปอร์อาโฮตู",
+  "Super Ramela": "ซูเปอร์ฮาเมลา",
+  "Fifi": "ฟีฟี",
+  "Raul": "ฮาอูล",
+  "Jorge": "ฌอร์ฌี",
+  "Beto": "เบตู",
+  "Carlos": "การ์ลุส",
+  "Clara": "กลารา",
+  "Afonso": "อาฟงซู",
+  "Mascote Gambá": "มัสโกชี กัมบา",
+  "Capitão Fragrância": "กาปิเตา ฟรากรันเซีย",
+  "Doutor Sabonete": "ดอตอร์ ซาโบเนชี",
+  "Super Meleca": "ซูเปอร์เมเลกา",
+  "Super Suor": "ซูเปอร์ซูโอร์"
  },
  "terms": {
   "Vraki typeface": "ฟอนต์วรากี",
@@ -24,6 +45,12 @@
   "converter": "ตัวแปลง",
   "Settings": "การตั้งค่า",
   "Text size": "ขนาดตัวอักษร",
-  "Language": "ภาษา"
+  "Language": "ภาษา",
+  "Captain Fragrance": "กัปตันน้ำหอม",
+  "Dr. Soap": "ด็อกเตอร์สบู่",
+  "Booger": "ขี้มูก",
+  "Sweat": "เหงื่อ",
+  "skunk": "สกังก์",
+  "Mega Stink Combo": "เมกะคอมโบเหม็นสุดขีด"
  }
 }

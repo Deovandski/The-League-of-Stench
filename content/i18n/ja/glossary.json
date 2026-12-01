@@ -1,6 +1,6 @@
 {
  "_about": "How names and recurring terms are written in this language, so they are always spelled the same. Names are written by sound, never translated (the author's rule). Spellings come from HusbandOutWorld's content/i18n/<lang>/glossary.json where it has them, so the series reads the same on every site; correct a name there and here together. Add this project's own names here the first time you translate them.",
- "rule": "Story names in katakana, by sound, as in HusbandOutWorld. Multi-word names join with ・. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is.",
+ "rule": "Story names in katakana, by sound, as in HusbandOutWorld. Multi-word names join with ・. Anything marked translate=\"no\" (Vraki-typeface text, code, sample output) stays as it is. League of Stench names: written by sound, except inside translate=\"no\" spans (the hero-card headings and the villains' bold names), which keep the Portuguese.",
  "keep_as_is": [
   "A Husband Out of This World",
   "#HusbandOutWorld",
@@ -8,7 +8,10 @@
   "Deovandski Skibinski Junior",
   "A.G.",
   "GitHub",
-  "MIT"
+  "MIT",
+  "The League of Stench",
+  "A Liga da Inhaca",
+  "Mount Trashmore"
  ],
  "names": {
   "Vraki": "ヴラキ",
@@ -16,7 +19,25 @@
   "Ganyrami": "ガニラミ",
   "Paulin": "パウリン",
   "Harry": "ハリー",
-  "The Prosperity Treaty": "プロスペリティ・トリーティ"
+  "The Prosperity Treaty": "プロスペリティ・トリーティ",
+  "Super Bufa": "スーパー・ブーファ",
+  "Super Chulé": "スーパー・シュレ",
+  "Super Suvaco": "スーパー・スヴァコ",
+  "Super Bafo": "スーパー・バーフォ",
+  "Super Arroto": "スーパー・アホット",
+  "Super Ramela": "スーパー・ハメーラ",
+  "Fifi": "フィフィ",
+  "Raul": "ハウル",
+  "Jorge": "ジョルジ",
+  "Beto": "ベト",
+  "Carlos": "カルロス",
+  "Clara": "クララ",
+  "Afonso": "アフォンソ",
+  "Mascote Gambá": "マスコッチ・ガンバ",
+  "Capitão Fragrância": "カピタン・フラグランシア",
+  "Doutor Sabonete": "ドウトル・サボネッチ",
+  "Super Meleca": "スーパー・メレッカ",
+  "Super Suor": "スーパー・スオール"
  },
  "terms": {
   "Vraki typeface": "ヴラキ書体",
@@ -24,6 +45,12 @@
   "converter": "コンバーター",
   "Settings": "設定",
   "Text size": "文字サイズ",
-  "Language": "言語"
+  "Language": "言語",
+  "Captain Fragrance": "キャプテン・フレグランス",
+  "Dr. Soap": "ドクター・ソープ",
+  "Booger": "はなくそ",
+  "Sweat": "汗",
+  "skunk": "スカンク",
+  "Mega Stink Combo": "メガ・スティンク・コンボ"
  }
 }
