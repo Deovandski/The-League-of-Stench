@@ -3,10 +3,10 @@ extends Node
 ## for the site (IndexedDB), so it stays in that browser and is never sent anywhere. See PRIVACY.md.
 ##
 ## What's saved: the best score in each minigame, the best run, runs finished, whether the boss was beaten,
-## the minigames played, the last hero picked, and the sound level (a setting, not progress: clearing the saves
-## keeps it). Change the shape? Bump VERSION and add a step to _migrate().
+## the minigames played, the last hero picked, the sound level and the language (settings, not progress:
+## clearing the saves keeps them). Change the shape? Bump VERSION and add a step to _migrate().
 
-const VERSION := 2
+const VERSION := 3
 ## The sound levels the game offers (Off, Quiet, Loud); a save holds one of them.
 const SOUND_LEVELS := [0.0, 0.4, 1.0]
 const DEFAULT_PATH := "user://league_save.json"
@@ -22,7 +22,7 @@ func _ready() -> void:
 
 
 static func fresh() -> Dictionary:
-	return {"version": VERSION, "best": {}, "best_run": 0, "runs": 0, "boss_beaten": false, "practice": [], "last_hero": "", "sound": 1.0}
+	return {"version": VERSION, "best": {}, "best_run": 0, "runs": 0, "boss_beaten": false, "practice": [], "last_hero": "", "sound": 1.0, "lang": ""}
 
 
 func load_save() -> void:
@@ -39,6 +39,9 @@ static func _migrate(d: Dictionary) -> Dictionary:
 	if from < 2:
 		# version 2 adds the sound setting
 		d["sound"] = 1.0
+	if from < 3:
+		# version 3 adds the language ("" = not picked yet: follow the website page or the device)
+		d["lang"] = ""
 	d["version"] = VERSION
 	return d
 
@@ -93,11 +96,23 @@ func set_sound(level: float) -> void:
 	save()
 
 
-## "Clear my saves": every score, run and the last hero go; the sound setting stays.
+func lang() -> String:
+	return str(data.get("lang", ""))
+
+
+func set_lang(code: String) -> void:
+	if data.get("lang", "") != code:
+		data["lang"] = code
+		save()
+
+
+## "Clear my saves": every score, run and the last hero go; the settings (sound, language) stay.
 func clear_progress() -> void:
-	var keep := sound()
+	var keep_sound := sound()
+	var keep_lang := lang()
 	data = fresh()
-	data["sound"] = keep
+	data["sound"] = keep_sound
+	data["lang"] = keep_lang
 	save()
 
 

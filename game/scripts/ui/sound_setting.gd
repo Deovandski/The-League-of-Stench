@@ -7,9 +7,9 @@ extends HBoxContainer
 func _init() -> void:
 	alignment = BoxContainer.ALIGNMENT_CENTER
 	add_theme_constant_override("separation", 12)
-	add_child(UiTheme.label("Sound", 28, UiTheme.LIME_LIGHT, true, 6))
+	add_child(UiTheme.label(Lang.t("Sound"), 28, UiTheme.LIME_LIGHT, true, 6))
 	var group := ButtonGroup.new()
-	var names := ["Off", "Quiet", "Loud"]
+	var names := [Lang.t("Off"), Lang.t("Quiet"), Lang.t("Loud")]
 	var now := SaveManager.sound()
 	for i in names.size():
 		var level: float = SaveManager.SOUND_LEVELS[i]

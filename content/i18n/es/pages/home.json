@@ -31,6 +31,10 @@
   "en": "\"Chulé\" is the smell of sweaty feet.",
   "t": "«Chulé» es el olor a pies sudados."
  },
+ "12a88e9e1bc2": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound and language settings in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "El juego guarda tu progreso (mejores puntuaciones, partidas, los minijuegos que has jugado y el último héroe que elegiste) y tus ajustes de sonido e idioma en el almacenamiento de este navegador, para que puedas seguir la próxima vez. Nunca sale de tu dispositivo. Ajustes › Borrar mis datos en el juego borra tu progreso, y borrar los datos del sitio lo borra todo. Tus elecciones de Idioma y Tamaño del texto en esta web también se guardan solo en este navegador."
+ },
  "16fae00bebec": {
   "en": "Super Ramela (Afonso), drawn as a cartoon puppet.",
   "t": "Super Ramela (Afonso), dibujado como una marioneta de dibujos animados."
@@ -38,10 +42,6 @@
  "17f385142c5c": {
   "en": "Always half-asleep, yawning, and moving in slow motion.",
   "t": "Siempre medio dormido, bostezando y moviéndose a cámara lenta."
- },
- "19100572e1b8": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Fonts:</strong> Comic Relief (SIL Open Font License)",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">Tipografías:</strong> Comic Relief (SIL Open Font License)"
  },
  "1d52b11fff01": {
   "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> Fifi tried to chase her own tail, got dizzy, and accidentally sprayed the team's snacks.",
@@ -86,6 +86,10 @@
  "38e846b5ba42": {
   "en": "They are super clumsy and often accidentally knock each other out with their powers before they even reach the villain.",
   "t": "Son supertorpes y a menudo se dejan fuera de combate unos a otros con sus poderes antes siquiera de llegar al villano."
+ },
+ "396745a70564": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Fonts:</strong> Comic Relief and Noto Sans (SIL Open Font License)",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">Tipografías:</strong> Comic Relief y Noto Sans (SIL Open Font License)"
  },
  "3ce00d66c80b": {
   "en": "— Deovandski",
@@ -330,10 +334,6 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "En cuanto se desata sus botas gigantes, salen ondas verdes de peste que marean y revuelven el estómago a los malos al instante. También lanza bombas fétidas de una patada."
- },
- "d310643bc3f1": {
-  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "El juego guarda tu progreso (mejores puntuaciones, partidas, los minijuegos que has jugado y el último héroe que elegiste) y tu ajuste de sonido en el almacenamiento de este navegador, para que puedas seguir la próxima vez. Nunca sale de tu dispositivo. Settings › Clear my saves en el juego borra tu progreso, y borrar los datos del sitio lo borra todo. Tus elecciones de Idioma y Tamaño del texto en esta web también se guardan solo en este navegador."
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

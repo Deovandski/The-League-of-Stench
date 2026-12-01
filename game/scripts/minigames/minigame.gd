@@ -24,8 +24,9 @@ var running := false
 var finished := false
 var home_turf := false
 var autoplay := false
-## The results card's title; a minigame that can end early sets its own ("HE FELL ASLEEP!").
-var end_title := "TIME'S UP!"
+## The results card's title (in English; translated when shown): a minigame that can end early sets its own
+## with end_now("ROOM CLEARED!"). Empty means the clock ran out.
+var end_title := ""
 ## Who runs by as the power-up: Fifi, except in her own minigame (Super Bufa, her best friend).
 var helper_id := "fifi"
 ## The boss fight sets this when the League wins (the run records it).
@@ -173,7 +174,7 @@ func _build_hud() -> void:
 	bar.add_theme_constant_override("separation", 24)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.add_child(bar)
-	var title := UiTheme.label(str(info.get("name", "")), 30, UiTheme.LIME, true, 8)
+	var title := UiTheme.label(tr(str(info.get("name", ""))), 30, UiTheme.LIME, true, 8)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(title)
 	_timer_label = UiTheme.label("", 40, UiTheme.CREAM, true, 9)
@@ -186,7 +187,7 @@ func _build_hud() -> void:
 	_badges.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hud.add_child(_badges)
 	# "‹ Back" on the intro card, "II Pause" once the countdown starts, hidden on the results card
-	_corner = UiTheme.button("‹ Back", _on_corner, 170, 60)
+	_corner = UiTheme.button(tr("‹ Back"), _on_corner, 170, 60)
 	_corner.add_theme_font_size_override("font_size", 24)
 	_corner.position = Vector2(20, 18)
 	_corner.focus_mode = Control.FOCUS_NONE
@@ -200,9 +201,9 @@ func _update_hud() -> void:
 	_timer_label.add_theme_color_override("font_color", Color("#ff8a8a") if time_left < 10.0 else UiTheme.CREAM)
 	var parts: Array[String] = []
 	if home_turf:
-		parts.append("HOME TURF ×%s" % str(GameData.minigames.get("home_turf_multiplier", 1.5)))
+		parts.append(tr("HOME TURF ×%s") % str(GameData.minigames.get("home_turf_multiplier", 1.5)))
 	if amplified():
-		parts.append("AMPLIFIED ×%s · %ds" % [str(GameData.minigames.get("amplified_multiplier", 2.0)), int(ceil(_amplified_left))])
+		parts.append(tr("AMPLIFIED ×%s · %ds") % [str(GameData.minigames.get("amplified_multiplier", 2.0)), int(ceil(_amplified_left))])
 	_badges.text = "   ".join(parts)
 	_badges.reset_size()
 	_badges.position = Vector2(get_viewport_rect().size.x - _badges.size.x - 24, 68)
@@ -268,7 +269,7 @@ func _on_fifi() -> void:
 	var at := _fifi.position
 	_fifi.do_action()
 	_amplified_left = float(GameData.minigames.get("amplified_seconds", 6))
-	var banner := UiTheme.title("AMPLIFIED!", 64, UiTheme.TOXIC)
+	var banner := UiTheme.title(tr("AMPLIFIED!"), 64, UiTheme.TOXIC)
 	banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	banner.z_index = 20
@@ -317,13 +318,13 @@ func _show_intro() -> void:
 	_overlay.add_child(v)
 	HowToPlay.fill(v, info)
 	var h := GameData.hero(hero_id)
-	var who := "Playing as %s." % h.get("name", "")
+	var who := tr("Playing as %s.") % tr(str(h.get("name", "")))
 	if home_turf:
-		who += " Home turf: ×%s points!" % str(GameData.minigames.get("home_turf_multiplier", 1.5))
+		who += " " + tr("Home turf: ×%s points!") % str(GameData.minigames.get("home_turf_multiplier", 1.5))
 	v.add_child(UiTheme.label(who, 22, UiTheme.TOXIC, true))
-	var helper := "Tap Fifi when she runs by" if helper_id == "fifi" else "Tap %s when he runs by" % GameData.hero(helper_id).get("name", "")
-	v.add_child(UiTheme.label(helper + " to amplify your power!", 20, UiTheme.CREAM))
-	var go := UiTheme.button("GO!", _countdown, 220, 76)
+	var helper := tr("Tap Fifi when she runs by to amplify your power!") if helper_id == "fifi" else tr("Tap %s when he runs by to amplify your power!") % tr(str(GameData.hero(helper_id).get("name", "")))
+	v.add_child(UiTheme.label(helper, 20, UiTheme.CREAM))
+	var go := UiTheme.button(tr("GO!"), _countdown, 220, 76)
 	go.add_theme_font_size_override("font_size", 38)
 	var center := CenterContainer.new()
 	center.add_child(go)
@@ -347,7 +348,7 @@ func _countdown() -> void:
 	if is_instance_valid(_overlay):
 		_overlay.queue_free()
 	_counting = true
-	_corner.text = "II Pause"
+	_corner.text = tr("II Pause")
 	if autoplay:
 		_counting = false
 		running = true
@@ -360,7 +361,7 @@ func _countdown() -> void:
 	l.z_index = 30
 	add_child(l)
 	var tw := create_tween()
-	for word in ["3", "2", "1", "GO!"]:
+	for word in ["3", "2", "1", tr("GO!")]:
 		tw.tween_callback(func() -> void:
 			l.text = word
 			l.pivot_offset = l.size / 2
@@ -434,19 +435,19 @@ func _show_results(is_best: bool, in_run: bool, run_best: bool) -> void:
 	v.custom_minimum_size = Vector2(560, 0)
 	v.add_theme_constant_override("separation", 12)
 	_overlay.add_child(v)
-	v.add_child(UiTheme.title(end_title, 58))
-	var s := UiTheme.label("Score: %d" % score, 40, UiTheme.TOXIC, true, 8)
+	v.add_child(UiTheme.title(tr(end_title) if end_title != "" else tr("TIME'S UP!"), 58))
+	var s := UiTheme.label(tr("Score: %d") % score, 40, UiTheme.TOXIC, true, 8)
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(s)
-	var b := UiTheme.label("NEW BEST!" if is_best else "Best: %d" % SaveManager.best(minigame_id), 28, UiTheme.LIME_LIGHT, true, 6)
+	var b := UiTheme.label(tr("NEW BEST!") if is_best else tr("Best: %d") % SaveManager.best(minigame_id), 28, UiTheme.LIME_LIGHT, true, 6)
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(b)
 	if in_run:
-		var total := UiTheme.label("Run total: %d" % int(GameData.run.get("total", 0)), 30, UiTheme.CREAM, true, 6)
+		var total := UiTheme.label(tr("Run total: %d") % int(GameData.run.get("total", 0)), 30, UiTheme.CREAM, true, 6)
 		total.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(total)
 		if minigame_id == "boss" and run_best:
-			var rb := UiTheme.label("NEW BEST RUN!", 28, UiTheme.TOXIC, true, 6)
+			var rb := UiTheme.label(tr("NEW BEST RUN!"), 28, UiTheme.TOXIC, true, 6)
 			rb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			v.add_child(rb)
 	var row := HBoxContainer.new()
@@ -454,23 +455,23 @@ func _show_results(is_best: bool, in_run: bool, run_best: bool) -> void:
 	row.add_theme_constant_override("separation", 16)
 	var again: Button
 	if in_run and minigame_id != "boss":
-		var label := "Boss fight ›" if GameData.run_next_id() == "boss" else "Next ›"
+		var label := tr("Boss fight ›") if GameData.run_next_id() == "boss" else tr("Next ›")
 		again = UiTheme.button(label, func() -> void: Router.go("run_next", run_params()), 240, 64)
 		row.add_child(again)
-		row.add_child(UiTheme.button("Quit run", func() -> void:
+		row.add_child(UiTheme.button(tr("Quit run"), func() -> void:
 			GameData.end_run()
 			Router.go("minigames"), 200, 64))
 	elif in_run:
 		GameData.end_run()
-		again = UiTheme.button("New run", func() -> void:
+		again = UiTheme.button(tr("New run"), func() -> void:
 			GameData.start_run(hero_id)
 			Router.go("run_next", {"hero": hero_id}), 220, 64)
 		row.add_child(again)
-		row.add_child(UiTheme.button("Minigames", func() -> void: Router.go("minigames"), 200, 64))
+		row.add_child(UiTheme.button(tr("Minigames"), func() -> void: Router.go("minigames"), 200, 64))
 	else:
-		again = UiTheme.button("Play again", func() -> void: Router.go(str(info.get("scene", "")), {"hero": hero_id}), 220, 64)
+		again = UiTheme.button(tr("Play again"), func() -> void: Router.go(str(info.get("scene", "")), {"hero": hero_id}), 220, 64)
 		row.add_child(again)
-		row.add_child(UiTheme.button("Minigames", func() -> void: Router.go("minigames"), 200, 64))
+		row.add_child(UiTheme.button(tr("Minigames"), func() -> void: Router.go("minigames"), 200, 64))
 	v.add_child(row)
 	_center(_overlay)
 	again.grab_focus.call_deferred()
@@ -499,11 +500,11 @@ func pause() -> void:
 	_pause_menu.process_mode = Node.PROCESS_MODE_ALWAYS
 	# Escape, B or Start closes it, which resumes
 	_pause_menu.closed.connect(resume)
-	_pause_menu.box.add_child(UiTheme.title("PAUSED", 64))
+	_pause_menu.box.add_child(UiTheme.title(tr("PAUSED"), 64))
 	HowToPlay.fill(_pause_menu.box, info, false)
 	_pause_menu.box.add_child(SoundSetting.new())
-	var quit_text := "Quit run" if GameData.in_run() else "Quit"
-	_pause_menu.add_buttons([["Resume", resume], [quit_text, func() -> void:
+	var quit_text := tr("Quit run") if GameData.in_run() else tr("Quit")
+	_pause_menu.add_buttons([[tr("Resume"), resume], [quit_text, func() -> void:
 		GameData.end_run()
 		Router.go(back_to)]])
 

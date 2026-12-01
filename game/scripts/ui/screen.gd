@@ -25,8 +25,8 @@ func add_backdrop() -> Node2D:
 
 
 ## A back button in the top-left corner.
-func add_back_button(text := "‹ Back") -> Button:
-	var b := UiTheme.button(text, func() -> void: Router.go(back_to), 170, 60)
+func add_back_button(text := "") -> Button:
+	var b := UiTheme.button(text if text != "" else tr("‹ Back"), func() -> void: Router.go(back_to), 170, 60)
 	b.add_theme_font_size_override("font_size", 24)
 	b.position = Vector2(20, 18)
 	add_child(b)

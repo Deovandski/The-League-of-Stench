@@ -81,6 +81,7 @@ static func panel_box(alpha := 0.92) -> StyleBoxFlat:
 
 static func label(text: String, size := 26, color := CREAM, bold := false, outline := 0) -> Label:
 	var l := Label.new()
+	_left_to_right(l)
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
@@ -104,9 +105,20 @@ static func title(text: String, size := 72, color := LIME) -> Label:
 
 static func button(text: String, on_press: Callable, min_width := 260, height := 68) -> Button:
 	var b := Button.new()
+	_left_to_right(b)
 	b.text = text
 	b.custom_minimum_size = Vector2(min_width, height)
 	b.pressed.connect(func() -> void:
 		Audio.play("click")
 		on_press.call())
 	return b
+
+
+## The screens are laid out by hand, left to right, in every language (project.godot sets the root layout
+## direction to LTR, so Godot doesn't mirror them for Arabic). Each line of text still reads in its own
+## direction: Arabic right to left. Call it right after .new().
+static func _left_to_right(c: Control) -> void:
+	if c is Label:
+		(c as Label).text_direction = Control.TEXT_DIRECTION_AUTO
+	elif c is Button:
+		(c as Button).text_direction = Control.TEXT_DIRECTION_AUTO

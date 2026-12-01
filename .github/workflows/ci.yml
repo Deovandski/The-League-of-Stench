@@ -85,6 +85,13 @@ jobs:
           npm ci
           npx astro build
           node tools/i18n.ts status | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: How much of the game is translated
+        run: |
+          echo '### The game' >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/game_i18n.py status | tee -a "$GITHUB_STEP_SUMMARY"
+          # game/i18n/site/ is copied from the website's translations: warn if someone forgot to re-run sync
+          python3 tools/game_i18n.py sync > /dev/null
+          git diff --quiet -- game/i18n || echo "::warning::game/i18n is out of date: run python3 tools/game_i18n.py sync"
 
   secrets:
     name: No secrets or signing keys

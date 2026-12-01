@@ -211,7 +211,7 @@ func _move_sticks(delta: float) -> void:
 		if t >= 1.0:
 			sticks.erase(k)
 			s.queue_free()
-			_go_fresh("FRESH!")
+			_go_fresh(tr("FRESH!"))
 
 
 func _update_shower(delta: float) -> void:
@@ -248,7 +248,7 @@ func flex(side: int) -> void:
 	if not running:
 		return
 	if shower_state == "spray":
-		_go_fresh("SPLASH! FRESH!")
+		_go_fresh("SPLASH! " + tr("FRESH!"))
 		return
 	if not can_flex() or float(_cool[side]) > 0.0:
 		return
@@ -266,7 +266,7 @@ func double_flex() -> void:
 	if not can_flex() or pump < DOUBLE_COST:
 		return
 	if shower_state == "spray":
-		_go_fresh("SPLASH! FRESH!")
+		_go_fresh("SPLASH! " + tr("FRESH!"))
 		return
 	pump -= DOUBLE_COST
 	_puppet.do_action(false)
@@ -274,7 +274,7 @@ func double_flex() -> void:
 	_cool[1] = SIDE_COOLDOWN
 	_fire(-1, true)
 	_fire(1, true)
-	_word("DOUBLE FLEX!", _puppet.chest_point() + Vector2(-100, -230))
+	_word(tr("DOUBLE FLEX!"), _puppet.chest_point() + Vector2(-100, -230))
 
 
 func _fire(side: int, wide: bool) -> void:
@@ -301,7 +301,7 @@ func _hit(t: Dictionary, bounced: bool) -> void:
 	var pts := POINTS_DRONE if t["drone"] else POINTS_BUBBLE
 	add_points(pts * (2 if bounced else 1), s.position)
 	if bounced:
-		_word("MIRROR SHOT!", s.position + Vector2(-80, -70))
+		_word(tr("MIRROR SHOT!"), s.position + Vector2(-80, -70))
 	var tw := s.create_tween().set_parallel()
 	if t["drone"]:
 		tw.tween_property(s, "rotation", 6.0, 0.7)
@@ -348,9 +348,9 @@ func _draw_overlay() -> void:
 			var x := _shower.position.x - 40 + i * 10
 			var y0 := 90.0 + fmod(Time.get_ticks_msec() / 2.0 + i * 37, 60)
 			_overlay_draw.draw_line(Vector2(x, y0), Vector2(x + 2, y0 + 400), Color("#7fd3f0", 0.7), 3.0)
-		_overlay_draw.draw_string(UiTheme.FONT_BOLD, Vector2(_shower.position.x + 80, 120), "DON'T FLEX!", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("#7fd3f0"))
+		_overlay_draw.draw_string(UiTheme.FONT_BOLD, Vector2(_shower.position.x + 80, 120), tr("DON'T FLEX!"), HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("#7fd3f0"))
 	elif shower_state == "warn":
-		_overlay_draw.draw_string(UiTheme.FONT_BOLD, Vector2(_shower.position.x + 80, 120), "Shower!", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("#7fd3f0"))
+		_overlay_draw.draw_string(UiTheme.FONT_BOLD, Vector2(_shower.position.x + 80, 120), tr("Shower!"), HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color("#7fd3f0"))
 	var r := Rect2(200, 70, 220, 24)
 	_overlay_draw.draw_rect(r, Color(0, 0, 0, 0.45))
 	_overlay_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * pump, r.size.y)), UiTheme.LIME if pump >= DOUBLE_COST else Color("#8e4fc6"))

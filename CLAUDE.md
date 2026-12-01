@@ -13,6 +13,7 @@ Three parts:
 - **Data, not code:** heroes (names, identities, powers, personalities, catchphrases, words, sounds, colours…) are in `game/data/heroes.json`; the team, the Mount Trashmore hideout, the villains and the backup heroes in `game/data/lore.json`; the name, story note and credits in `game/data/credits.json`. The website reads all three (`src/lib/site.ts`), and `tools/web_postexport.py` reads the credits.
 - **Never invent lore.** Names, identities and looks come from the reference picture; everything about who the heroes are, the team, the hideout and the villains comes from Deo's mother's notes (`legacy/2026-11-29_character_and_story_notes.txt`), in her words, or from Deo. New story needs their say-so; game ideas Claude pitches are marked "Proposed" in `docs/DESIGN.md` until Deo approves. Names stay in Portuguese (the English goes in brackets).
 - **Minigames:** each extends `game/scripts/minigames/minigame.gd` (intro card, countdown, timer, score, the home-turf bonus, Fifi's power-up, results and best score). Their names, goals, home-turf heroes and timings are in `game/data/minigames.json`. Each has a `_bot()` so CI can play it headless (`--param=autoplay:1 --param=quit:1`, see `ci.yml`). Any hero can play any minigame.
+- **Languages:** the game is in the website's 14 languages too. Write new English as `tr("…")` (or `Lang.t("…")` in a static function), then run the loop in `tools/game_i18n.py` (sync, todo/apply, fonts). Hero cards, lore and credits reuse the website's translations (`game/i18n/site/`, generated). The heroes' comic sound words stay in English. See docs/BUILDING.md.
 - **Saves:** `game/scripts/autoload/save_manager.gd`, on the player's device only (browser storage on the web). Any change bumps `SaveManager.VERSION`, adds a `_migrate()` step, and updates PRIVACY.md and the site's Privacy section.
 - **Touch first, keyboard too:** everything works by tapping, and with arrows/Enter/Esc or a controller.
 - **Never commit secrets:** keystores, `export_credentials.cfg`, passwords, `.env`.
@@ -29,6 +30,7 @@ godot --headless --path game --fixed-fps 60 -- --scene=minigame_soda --param=her
                                                                # the bot plays a minigame and prints its score
 npm run build && mkdir -p _site/play && godot --headless --path game --export-release "Web" ../_site/play/index.html && python3 tools/web_postexport.py _site/play
 python3 tools/make_art.py && python3 tools/make_audio.py      # after changing the puppets or the sounds
+python3 tools/game_i18n.py sync && python3 tools/game_i18n.py status   # the game's translations
 ```
 More in [docs/BUILDING.md](docs/BUILDING.md). CI: `.github/workflows/ci.yml` (site checks, game tests), `pages.yml` (site + game + Pages).
 

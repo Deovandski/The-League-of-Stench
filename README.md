@@ -24,10 +24,11 @@ From the reference picture in [legacy/](legacy):
 | Fifi | Mascote Gambá | The League's skunk mascot |
 
 ## What's here so far
-- **The app:** a Godot 4.7 game, landscape only, that plays in the browser and installs as an app. Main menu → **Play** → pick your stinker (every hero idles; tap one and they do their move while their info card appears) → **Play** → a **Stink Run** (four of six minigames, then the **Mega Stink Combo** boss fight against Capitão Fragrância) or **Practice** any minigame on its own. Best scores and runs are saved in the browser.
+- **The app:** a Godot 4.7 game, landscape only, that plays in the browser and installs as an app. Main menu → **Play** → pick your stinker (every hero idles; tap one and they do their move while their info card appears) → **Play** → a **Stink Run** (four of six minigames, then the **Mega Stink Combo** boss fight against Capitão Fragrância) or **Practice** any minigame on its own. Best scores and runs are saved in the browser. Settings has the sound (Off, Quiet, Loud), the language and "Clear my saves"; every minigame can be paused.
 - **The minigames:** Soda Shake & Burp, Breath Freeze Tag, Sleepy Flick Target Practice and Room Clearer (my mother's ideas), Flex Laser Gallery and Handstand Snack Guard. Any hero can play any of them; each hero gets a bonus in their own, and Fifi runs by as a power-up.
 - **The art:** every hero redrawn as a cartoon puppet from the reference picture (`tools/make_art.py`), so they can move. Sounds are synthesized (`tools/make_audio.py`).
 - **The website:** Astro + TypeScript from [Deovandski-repo-template](https://github.com/Deovandski/Deovandski-repo-template), in "fart green", with the story, the heroes and a Play button. Translated into 14 languages in batches (see CLAUDE.md).
+- **Languages:** the website and the game are in English and, AI-translated by Claude, Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi and Indonesian. The game starts in the language of the page you came from and has its own Language setting.
 
 ## Building
 See [docs/BUILDING.md](docs/BUILDING.md). In short:
@@ -46,8 +47,9 @@ game/                  the Godot project: scenes/, scripts/, data/*.json, art/, 
 tools/make_art.py      draws the hero puppets (SVG) and the app icons
 tools/make_audio.py    synthesizes the sound effects
 tools/web_postexport.py finishes the web export (network-first worker, same app as the website)
+tools/game_i18n.py     the game's translations (game/i18n/) and the Noto fonts for other scripts
 src/                   the website (Astro)
-content/i18n/          the website's translations
+content/i18n/          the website's translations (the game reuses them for the hero cards)
 docs/                  BUILDING, ART, DESIGN, ARCHITECTURE
 ```
 

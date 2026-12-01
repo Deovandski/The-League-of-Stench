@@ -31,6 +31,10 @@
   "en": "\"Chulé\" is the smell of sweaty feet.",
   "t": "“舒雷”是汗脚的味道。"
  },
+ "12a88e9e1bc2": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound and language settings in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "游戏会把你的进度（最高分、闯关次数、玩过的小游戏和上次选的英雄）和声音、语言设置保存在这个浏览器的存储空间里，方便你下次接着玩。这些数据从不离开你的设备。在游戏里用 设置 › 清除存档 可以清除进度，清除网站数据则会删掉全部内容。你在本网站选择的语言和文字大小，也只保存在这个浏览器里。"
+ },
  "16fae00bebec": {
   "en": "Super Ramela (Afonso), drawn as a cartoon puppet.",
   "t": "苏帕·哈梅拉（阿方索），画成卡通木偶的样子。"
@@ -38,10 +42,6 @@
  "17f385142c5c": {
   "en": "Always half-asleep, yawning, and moving in slow motion.",
   "t": "总是半睡半醒，一边打哈欠一边慢动作移动。"
- },
- "19100572e1b8": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Fonts:</strong> Comic Relief (SIL Open Font License)",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">字体：</strong> Comic Relief（SIL Open Font License）"
  },
  "1d52b11fff01": {
   "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> Fifi tried to chase her own tail, got dizzy, and accidentally sprayed the team's snacks.",
@@ -86,6 +86,10 @@
  "38e846b5ba42": {
   "en": "They are super clumsy and often accidentally knock each other out with their powers before they even reach the villain.",
   "t": "他们笨得出奇，常常还没碰到反派，就先用自己的超能力把队友熏倒了。"
+ },
+ "396745a70564": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Fonts:</strong> Comic Relief and Noto Sans (SIL Open Font License)",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">字体：</strong> Comic Relief 和 Noto Sans（SIL Open Font License）"
  },
  "3ce00d66c80b": {
   "en": "— Deovandski",
@@ -330,10 +334,6 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "他一解开那双巨大的靴子，绿色的臭波就涌出来，反派立刻头晕恶心。他还能用脚趾踢出臭气弹。"
- },
- "d310643bc3f1": {
-  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "游戏会把你的进度（最高分、闯关次数、玩过的小游戏和上次选的英雄）和声音设置保存在这个浏览器的存储空间里，方便你下次接着玩。这些数据从不离开你的设备。在游戏里用 Settings › Clear my saves 可以清除进度，清除网站数据则会删掉全部内容。你在本网站选择的语言和文字大小，也只保存在这个浏览器里。"
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

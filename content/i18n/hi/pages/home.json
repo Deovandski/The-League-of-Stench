@@ -31,6 +31,10 @@
   "en": "\"Chulé\" is the smell of sweaty feet.",
   "t": "“शुले” पसीने वाले पैरों की बदबू है।"
  },
+ "12a88e9e1bc2": {
+  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound and language settings in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
+  "t": "गेम आपकी प्रगति (सबसे अच्छे स्कोर, रन, खेले गए मिनीगेम और आख़िरी बार चुना गया हीरो) और आपकी साउंड व भाषा सेटिंग्स इस ब्राउज़र के स्टोरेज में सहेजता है, ताकि आप अगली बार वहीं से शुरू कर सकें। यह कभी आपके डिवाइस से बाहर नहीं जाती। गेम में सेटिंग्स › मेरा सेव मिटाएँ आपकी प्रगति मिटा देता है, और साइट का डेटा मिटाने पर सब कुछ हट जाता है। इस साइट पर भाषा और टेक्स्ट साइज़ के आपके चुनाव भी सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं।"
+ },
  "16fae00bebec": {
   "en": "Super Ramela (Afonso), drawn as a cartoon puppet.",
   "t": "सुपर हामेला (अफ़ोंसो), कार्टून कठपुतली के रूप में बनाया गया।"
@@ -38,10 +42,6 @@
  "17f385142c5c": {
   "en": "Always half-asleep, yawning, and moving in slow motion.",
   "t": "हमेशा आधा सोया हुआ, जम्हाई लेता और स्लो मोशन में चलता है।"
- },
- "19100572e1b8": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Fonts:</strong> Comic Relief (SIL Open Font License)",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">फ़ॉन्ट:</strong> Comic Relief (SIL Open Font License)"
  },
  "1d52b11fff01": {
   "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> Fifi tried to chase her own tail, got dizzy, and accidentally sprayed the team's snacks.",
@@ -86,6 +86,10 @@
  "38e846b5ba42": {
   "en": "They are super clumsy and often accidentally knock each other out with their powers before they even reach the villain.",
   "t": "वे बेहद अनाड़ी हैं और अक्सर खलनायक तक पहुँचने से पहले ही अपनी पावर से एक-दूसरे को बेहोश कर देते हैं।"
+ },
+ "396745a70564": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Fonts:</strong> Comic Relief and Noto Sans (SIL Open Font License)",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">फ़ॉन्ट:</strong> Comic Relief और Noto Sans (SIL Open Font License)"
  },
  "3ce00d66c80b": {
   "en": "— Deovandski",
@@ -330,10 +334,6 @@
  "d206c629b79a": {
   "en": "The moment he unlaces his giant boots, green stink waves shoot out that make bad guys instantly nauseous and dizzy. He can also kick stink bombs from his toes.",
   "t": "जैसे ही वह अपने विशाल जूतों के फ़ीते खोलता है, हरी बदबू की लहरें निकलती हैं जिनसे खलनायकों को तुरंत चक्कर और उबकाई आने लगती है। वह पैर की उँगलियों से बदबू बम भी उछाल सकता है।"
- },
- "d310643bc3f1": {
-  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound setting in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "गेम आपकी प्रगति (सबसे अच्छे स्कोर, रन, खेले गए मिनीगेम और आख़िरी बार चुना गया हीरो) और आपकी साउंड सेटिंग इस ब्राउज़र के स्टोरेज में सहेजता है, ताकि आप अगली बार वहीं से शुरू कर सकें। यह कभी आपके डिवाइस से बाहर नहीं जाती। गेम में Settings › Clear my saves आपकी प्रगति मिटा देता है, और साइट का डेटा मिटाने पर सब कुछ हट जाता है। इस साइट पर भाषा और टेक्स्ट साइज़ के आपके चुनाव भी सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं।"
  },
  "d4b9e50ac512": {
   "en": "Super Chulé (Jorge), drawn as a cartoon puppet.",

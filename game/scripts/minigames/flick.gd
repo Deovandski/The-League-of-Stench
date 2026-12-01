@@ -209,7 +209,7 @@ func _glue(m: Dictionary, head: bool) -> void:
 	add_points(POINTS_HEAD if head else POINTS_BODY, s.position + Vector2(0, -70))
 	_wake(WAKE_HEAD if head else WAKE_HIT)
 	if head:
-		_word("GOGGLES!", s.position + Vector2(-60, -110))
+		_word(tr("GOGGLES!"), s.position + Vector2(-60, -110))
 
 
 func _wake(amount: float) -> void:
@@ -405,7 +405,7 @@ func _draw_guide() -> void:
 	_guide.draw_rect(r, UiTheme.INK, false, 4.0)
 	_guide.draw_string(UiTheme.FONT_BOLD, Vector2(r.end.x + 12, r.end.y - 4), "AWAKE" if awake > 0.3 else "Zzz…", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiTheme.CREAM)
 	if watery > 0.0:
-		_guide.draw_string(UiTheme.FONT_BOLD, launch_point() + Vector2(-60, -150), "Watery eyes!", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#7fd3f0"))
+		_guide.draw_string(UiTheme.FONT_BOLD, launch_point() + Vector2(-60, -150), tr("Watery eyes!"), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#7fd3f0"))
 
 
 func _kb_velocity() -> Vector2:

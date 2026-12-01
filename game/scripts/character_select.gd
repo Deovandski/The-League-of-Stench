@@ -34,7 +34,7 @@ func _ready() -> void:
 	add_backdrop()
 	add_back_button()
 
-	_title = UiTheme.title("CHOOSE YOUR STINKER!", 54)
+	_title = UiTheme.title(tr("CHOOSE YOUR STINKER!"), 54)
 	_title.position = Vector2(0, 18)
 	add_child(_title)
 
@@ -53,7 +53,7 @@ func _ready() -> void:
 		var empty := StyleBoxEmpty.new()
 		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
 			b.add_theme_stylebox_override(st, empty)
-		b.tooltip_text = str(GameData.heroes[i]["name"])
+		b.tooltip_text = tr(str(GameData.heroes[i]["name"]))
 		b.pressed.connect(_pick.bind(i))
 		b.focus_entered.connect(_pick.bind(i, false))
 		add_child(b)
@@ -72,7 +72,7 @@ func _ready() -> void:
 
 
 func _build_card() -> void:
-	_hint = UiTheme.label("Tap a hero to meet them!", 34, UiTheme.LIME_LIGHT, true, 10)
+	_hint = UiTheme.label(tr("Tap a hero to meet them!"), 34, UiTheme.LIME_LIGHT, true, 10)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_hint)
 
@@ -120,6 +120,7 @@ func _build_card() -> void:
 	text.add_child(_story_page)
 	_story_text = RichTextLabel.new()
 	_story_text.bbcode_enabled = true
+	_story_text.text_direction = Control.TEXT_DIRECTION_AUTO
 	_story_text.fit_content = true
 	_story_text.scroll_active = false
 	_story_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -135,12 +136,12 @@ func _build_card() -> void:
 	row.add_child(side)
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 8)
-	_tab_power = _tab("Power", false)
-	_tab_story = _tab("Story", true)
+	_tab_power = _tab(tr("Power"), false)
+	_tab_story = _tab(tr("Story"), true)
 	tabs.add_child(_tab_power)
 	tabs.add_child(_tab_story)
 	side.add_child(tabs)
-	_play = UiTheme.button("PLAY ›", _on_play, 216, 88)
+	_play = UiTheme.button(tr("PLAY ›"), _on_play, 216, 88)
 	_play.add_theme_font_size_override("font_size", 40)
 	side.add_child(_play)
 
@@ -178,7 +179,8 @@ func _layout() -> void:
 		_slots[i].position = Vector2(x0 + gap * i - gap / 2, ground - 300)
 		_slots[i].size = Vector2(gap, 310)
 	var card_w := minf(sz.x - 40, 1180.0)
-	_card.position = Vector2((sz.x - card_w) / 2, 86)
+	# below the title (taller in scripts like Arabic or Japanese)
+	_card.position = Vector2((sz.x - card_w) / 2, maxf(86.0, _title.position.y + _title.get_combined_minimum_size().y - 6.0))
 	_card.custom_minimum_size = Vector2(card_w, 0)
 	_card.size = Vector2(card_w, 0)
 	_hint.position = Vector2(0, 190)
@@ -207,29 +209,29 @@ func _pick(i: int, act_now := true) -> void:
 
 
 func _fill_card(h: Dictionary) -> void:
-	_name.text = str(h["name"])
+	_name.text = tr(str(h["name"]))
 	_name.add_theme_color_override("font_color", Color(str(h.get("color", "#9be22d"))).lightened(0.15) if h["id"] != "fifi" else UiTheme.CREAM)
-	_identity.text = "(%s)" % h["identity"]
-	_power.text = "Power: %s" % h["power"]
-	_power_detail.text = str(h.get("power_detail", ""))
+	_identity.text = tr("(%s)") % tr(str(h["identity"]))
+	_power.text = tr("Power: %s") % tr(str(h["power"]))
+	_power_detail.text = tr(str(h.get("power_detail", "")))
 	_catchphrase.visible = h.has("catchphrase")
-	_catchphrase.text = "“%s”" % h.get("catchphrase", "")
-	_meaning.text = str(h.get("meaning", ""))
+	_catchphrase.text = tr("“%s”") % tr(str(h.get("catchphrase", "")))
+	_meaning.text = tr(str(h.get("meaning", "")))
 	_story_text.text = story_bbcode(h)
 
 
 ## The Story page: personality, day job (or how Fifi joined), likes and hates, a funny moment.
 static func story_bbcode(h: Dictionary) -> String:
 	var lines: Array[String] = []
-	lines.append(str(h.get("personality", "")))
+	lines.append(Lang.t(str(h.get("personality", ""))))
 	if h.has("day_job"):
-		lines.append("[b]When not saving the day:[/b] %s" % h["day_job"])
+		lines.append("[b]%s[/b] %s" % [Lang.t("When not saving the day:"), Lang.t(str(h["day_job"]))])
 	if h.has("joined"):
-		lines.append("[b]How Fifi joined:[/b] %s" % h["joined"])
+		lines.append("[b]%s[/b] %s" % [Lang.t("How Fifi joined:"), Lang.t(str(h["joined"]))])
 	if h.has("laughs_hates"):
-		lines.append(str(h["laughs_hates"]))
+		lines.append(Lang.t(str(h["laughs_hates"])))
 	if h.has("funny"):
-		lines.append("[b]Funniest moment:[/b] %s" % h["funny"])
+		lines.append("[b]%s[/b] %s" % [Lang.t("Funniest moment:"), Lang.t(str(h["funny"]))])
 	return "\n".join(lines)
 
 

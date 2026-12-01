@@ -141,7 +141,7 @@ func push(amount: float) -> void:
 func _go_dizzy() -> void:
 	dizzy = DIZZY_SECONDS
 	_until_wild = 0.1
-	_word("DIZZY!", _puppet.position + Vector2(-60, -230), Color("#ff8a8a"))
+	_word(tr("DIZZY!"), _puppet.position + Vector2(-60, -230), Color("#ff8a8a"))
 
 
 ## While dizzy, the spray goes everywhere, snacks included.
@@ -151,7 +151,7 @@ func _wild_spray() -> void:
 	_spray_trail(to)
 	if hit_snacks:
 		snacks = maxf(0.0, snacks - 0.04)
-		_word("NOT THE SNACKS!", _pile.position + Vector2(-110, -120), Color("#ff8a8a"))
+		_word(tr("NOT THE SNACKS!"), _pile.position + Vector2(-110, -120), Color("#ff8a8a"))
 
 
 # ------------------------------------------------------------------------------------------------ minions
@@ -263,7 +263,7 @@ func _draw_overlay() -> void:
 	var danger := absf(lean) / DIZZY_AT
 	var tick := c + Vector2.from_angle(-PI / 2 + lean / DIZZY_AT * (PI / 2 - 0.3)) * 60
 	_overlay_draw.draw_line(c, tick, Color("#ff8a8a") if danger > 0.7 else UiTheme.TOXIC, 6.0)
-	_overlay_draw.draw_string(UiTheme.FONT_BOLD, c + Vector2(-44, 30), "DIZZY!" if dizzy > 0.0 else "BALANCE", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiTheme.CREAM)
+	_overlay_draw.draw_string(UiTheme.FONT_BOLD, c + Vector2(-44, 30), tr("DIZZY!") if dizzy > 0.0 else tr("BALANCE"), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiTheme.CREAM)
 	var r := Rect2(_pile.position.x - 100, _pile.position.y - 130, 200, 22)
 	_overlay_draw.draw_rect(r, Color(0, 0, 0, 0.45))
 	_overlay_draw.draw_rect(Rect2(r.position, Vector2(r.size.x * snacks, r.size.y)), UiTheme.LIME if snacks > 0.3 else Color("#ff8a8a"))

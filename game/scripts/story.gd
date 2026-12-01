@@ -32,36 +32,36 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 10)
 	_scroll.add_child(v)
 
-	v.add_child(UiTheme.title("THE STORY", 56))
-	var story := _text("“%s”" % c.get("story", ""), 28, UiTheme.CREAM, true)
+	v.add_child(UiTheme.title(tr("THE STORY"), 56))
+	var story := _text(tr("“%s”") % tr(str(c.get("story", ""))), 28, UiTheme.CREAM, true)
 	story.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(story)
 	var sig := UiTheme.label("— %s" % c.get("signature", ""), 24, UiTheme.LIME_LIGHT, true)
 	sig.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	v.add_child(sig)
-	var orig := _text("In Portuguese, the League is “%s”." % c.get("original_name", ""), 20, UiTheme.LIME_LIGHT)
+	var orig := _text(tr("In Portuguese, the League is “%s”.") % c.get("original_name", ""), 20, UiTheme.LIME_LIGHT)
 	orig.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(orig)
 
-	_section(v, "How the League got together")
-	v.add_child(_text(str(team.get("origin", ""))))
-	v.add_child(_text(str(team.get("clumsy", ""))))
-	_section(v, "Who's in charge?")
-	v.add_child(_text(str(team.get("leader", ""))))
-	_section(v, "The hideout: %s" % hideout.get("name", ""))
-	v.add_child(_text(str(hideout.get("about", ""))))
-	_section(v, "The villains")
+	_section(v, tr("How the League got together"))
+	v.add_child(_text(tr(str(team.get("origin", "")))))
+	v.add_child(_text(tr(str(team.get("clumsy", "")))))
+	_section(v, tr("Who's in charge?"))
+	v.add_child(_text(tr(str(team.get("leader", "")))))
+	_section(v, tr("The hideout: %s") % tr(str(hideout.get("name", ""))))
+	v.add_child(_text(tr(str(hideout.get("about", "")))))
+	_section(v, tr("The villains"))
 	for bad in lore.get("villains", []):
 		v.add_child(_entry(bad))
-	_section(v, str(team.get("story_title", "")))
-	v.add_child(_text(str(team.get("story", ""))))
-	_section(v, "Backup heroes")
+	_section(v, tr(str(team.get("story_title", ""))))
+	v.add_child(_text(tr(str(team.get("story", "")))))
+	_section(v, tr("Backup heroes"))
 	for hero in lore.get("backup_heroes", []):
 		v.add_child(_entry(hero))
 
-	_section(v, "Credits")
+	_section(v, tr("Credits"))
 	for line in c.get("credits", []):
-		v.add_child(_text("%s: %s" % [line["role"], line["who"]], 20))
+		v.add_child(_text("%s: %s" % [tr(str(line["role"])), tr(str(line["who"]))], 20))
 
 	var bean := TextureRect.new()
 	bean.texture = preload("res://art/fx/bean.svg")
@@ -71,7 +71,7 @@ func _ready() -> void:
 	bean.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	bean.position += Vector2(-110, 20)
 	add_child(bean)
-	var hint := UiTheme.label("Scroll for more ↓", 20, UiTheme.LIME_LIGHT, true, 6)
+	var hint := UiTheme.label(tr("Scroll for more ↓"), 20, UiTheme.LIME_LIGHT, true, 6)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	hint.position += Vector2(-200, -50)
 	add_child(hint)
@@ -99,6 +99,7 @@ static func _section(v: VBoxContainer, title: String) -> void:
 static func _entry(e: Dictionary) -> RichTextLabel:
 	var r := RichTextLabel.new()
 	r.bbcode_enabled = true
+	r.text_direction = Control.TEXT_DIRECTION_AUTO
 	r.fit_content = true
 	r.scroll_active = false
 	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -106,8 +107,8 @@ static func _entry(e: Dictionary) -> RichTextLabel:
 	r.add_theme_font_size_override("normal_font_size", BODY)
 	r.add_theme_font_size_override("bold_font_size", BODY)
 	r.add_theme_color_override("default_color", UiTheme.CREAM)
-	var role := (", %s" % str(e["role"]).to_lower()) if e.has("role") else ""
-	r.text = "[b]%s[/b] (%s)%s: %s" % [e["name"], e.get("english", ""), role, e.get("about", "")]
+	var role := (", %s" % Lang.t(str(e["role"])).to_lower()) if e.has("role") else ""
+	r.text = "[b]%s[/b] (%s)%s: %s" % [Lang.t(str(e["name"])), Lang.t(str(e.get("english", ""))), role, Lang.t(str(e.get("about", "")))]
 	return r
 
 

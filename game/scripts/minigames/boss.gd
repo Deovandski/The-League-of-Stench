@@ -248,7 +248,7 @@ func _mega_combo() -> void:
 	for b in bubbles:
 		(b["node"] as Sprite2D).queue_free()
 	bubbles.clear()
-	var banner := UiTheme.title("MEGA STINK COMBO!", 72, UiTheme.TOXIC)
+	var banner := UiTheme.title(tr("MEGA STINK COMBO!"), 72, UiTheme.TOXIC)
 	banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	banner.position.y = 120
@@ -279,7 +279,7 @@ func _lose() -> void:
 	_ending = true
 	lit = -1
 	_boss.do_action(false)
-	var word := UiTheme.label("Ha! Smell the lilacs!", 36, Color("#d9b8ff"), true, 10)
+	var word := UiTheme.label(tr("Ha! Smell the lilacs!"), 36, Color("#d9b8ff"), true, 10)
 	word.position = _boss.position + Vector2(-300, -300)
 	word.z_index = 20
 	add_child(word)
@@ -297,7 +297,7 @@ func _draw_overlay() -> void:
 	_overlay_draw.draw_rect(r, UiTheme.INK, false, 5.0)
 	_overlay_draw.draw_string(UiTheme.FONT_BOLD, r.position + Vector2(10, 23), "MEGA STINK COMBO", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiTheme.INK if meter > 0.45 else UiTheme.CREAM)
 	if streak >= 3:
-		_overlay_draw.draw_string(UiTheme.FONT_BOLD, r.end + Vector2(14, -6), "×%d streak!" % streak, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiTheme.TOXIC)
+		_overlay_draw.draw_string(UiTheme.FONT_BOLD, r.end + Vector2(14, -6), tr("×%d streak!") % streak, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiTheme.TOXIC)
 	for i in heroes.size():
 		var c := icon_center(i)
 		var h: Dictionary = GameData.heroes[i]

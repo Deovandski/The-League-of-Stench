@@ -118,7 +118,7 @@ func _next_wave() -> void:
 	wave += 1
 	_to_spawn = 3 + wave * 2
 	_until_spawn = 0.3
-	_banner("WAVE %d!" % wave)
+	_banner(tr("WAVE %d!") % wave)
 
 
 func _tick(delta: float) -> void:
@@ -371,7 +371,7 @@ func _draw_overlay() -> void:
 		var c := Vector2(230 + i * 46, 86)
 		_overlay_draw.draw_circle(c, 18, UiTheme.LIME if full else Color(0, 0, 0, 0.35))
 		_overlay_draw.draw_arc(c, 18, 0, TAU, 24, UiTheme.INK, 3.0, true)
-	_overlay_draw.draw_string(UiTheme.FONT_BOLD, Vector2(370, 95), "Wave %d / %d" % [mini(wave, WAVES), WAVES], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiTheme.INK)
+	_overlay_draw.draw_string(UiTheme.FONT_BOLD, Vector2(370, 95), tr("Wave %d / %d") % [mini(wave, WAVES), WAVES], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiTheme.INK)
 	for h in hazards:
 		if h["kind"] == "fan" and float(h["on"]) > 0.0:
 			var x0: float = (h["node"] as Sprite2D).position.x

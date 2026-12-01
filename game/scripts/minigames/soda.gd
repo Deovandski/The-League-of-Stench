@@ -205,7 +205,7 @@ func release() -> void:
 	for d in hits:
 		_pop(d, hits.size())
 	if hits.size() >= 2:
-		_small_word("COMBO ×%d!" % hits.size(), launch + Vector2(200, -160), 48)
+		_small_word(tr("COMBO ×%d!") % hits.size(), launch + Vector2(200, -160), 48)
 	fizz = 0.0
 
 
