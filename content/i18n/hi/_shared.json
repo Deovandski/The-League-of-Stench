@@ -1,4 +1,8 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "यह पेज शेयर करें"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "पिछली फ़ोटो"
@@ -6,6 +10,10 @@
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "आप इंस्टॉल किया हुआ ऐप इस्तेमाल कर रहे हैं।"
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "लिंक कॉपी हो गया। कहीं भी पेस्ट करें।"
  },
  "3cc6e124a8e4": {
   "en": "Text size",
@@ -66,6 +74,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "इंस्टॉल हो गया! इसे होम स्क्रीन या ऐप सूची से खोलें।"
+ },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "यहाँ शेयर नहीं हो सका। पता है {url}"
  },
  "c7f73bb54d92": {
   "en": "Settings",

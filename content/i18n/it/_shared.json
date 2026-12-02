@@ -1,4 +1,8 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "Condividi questa pagina"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "Foto precedente"
@@ -6,6 +10,10 @@
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Stai usando l’app installata."
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "Link copiato. Incollalo dove vuoi."
  },
  "3cc6e124a8e4": {
   "en": "Text size",
@@ -66,6 +74,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Installata! Aprila dalla schermata Home o dall’elenco delle app."
+ },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "Non è possibile condividere qui. L’indirizzo è {url}"
  },
  "c7f73bb54d92": {
   "en": "Settings",

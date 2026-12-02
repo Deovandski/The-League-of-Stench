@@ -1,4 +1,8 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "이 페이지 공유하기"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "이전 사진"
@@ -6,6 +10,10 @@
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "설치된 앱으로 보고 있어요."
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "링크를 복사했어요. 어디에든 붙여 넣으세요."
  },
  "3cc6e124a8e4": {
   "en": "Text size",
@@ -66,6 +74,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "설치됐어요! 홈 화면이나 앱 목록에서 열어 주세요."
+ },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "여기서는 공유할 수 없어요. 주소는 {url}"
  },
  "c7f73bb54d92": {
   "en": "Settings",

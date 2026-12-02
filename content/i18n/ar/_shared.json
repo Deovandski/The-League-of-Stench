@@ -1,4 +1,8 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "شارك هذه الصفحة"
+ },
  "09972524c11e": {
   "en": "Previous photo",
   "t": "الصورة السابقة"
@@ -6,6 +10,10 @@
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "أنت تستخدم التطبيق المثبَّت."
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "نُسخ الرابط. الصقه في أي مكان."
  },
  "3cc6e124a8e4": {
   "en": "Text size",
@@ -66,6 +74,10 @@
  "bd1cf21678f6": {
   "en": "Installed! Open it from your home screen or app list.",
   "t": "تم التثبيت! افتحه من الشاشة الرئيسية أو قائمة التطبيقات."
+ },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "تعذّرت المشاركة هنا. العنوان هو {url}"
  },
  "c7f73bb54d92": {
   "en": "Settings",
