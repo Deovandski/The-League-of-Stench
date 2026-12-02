@@ -8,6 +8,7 @@ Copy one into another repo as is.
 |---|---|---|
 | [PhotoViewer.astro](PhotoViewer.astro) | The one photo viewer (lightbox) for a page: every content picture, gallery button and link to an image file opens in it, with its caption and date; ‹ › between pictures. From Deovandski/Deovandski, with translatable words and dates in the page's language. | Every page (in `Base.astro`) |
 | [InstallApp.astro](InstallApp.astro) | An "Install app" button for an installable site (PWA): shown only when the browser can install it right now, otherwise a short line on how (open in Chrome on Android, Share → Add to Home Screen on iPhone), and "You’re using the installed app" inside the app. From Deovandski/Deovandski (Deovandski#292), unchanged. | Settings › App (#17) |
+| [SharePage.astro](SharePage.astro) | A "Share this page" button: the device's share sheet with the page's title and address, or, where there is none, it copies the address and says so. `when="installed"` shows it only inside the installed app (no address bar there). Saves and sends nothing. From Deovandski/Deovandski (Deovandski#453), unchanged. | Settings › App, in the installed app (#12) |
 | [PixelLoader.astro](PixelLoader.astro) | A full-screen "one moment" cover while a page loads: a pixel-art sprite (drawn from shapes on a 32 × 32 grid at build time, no image file) under a speech bubble. Lifts once the page's scripts and fonts are ready. From Deovandski/Deovandski (Deovandski#337), unchanged. | Every page (first in `Base.astro`): Peeta, "Please wait a sec" (#21) |
 | [TerminalScreen.astro](TerminalScreen.astro) | An old-school computer terminal (green on black, amber headings, scan lines, blinking cursor) that types its text out one character at a time, fast. Click or any key shows it all; reduced motion shows it all at once. New here (nothing like it in the other repos). | Stats for nerds (`/debug/`, #19) |
 
@@ -90,6 +91,28 @@ import InstallApp from './reusable/InstallApp.astro';
 | `class` | none | Extra class. |
 
 Theme with `--install-accent`, `--install-ink` and `--install-muted` (this site sets them in `:root` in `site.css`).
+
+## SharePage
+
+```astro
+---
+import SharePage from './reusable/SharePage.astro';
+---
+<SharePage />                    <!-- always shown -->
+<SharePage when="installed" />   <!-- only inside the installed app -->
+```
+
+| Prop | Default | |
+|---|---|---|
+| `when` | `"always"` | `"installed"` shows it only in the installed app (`display-mode: standalone`, or iOS's home-screen app). |
+| `text` | `{}` | Replace any of its words: `share` ("Share this page"), `copied`, `failed` (with a `{url}` slot). |
+| `class` | none | Extra class. |
+
+Pressing it opens the device's share sheet (`navigator.share`) with the page's title and its address as it is now, query
+and hash included. Where there is no share sheet (most desktop browsers) it copies the address and says "Link copied";
+if even that is refused, it shows the address. Closing the share sheet says nothing. Its words are in the page, so
+they're translated. Theme with `--share-accent` and `--share-muted`. From Deovandski/Deovandski (Deovandski#453),
+unchanged.
 
 ## TerminalScreen
 

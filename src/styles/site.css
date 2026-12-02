@@ -30,9 +30,11 @@
   --install-accent: var(--lime);
   --install-ink: var(--ink);
   --install-muted: var(--ink-soft);
+  --share-accent: var(--moss); /* an outlined button: its text needs a dark green on the light panel (lime when dark) */
+  --share-muted: var(--ink-soft);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #101d08; --paper-2: #1a2e0c; --rule: #2f4d18; --ink: #ecf8d6; --ink-soft: #a9c287; --accent: #9be22d; }
+  :root { --paper: #101d08; --paper-2: #1a2e0c; --rule: #2f4d18; --ink: #ecf8d6; --ink-soft: #a9c287; --accent: #9be22d; --share-accent: var(--lime); }
 }
 /* The game's font (game/fonts/, SIL Open Font License), for headings and buttons. */
 @font-face { font-family: "Comic Relief"; src: url("../../game/fonts/ComicRelief-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
@@ -98,7 +100,9 @@ footer p { margin: 4px 0; max-width: 52rem; }
 .site-settings input[type="range"] { accent-color: var(--accent-2); width: 9rem; }
 .site-settings .setting-link { margin: 0; padding: 6px 0 12px; border-bottom: 1px solid var(--rule); font-size: 14px; text-align: end; }
 .site-settings .setting-app { align-items: flex-start; }
-.site-settings .setting-app .install-app { justify-items: end; text-align: end; max-width: 78%; }
+.site-settings .setting-app-buttons { display: grid; gap: 0.6rem; justify-items: end; max-width: 78%; }
+.site-settings .setting-app .install-app { justify-items: end; text-align: end; }
+.site-settings .setting-app .share-page { justify-items: end; text-align: end; }
 .site-settings .setting-debug { border-bottom: 0; }
 /* The DEBUG button looks like the terminal it opens (src/pages/debug.astro): black, green, monospace. */
 .site-settings .debug-btn { font: 700 14px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; padding: 9px 16px; border-radius: 8px; background: #000; color: #39ff14; text-decoration: none; text-shadow: 0 0 6px rgba(57, 255, 20, .6); border: 1px solid #1f6f12; }
