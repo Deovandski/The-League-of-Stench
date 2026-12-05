@@ -1,5 +1,8 @@
 # The League of Stench
 
+> [!WARNING]
+> **Experimental stuff!** Deo is archiving his game dev learning in public: humble, failure-driven, and kept for good.
+
 A vibe-coded, throwaway, simple gimmick-based game, made with Claude from a goofball story my mother and I made up when I was a kid. *A Liga da Inhaca*: a team of superheroes whose superpowers are bad smells. It's for fun (and for practising AI with my parents), not a polished product.
 
 > The League of Stench is a goofball story my mother and I made up, and laughed over, when I was a kid. This app is just me bringing it to life.
