@@ -45,4 +45,6 @@ Modeled on the questions in IBM's [AI Attribution Toolkit](https://www.research.
 ## Contributing
 PRs are welcome, with or without AI help. If you used AI for a contribution, say so in the PR description and add a line to the table above.
 
+Every issue, pull request or suggested code from anyone other than Deovandski is flagged (the `needs-deo-interview` label) for him to talk with you first. Nobody, human or agent, runs its code until he has reviewed and approved it.
+
 © Deovandski Skibinski Junior.
