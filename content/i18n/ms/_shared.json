@@ -7,6 +7,10 @@
   "en": "Previous photo",
   "t": "Foto sebelumnya"
  },
+ "0ad489992e9d": {
+  "en": "That is your settings and the pages saved for offline.",
+  "t": "Iaitu tetapan anda dan halaman yang disimpan untuk luar talian."
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Anda sedang menggunakan apl yang dipasang."
@@ -19,9 +23,29 @@
   "en": "Text size",
   "t": "Saiz teks"
  },
+ "5109a4cb080f": {
+  "en": "This removes everything this website keeps in this browser. It then opens as if for the first time. It can’t be undone.",
+  "t": "Ini membuang semua yang disimpan oleh laman web ini dalam pelayar ini. Selepas itu ia dibuka seolah-olah buat kali pertama. Ini tidak boleh dibuat asal."
+ },
+ "5442e2b64fa0": {
+  "en": "GitHub",
+  "t": "GitHub"
+ },
+ "554ec65970f7": {
+  "en": "There is no connection, and the website can’t open again without one. Nothing was removed.",
+  "t": "Tiada sambungan, dan laman web ini tidak boleh dibuka semula tanpanya. Tiada apa-apa yang dibuang."
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "Menu"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "Utama"
+ },
+ "7069feadc087": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/privacy/\">Privacy</a>.",
+  "t": "Dibina dengan bantuan AI daripada karya asal pengarang: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">pendedahan AI</a>. <a href=\"/The-League-of-Stench/privacy/\">Privasi</a>."
  },
  "765759c52c9e": {
   "en": "Heroes",
@@ -31,10 +55,6 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT license</a>.",
   "t": "Dibuat oleh <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Kod di bawah <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">lesen MIT</a>."
  },
- "85bd07adec7a": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacy</a>.",
-  "t": "Dibina dengan bantuan AI daripada karya asal pengarang: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">pendedahan AI</a>. <a href=\"/The-League-of-Stench/#privacy\">Privasi</a>."
- },
  "86b4ba2ff945": {
   "en": "Story",
   "t": "Cerita"
@@ -42,6 +62,10 @@
  "89b86ab0e66f": {
   "en": "Language",
   "t": "Bahasa"
+ },
+ "89cce8c8a597": {
+  "en": "Reset everything",
+  "t": "Set semula semuanya"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -63,10 +87,6 @@
   "en": "Enlarge",
   "t": "Besarkan"
  },
- "b9cb8c5b1ef0": {
-  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
-  "t": "Tunggu sekejap<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
- },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "Tutup"
@@ -83,6 +103,14 @@
   "en": "Settings",
   "t": "Tetapan"
  },
+ "c8344473f78f": {
+  "en": "The League of Stench",
+  "t": "The League of Stench"
+ },
+ "c88a312fc445": {
+  "en": "Start as new",
+  "t": "Mula semula dari awal"
+ },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "Untuk memasangnya, buka halaman ini dalam Chrome, Edge atau Samsung Internet. Pada iPhone atau iPad: Kongsi → Tambah ke Skrin Utama."
@@ -91,9 +119,17 @@
   "en": "Privacy",
   "t": "Privasi"
  },
+ "cfcc82e728f4": {
+  "en": "Reset everything?",
+  "t": "Set semula semuanya?"
+ },
  "d01d900383e4": {
   "en": "Photo",
   "t": "Foto"
+ },
+ "d29f9d420fd0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "Tunggu sekejap<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -106,6 +142,18 @@
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "Pasang apl"
+ },
+ "f6f551093606": {
+  "en": "Keep everything",
+  "t": "Simpan semuanya"
+ },
+ "f87f7bf69fdc": {
+  "en": "The browser refused, so some things may still be there. Clearing the site’s data in the browser’s own settings removes them.",
+  "t": "Pelayar menolak, jadi sesetengah perkara mungkin masih ada. Mengosongkan data laman ini dalam tetapan pelayar itu sendiri akan membuangnya."
+ },
+ "fbb688209bea": {
+  "en": "Master reset",
+  "t": "Set semula sepenuhnya"
  },
  "fc4a695f02a8": {
   "en": "App",

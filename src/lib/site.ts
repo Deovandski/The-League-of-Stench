@@ -18,6 +18,9 @@ export const site = config;
 export const SITE_NAME = credits.name;
 /** One or two sentences: the home page's description for search engines and link previews, and the app's. */
 export const SITE_DESCRIPTION = `${credits.tagline} A goofy superhero story Deovandski and his mother made up when he was a kid, brought to life as a game you can play in the browser.`;
+/** What a shared link shows (LinkedIn, WhatsApp, Discord…): a 1200 × 630 picture in public/, made from
+ *  tools/link-preview.html, and its description. */
+export const LINK_PREVIEW = { src: 'link-preview.jpg', alt: SITE_NAME };
 /** Browser bar and app colour: the icon's background. CSS can't import this, so --night in site.css repeats it. */
 export const THEME_COLOR = '#14260a';
 /** localStorage key for Settings. Base.astro puts it on <html data-store>, where its inline script and
@@ -35,12 +38,21 @@ export function url(path = ''): string {
 /** The repository on GitHub, for "source" and "issues" links. */
 export const REPO_URL = 'https://github.com/Deovandski/The-League-of-Stench';
 
-/** Header links. Add a page by adding a file under src/pages/ and, if it belongs in the menu, a line here. */
+/** The header menu (NavMenu in Base.astro): a row of links on wide screens, a drop-down on phones. Add a page by adding
+ *  a file under src/pages/ and, if it belongs in the menu, a line here. An empty list shows no menu at all. */
 export const NAV: { href: string; label: string }[] = [
   { href: url('#heroes'), label: 'Heroes' },
   { href: url('#villains'), label: 'Villains' },
   { href: url('#story'), label: 'Story' },
+  { href: REPO_URL, label: 'GitHub' },
 ];
 
 /** The game (the Godot web export at play/, built once, not per language: link with data-lang-keep). */
 export const PLAY_URL = url('play/');
+/** Is this menu link the page you're on? A link to a page matches that page and the pages under it (Notes is current
+ *  on /notes/first-note/); the home link only matches the home page. Links to a #section or another site never do. */
+export function isCurrent(href: string, pathname: string): boolean {
+  if (href.includes('#') || /^[a-z]+:/i.test(href)) return false;
+  const path = (p: string) => p.replace(/\/?$/, '/');
+  return path(href) === url() ? path(pathname) === url() : path(pathname).startsWith(path(href));
+}

@@ -1,13 +1,16 @@
 ---
 // Every page uses this layout: head, header with the gear, footer, the Settings dialog and #ui-strings.
-// Pages pass a title and description; script-written text goes in the "ui-strings" slot (see CLAUDE.md).
+// Pages pass a title and description; script-written text goes in the "ui-strings" slot (see .claude/rules/translations.md).
 import '../styles/site.css';
 import Gear from '../components/Gear.astro';
 import SettingsDialog from '../components/SettingsDialog.astro';
 import PhotoViewer from '../components/reusable/PhotoViewer.astro';
+import NavMenu from '../components/reusable/NavMenu.astro';
 import PixelLoader from '../components/reusable/PixelLoader.astro';
+import WelcomeDialog from '../components/reusable/WelcomeDialog.astro';
 import { LOADER } from '../lib/loader';
-import { BASE, NAV, REPO_URL, SITE_NAME, STORAGE_KEY, THEME_COLOR, url } from '../lib/site';
+import { BASE, LINK_PREVIEW, NAV, REPO_URL, SITE_NAME, STORAGE_KEY, THEME_COLOR, isCurrent, site, url } from '../lib/site';
+import { WELCOME, WELCOME_KEY } from '../lib/welcome';
 
 interface Props {
   title: string;
@@ -16,14 +19,18 @@ interface Props {
   section?: string;
   /** Keep this page out of search engines, the sitemap and llms.txt (tools/llms.ts skips noindex pages). */
   noindex?: boolean;
+  /** Greet a first-time visitor here (src/lib/welcome.ts, when it has words). Off on pages nobody starts from. */
+  welcome?: boolean;
   /** A class on <body>, for a page that looks different (the black /debug/ page uses "page-terminal"). */
   bodyClass?: string;
+  /** The picture a shared link shows, 1200 x 630, from public/. The site's own (LINK_PREVIEW) by default. */
+  image?: { src: string; alt: string };
 }
-const { title, description, section, noindex = false, bodyClass } = Astro.props;
+const { title, description, section, noindex = site.hidden, welcome = true, bodyClass, image = LINK_PREVIEW } = Astro.props;
 const fullTitle = section ? `${title} · ${section}` : title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Every page at <path>/ has a Markdown copy at <path>/index.md, written by tools/llms.ts (the 404 page doesn't).
-const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro.url.pathname) ? `${Astro.url.pathname}index.md` : null;
+const markdownTwin = !site.hidden && Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro.url.pathname) ? `${Astro.url.pathname}index.md` : null;
 ---
 <!doctype html>
 <html lang="en" data-base={BASE} data-store={STORAGE_KEY}>
@@ -35,6 +42,15 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
   {noindex && <meta name="robots" content="noindex, nofollow">}
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={SITE_NAME}>
+  <meta property="og:url" content={canonical}>
+  <!-- Link previews need a full address, base path included. -->
+  <meta property="og:image" content={new URL(url(image.src), Astro.site).href}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={image.alt}>
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href={url('icon.svg')} type="image/svg+xml">
   <!-- Installable app (PWA): the manifest (src/pages/manifest.webmanifest.ts), icons (public/icons/) and the worker
        that keeps pages readable offline (public/sw.js). The worker's scope is the base path, so it covers every language. -->
@@ -42,19 +58,27 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
   <link rel="manifest" href={url('manifest.webmanifest')}>
   <link rel="apple-touch-icon" href={url('icons/apple-touch-icon.png')}>
   <script is:inline>
-    if ("serviceWorker" in navigator) addEventListener("load", function () {
+    // Registered once the page has loaded and the browser is idle, so installing the worker (which saves the home page
+    // and its files) never competes with the first page.
+    (function () {
+    if (!("serviceWorker" in navigator)) return;
+    addEventListener("load", function () {
+      (window.requestIdleCallback || function (f) { setTimeout(f, 1000); })(register, { timeout: 4000 });
+    });
+    function register() {
       // This page loaded before the worker existed on a first visit, so ask the worker to save it too.
       var b = document.documentElement.dataset.base || "", first = !navigator.serviceWorker.controller;
       navigator.serviceWorker.register(b + "/sw.js", { scope: b + "/" })
         .then(function () { return first && navigator.serviceWorker.ready; })
         .then(function (r) { if (r && r.active) r.active.postMessage({ type: "save-page", url: location.href }); })
         .catch(function () { /* no worker (private mode, old browser): the site works as before */ });
-    });
+    }
+    })();
   </script>
   <link rel="canonical" href={canonical}>
   <!-- For AI tools and crawlers: this page as Markdown, and the index of every page (both written by tools/llms.ts). -->
   {markdownTwin && <link rel="alternate" type="text/markdown" href={markdownTwin}>}
-  <link rel="alternate" type="text/markdown" href={url('llms.txt')}>
+  {!site.hidden && <link rel="alternate" type="text/markdown" href={url('llms.txt')}>}
   <script is:inline>
     // Before first paint: text size, and on a first visit the browser's language (once it's 90% translated).
     // The storage key matches src/scripts/settings.ts.
@@ -65,7 +89,9 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
         var ok = (d.dataset.langs || "").split(" "), w = s.lang, n = navigator.languages || [navigator.language || ""];
         for (var i = 0; i < n.length && !w; i++) { var c = String(n[i]).toLowerCase().split("-")[0]; if (c === "en" || ok.indexOf(c) >= 0) w = c; }
         var b = d.dataset.base || "";
-        if (w && w !== "en" && ok.indexOf(w) >= 0) location.replace(b + "/" + w + location.pathname.slice(b.length) + location.search + location.hash);
+        // The 404 page is English at any address, /ja/nope/ included: don't add the language twice.
+        var there = location.pathname.indexOf(b + "/" + w + "/") === 0;
+        if (w && w !== "en" && !there && ok.indexOf(w) >= 0) location.replace(b + "/" + w + location.pathname.slice(b.length) + location.search + location.hash);
       }
     } catch (e) { /* private mode: no saved settings */ }
   </script>
@@ -79,10 +105,9 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
     <header class="top">
       <a class="brand" href={url()} translate="no">{SITE_NAME}</a>
       <div class="top-end">
-        <nav aria-label="Main">
-          {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-          <a href={REPO_URL} translate="no">GitHub</a>
-        </nav>
+        {NAV.length > 0 && (
+          <NavMenu class="site-nav" items={NAV.map((n) => ({ ...n, current: isCurrent(n.href, Astro.url.pathname) }))} />
+        )}
         <Gear />
       </div>
     </header>
@@ -93,8 +118,8 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
 
     <footer>
       <p>Made by <a href="https://github.com/Deovandski">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT license</a>.</p>
-      <p>Built with AI assistance from the author's originals: <a href={`${REPO_URL}/blob/main/AI-DISCLOSURE.md`}>AI disclosure</a>. <a href={url('#privacy')}>Privacy</a>.</p>
-      <p translate="no"><a href={url('llms.txt')}>llms.txt</a> · <a href={url('llms-full.txt')}>llms-full.txt</a></p>
+      <p>Built with AI assistance from the author's originals: <a href={`${REPO_URL}/blob/main/AI-DISCLOSURE.md`}>AI disclosure</a>. <a href={url('privacy/')}>Privacy</a>.</p>
+      {!site.hidden && <p translate="no"><a href={url('llms.txt')}>llms.txt</a> · <a href={url('llms-full.txt')}>llms-full.txt</a></p>}
     </footer>
   </div>
 
@@ -104,8 +129,13 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
   </div>
 
   <SettingsDialog />
-  <!-- Every picture opens bigger here ("Pictures are clickable" in CLAUDE.md). -->
+  <!-- Every picture opens bigger here ("Pictures are clickable" in .claude/rules/pictures.md). -->
   <PhotoViewer />
+  {welcome && WELCOME.lines.length > 0 && (
+    <WelcomeDialog title={WELCOME.title} storageKey={WELCOME_KEY} button={WELCOME.button} links={WELCOME.links} after="[data-pixel-loader]">
+      {WELCOME.lines.map((line) => <p>{line}</p>)}
+    </WelcomeDialog>
+  )}
   <script>
     import '../scripts/settings.ts';
   </script>

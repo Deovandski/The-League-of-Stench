@@ -13,6 +13,7 @@ jobs:
   site:
     name: Site checks and builds
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -20,32 +21,81 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      # Astro keeps every resized picture in node_modules/.astro/assets/; npm ci wipes node_modules, so without this
+      # every run re-encodes every picture (on the Deovandski site: about 5.5 minutes down to 36 seconds). Restored after
+      # npm ci. A new cache is saved per commit, and the prefix brings back the latest, so only new pictures get encoded.
+      - name: Restore resized pictures from the last build
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ github.sha }}
+          restore-keys: astro-${{ runner.os }}-
       - name: Type check (TypeScript, .astro files, content schemas)
         run: npm run check
+      # The same tests as npm test, and how much of the code they run.
+      - name: Tests (tools/test-*.ts)
+        run: npm run test:report
+      - name: Keep the results for the pills
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            tests.xml
+            coverage.lcov
+          retention-days: 5
+      - name: TypeScript is laid out the same way everywhere (npm run format fixes it)
+        run: npm run format:check
       - name: Build the site in every language
         run: npm run build
+      # What each page costs a visitor (perf-budget.json; .claude/rules/performance.md). It only reports: over budget warns.
+      - name: Performance budget
+        run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
+
+  # The tests and coverage pills at the top of README.md, drawn again after each merge (.claude/rules/publishing.md). The
+  # only job here that may write, and only to the "badges" branch. The script is shared by every repo: it's in Deo-Scripts.
+  pills:
+    name: Pills for the README
+    needs: site
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: pills
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-results
+      - uses: Deovandski/Deo-Scripts/Python/Update-RepoPills@main
+        with:
+          tests: tests.xml
+          coverage: coverage.lcov
+          source: |
+            src/**/*.ts
+            tools/*.ts
+            !tools/test-*.ts
 
   game:
     name: Game tests (Godot, headless)
     runs-on: ubuntu-latest
-    env:
-      GODOT_VERSION: "4.7.2"
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - name: Cache Godot
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Cache Godot (a new checksum file is a new cache)
         id: godot-cache
         uses: actions/cache@v6
         with:
           path: ~/godot
-          key: godot-${{ env.GODOT_VERSION }}-editor-v1
-      - name: Download Godot
+          key: godot-${{ runner.os }}-${{ hashFiles('tools/godot.sha512') }}-v1
+      - name: Download Godot, checked against tools/godot.sha512
         if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          mkdir -p ~/godot
-          curl -sSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          unzip -q /tmp/godot.zip -d ~/godot
-          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+        run: node tools/godot.ts
       - name: Import
         run: ~/godot/godot --headless --path game --import
       - name: Tests
@@ -74,6 +124,7 @@ jobs:
   translations:
     name: Translations (reports only, never blocks)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -93,9 +144,100 @@ jobs:
           python3 tools/game_i18n.py sync > /dev/null
           git diff --quiet -- game/i18n || echo "::warning::game/i18n is out of date: run python3 tools/game_i18n.py sync"
 
+  placeholders:
+    name: Template placeholders (reports only)
+    if: github.repository != 'Deovandski/Deovandski-repo-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for REPO-NAME left over from the template
+        shell: bash
+        run: |
+          # The files left out here talk about the placeholder on purpose.
+          left=$(git grep -l 'REPO-NAME' -- ':!README.md' ':!.github/workflows' ':!tools/init.ts' ':!tools/names.ts' ':!tools/test-new-repo.ts' || true)
+          if [ -n "$left" ]; then
+            echo "::warning::REPO-NAME is still in these files; see 'Starting a new repo' in README.md:"
+            echo "$left"
+          fi
+
+  # A repo made from this template may add a Godot game (Sinoi the Fisherman did). Then Godot is installed only by
+  # tools/godot.ts, which installs a download only when its SHA-512 matches the line for it in tools/godot.sha512,
+  # the one place the Godot version is written. A website-only repo skips the download and the import.
+  godot:
+    name: Godot (checked download, only when there's a Godot project)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Is there a Godot project?
+        id: project
+        shell: bash
+        run: |
+          file=$(git ls-files 'project.godot' '*/project.godot' ':!parts' | head -n1)
+          if [ -n "$file" ]; then
+            echo "Godot project: $file"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "dir=$(dirname "$file")" >> "$GITHUB_OUTPUT"
+          else
+            echo "No Godot project in this repo: nothing to download."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: The checksum file is well formed
+        run: node tools/godot.ts --check
+      - name: No workflow downloads Godot any other way
+        shell: bash
+        run: |
+          # [s] keeps this line from finding itself.
+          bad=$(git grep -nE 'godotengine/godot/release[s]|download[s]\.godotengine\.org' -- .github || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Download Godot with 'node tools/godot.ts' (it checks the SHA-512 in tools/godot.sha512), not directly:"
+            echo "$bad"
+            exit 1
+          fi
+      - name: Cache Godot (a new checksum file is a new cache)
+        if: steps.project.outputs.found == 'true'
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ runner.os }}-${{ hashFiles('tools/godot.sha512') }}-v1
+      - name: Download Godot, checked against tools/godot.sha512
+        if: steps.project.outputs.found == 'true' && steps.godot-cache.outputs.cache-hit != 'true'
+        run: node tools/godot.ts
+      - name: The Godot project imports
+        if: steps.project.outputs.found == 'true'
+        env:
+          PROJECT_DIR: ${{ steps.project.outputs.dir }}
+        run: ~/godot/godot --headless --path "$PROJECT_DIR" --import
+      - name: The game's tests pass
+        if: steps.project.outputs.found == 'true' && hashFiles('tools/game-tests.ts') != ''
+        run: node tools/game-tests.ts
+
+  # Phones save where a photo was taken inside the picture, and git keeps it even after the file is fixed (#48).
+  photos:
+    name: No photo carries a location
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Look for GPS locations in every picture
+        run: |
+          node tools/strip-gps.ts --check || {
+            echo "::error::A picture carries a location (listed above). Run 'npm run photos:strip-gps' and commit. The branch still holds the old copy: see 'Photos carry no location' in .claude/rules/pictures.md before merging."
+            exit 1
+          }
+
   secrets:
     name: No secrets or signing keys
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - shell: bash

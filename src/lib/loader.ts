@@ -4,7 +4,7 @@
 // To use another character: draw it on a 32 × 32 grid with the shapes below (later shapes paint over earlier ones;
 // PixelLoader adds the black outline) and replace `shapes`. The drawing has to come from the author's art or say-so.
 // The bubble's words and the label are English; tools/i18n.ts translates them with the page, so after changing them
-// run the translation loop (CLAUDE.md, "Translations").
+// run the translation loop (.claude/rules/translations.md).
 type Pt = [number, number];
 type Shape =
   | { t: 'ellipse'; cx: number; cy: number; rx: number; ry: number; c: string }

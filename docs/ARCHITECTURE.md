@@ -51,7 +51,7 @@ Claude Code and Deo bashed heads on the technical architecture for the template.
 - `npm run check` type-checks the scripts, the tools, every `.astro` file and every content file against its schema. Claude gets a list of exact errors to fix instead of discovering a broken page later, or never.
 - Components mean one edit per change. Without them, changing the footer means editing every page, and missing one is easy at scale.
 - Astro and TypeScript are widely used and well documented, so Claude knows them well and makes fewer guesses.
-- The conventions are written down in CLAUDE.md ("Where things go"), so every repo made from the template is laid out the same way.
+- The conventions are written down in CLAUDE.md ("Where things go") and `.claude/rules/` (one file per subject), so every repo made from the template is laid out the same way.
 
 **Small and big repos alike, with no move to a new stack later.**
 - A small repo is one page (`src/pages/index.astro`) inside the shared layout. That is barely more than the plain HTML version.

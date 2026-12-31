@@ -1,0 +1,42 @@
+{
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",
+  "t": "<strong>详细统计信息。</strong>调试页面（“设置”› DEBUG，<code>/debug/</code>）显示你的浏览器告诉页面的自身信息：浏览器和设备、屏幕、存储用量、连接、页面耗时。它读取这些只是为了在那个页面上显示给你看。什么都不保存，也不向任何地方发送；页面只向本网站请求它的构建文件（<code>stats.json</code>），并为发往本网站的三个小请求计时。"
+ },
+ "307651608a48": {
+  "en": "Questions: open an <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>.",
+  "t": "有问题？请提交一个 <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>。"
+ },
+ "3f19ba90a7ac": {
+  "en": "Privacy · The League of Stench",
+  "t": "隐私 · The League of Stench"
+ },
+ "5886ae7db5f4": {
+  "en": "Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Copyright (c) 2026, Deovandski Skibinski Junior."
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the English original and say so in a banner at the top.",
+  "t": "本网站还提供其他语言版本。那些版本由 AI（Claude）根据英文原文预先翻译，并在页面顶部的横幅中注明。"
+ },
+ "62f79bfbd126": {
+  "en": "What this website keeps in your browser, who sees what, and who to ask.",
+  "t": "本网站在你的浏览器中保留什么、谁能看到什么，以及有问题找谁。"
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "网站"
+ },
+ "6f15a2cf6c20": {
+  "en": "The Settings menu (the gear, top right) saves your Language and Text size choices in your browser’s local storage, under the key <code>The-League-of-Stench-site</code>, so they are remembered next time. They never leave your device; clearing the site’s data removes them.",
+  "t": "“设置”菜单（右上角的齿轮）把你在“语言”和“文字大小”中的选择保存在浏览器的本地存储中，键名为 <code>The-League-of-Stench-site</code>，方便下次记住。它们不会离开你的设备；清除本网站的数据即可删除它们。"
+ },
+ "99ef555fbbc6": {
+  "en": "The website at <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page.",
+  "t": "<a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> 上的网站没有 Cookie、没有统计分析，也没有广告。网站上的一切都在你的浏览器中运行；你输入的内容不会发送到任何地方。网站托管在 GitHub Pages 上，因此 <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> 在向你发送页面时会看到你的 IP 地址。"
+ },
+ "fe47d7837aac": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser’s Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site’s data removes them.",
+  "t": "<strong>离线副本。</strong>为了让网站（以及应用，如果你安装了它）在没有网络时也能打开，一个 Service Worker 会把首页和你打开的每个页面连同样式、脚本和字体保存在浏览器的 Cache Storage 中。图片和来自其他网站的内容从不保存。这些副本留在你的设备上，绝不会发送到任何地方；清除本网站的数据即可删除它们。"
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "name": "deovandski-repo-template-site",
+  "name": "the-league-of-stench-site",
   "private": true,
   "description": "Astro website with pre-written translations (tools/i18n.ts).",
   "license": "MIT",
@@ -9,19 +9,39 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
+    "test": "node --test \"tools/test-*.ts\"",
+    "test:report": "node --test --experimental-test-coverage --test-coverage-include=\"**/tools/*.ts\" --test-coverage-include=\"**/src/**/*.ts\" --test-coverage-exclude=\"**/node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=tests.xml --test-reporter=lcov --test-reporter-destination=coverage.lcov \"tools/test-*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\" \"tools/**/*.ts\" \"parts/**/*.ts\" --no-error-on-unmatched-pattern",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tools/**/*.ts\" \"parts/**/*.ts\" --no-error-on-unmatched-pattern",
     "build": "astro build && node tools/prune-originals.ts && node tools/i18n.ts build && node tools/llms.ts && node tools/stats.ts",
     "preview": "node tools/i18n.ts serve",
+    "perf": "node tools/perf-budget.ts",
     "i18n": "node tools/i18n.ts",
-    "init": "node tools/init.ts"
+    "init": "node tools/init.ts",
+    "parts": "node tools/parts.ts",
+    "link-preview": "node tools/link-preview.ts",
+    "photos:resize": "node tools/photos-resize.ts",
+    "photos:strip-gps": "node tools/strip-gps.ts",
+    "template:diff": "node tools/template-diff.ts"
   },
   "dependencies": {
-    "astro": "^7.4.12"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@types/node": "^22.20.5",
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@types/node": "^22.20.8",
     "linkedom": "^0.18.15",
-    "typescript": "^6.0.3"
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    },
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   }
 }

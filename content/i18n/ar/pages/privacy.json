@@ -1,0 +1,42 @@
+{
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",
+  "t": "<strong>إحصاءات للمهووسين.</strong> تعرض صفحة تصحيح الأخطاء (الإعدادات › DEBUG، <code>/debug/</code>) ما يخبر به متصفحك الصفحة عن نفسه: المتصفح والجهاز، والشاشة، واستخدام التخزين، والاتصال، وتوقيتات الصفحة. وهي تقرأ ذلك لتعرضه لك في تلك الصفحة فقط. لا يُحفظ شيء ولا يُرسل شيء إلى أي مكان؛ فالصفحة تطلب من هذا الموقع ملف البناء الخاص به (<code>stats.json</code>) وتقيس زمن ثلاثة طلبات صغيرة إليه، لا غير."
+ },
+ "307651608a48": {
+  "en": "Questions: open an <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>.",
+  "t": "للأسئلة: افتح <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">مشكلة</a> على GitHub."
+ },
+ "3f19ba90a7ac": {
+  "en": "Privacy · The League of Stench",
+  "t": "الخصوصية · The League of Stench"
+ },
+ "5886ae7db5f4": {
+  "en": "Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Copyright (c) 2026, Deovandski Skibinski Junior."
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the English original and say so in a banner at the top.",
+  "t": "الموقع متاح أيضًا بلغات أخرى. تُرجمت تلك النسخ مسبقًا بالذكاء الاصطناعي (Claude) عن الأصل الإنجليزي، ويُذكر ذلك في شريط أعلى الصفحة."
+ },
+ "62f79bfbd126": {
+  "en": "What this website keeps in your browser, who sees what, and who to ask.",
+  "t": "ما الذي يحتفظ به هذا الموقع في متصفحك، ومن يرى ماذا، ومن تسأل."
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "الموقع"
+ },
+ "6f15a2cf6c20": {
+  "en": "The Settings menu (the gear, top right) saves your Language and Text size choices in your browser’s local storage, under the key <code>The-League-of-Stench-site</code>, so they are remembered next time. They never leave your device; clearing the site’s data removes them.",
+  "t": "تحفظ قائمة الإعدادات (الترس، أعلى اليسار) اختياراتك للغة وحجم النص في التخزين المحلي لمتصفحك، تحت المفتاح <code>The-League-of-Stench-site</code>، كي يتذكرها الموقع في المرة القادمة. ولا تغادر جهازك أبدًا؛ ومسح بيانات الموقع يزيلها."
+ },
+ "99ef555fbbc6": {
+  "en": "The website at <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page.",
+  "t": "لا يستخدم الموقع على <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/‎</a> ملفات تعريف الارتباط ولا أدوات تحليل ولا إعلانات. كل ما فيه يعمل داخل متصفحك؛ ولا يُرسل أي شيء تكتبه إلى أي مكان. الموقع مستضاف على GitHub Pages، لذا يرى <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> عنوان IP الخاص بك عندما يرسل إليك الصفحة."
+ },
+ "fe47d7837aac": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser’s Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site’s data removes them.",
+  "t": "<strong>نسخ دون اتصال.</strong> لكي يُفتح الموقع (والتطبيق إن ثبّتَّه) دون اتصال، يحفظ عامل خدمة (service worker) نسخًا من الصفحة الرئيسية ومن كل صفحة تفتحها، مع أنماطها ونصوصها البرمجية وخطوطها، في Cache Storage في متصفحك. ولا تُحفظ الصور ولا أي شيء من مواقع أخرى أبدًا. تبقى النسخ على جهازك ولا تُرسل إلى أي مكان؛ ومسح بيانات الموقع يزيلها."
+ }
+}

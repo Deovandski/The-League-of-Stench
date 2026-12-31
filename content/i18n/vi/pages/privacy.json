@@ -1,0 +1,42 @@
+{
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",
+  "t": "<strong>Thống kê cho dân kỹ thuật.</strong> Trang gỡ lỗi (Cài đặt › DEBUG, <code>/debug/</code>) hiển thị những gì trình duyệt cho trang biết về chính nó: trình duyệt và thiết bị, màn hình, dung lượng lưu trữ đã dùng, kết nối, thời gian tải trang. Trang chỉ đọc những thông tin này để hiển thị cho bạn trên trang đó. Không có gì được lưu và không có gì được gửi đi đâu; trang chỉ xin trang web này tệp bản dựng (<code>stats.json</code>) và đo thời gian ba yêu cầu nhỏ gửi đến nó."
+ },
+ "307651608a48": {
+  "en": "Questions: open an <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>.",
+  "t": "Có câu hỏi? Hãy mở một <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>."
+ },
+ "3f19ba90a7ac": {
+  "en": "Privacy · The League of Stench",
+  "t": "Quyền riêng tư · The League of Stench"
+ },
+ "5886ae7db5f4": {
+  "en": "Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Copyright (c) 2026, Deovandski Skibinski Junior."
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the English original and say so in a banner at the top.",
+  "t": "Trang web này cũng có bằng các ngôn ngữ khác. Các phiên bản đó được AI (Claude) dịch sẵn từ bản gốc tiếng Anh và có ghi rõ điều này trong biểu ngữ ở đầu trang."
+ },
+ "62f79bfbd126": {
+  "en": "What this website keeps in your browser, who sees what, and who to ask.",
+  "t": "Trang web này lưu gì trong trình duyệt của bạn, ai thấy những gì, và hỏi ai."
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "Trang web"
+ },
+ "6f15a2cf6c20": {
+  "en": "The Settings menu (the gear, top right) saves your Language and Text size choices in your browser’s local storage, under the key <code>The-League-of-Stench-site</code>, so they are remembered next time. They never leave your device; clearing the site’s data removes them.",
+  "t": "Menu Cài đặt (biểu tượng bánh răng, góc trên bên phải) lưu lựa chọn Ngôn ngữ và Cỡ chữ của bạn trong bộ nhớ cục bộ của trình duyệt, dưới khóa <code>The-League-of-Stench-site</code>, để nhớ cho lần sau. Chúng không bao giờ rời khỏi thiết bị của bạn; xóa dữ liệu của trang web sẽ xóa chúng."
+ },
+ "99ef555fbbc6": {
+  "en": "The website at <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page.",
+  "t": "Trang web tại <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> không có cookie, không có phân tích và không có quảng cáo. Mọi thứ trên đó chạy trong trình duyệt của bạn; những gì bạn gõ không được gửi đi đâu cả. Trang được lưu trữ trên GitHub Pages, nên <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> thấy địa chỉ IP của bạn khi gửi trang cho bạn."
+ },
+ "fe47d7837aac": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser’s Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site’s data removes them.",
+  "t": "<strong>Bản sao ngoại tuyến.</strong> Để trang web (và ứng dụng, nếu bạn cài đặt) mở được khi không có kết nối, một service worker lưu bản sao của trang chủ và mọi trang bạn mở, cùng kiểu dáng, tập lệnh và phông chữ của chúng, trong Cache Storage của trình duyệt. Hình ảnh và mọi thứ từ các trang web khác không bao giờ được lưu. Các bản sao nằm trên thiết bị của bạn và không bao giờ được gửi đi đâu; xóa dữ liệu của trang web sẽ xóa chúng."
+ }
+}

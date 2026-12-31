@@ -36,6 +36,7 @@ Modeled on the questions in IBM's [AI Attribution Toolkit](https://www.research.
 | [src/](src) | The story note and the heroes (from `game/data/`). | Designed and coded the layout, components, pages, the Settings menu (Language, Text size) and the styles. The site's own interface text is AI-written. |
 | [tools/](tools) | `i18n.ts` is a TypeScript port of [HusbandOutWorld's](https://github.com/Deovandski/HusbandOutWorld) `tools/i18n.py`. `web_postexport.py` comes from [Sinoi-the-fisherman](https://github.com/Deovandski/Sinoi-the-fisherman) by way of gassy-donkey. | Written by the AI. |
 | [public/icons/](public/icons) | Rendered from `public/icon.svg` (the bean emblem). | Drawn and rendered by the AI. |
+| [public/link-preview.jpg](public/link-preview.jpg) | The icon and the site's own name and description, with `tools/link-preview.html`. | Laid out by the AI in HTML and CSS. |
 | [content/i18n](content/i18n) | The website's English. | **Translated by the AI**, segment by segment. Name spellings in each `glossary.json` follow the author's rule (by sound, never translated) and match HusbandOutWorld's. |
 | [game/i18n](game/i18n) | The game's English. | **Translated by the AI**: the game's own text by Claude; the hero cards, lore and credits reuse the website's translations (`tools/game_i18n.py sync`). |
 | [game/fonts/noto](game/fonts/noto) | Not AI: Noto Sans by The Noto Project Authors (SIL Open Font License). | Cut down by `tools/game_i18n.py fonts` to the characters the translations use. |

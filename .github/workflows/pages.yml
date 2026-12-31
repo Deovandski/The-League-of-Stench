@@ -3,7 +3,7 @@ name: Website
 # Builds the site (Astro, then a translated copy per language from content/i18n/), exports the Godot game into
 # _site/play/ as an installable app (PWA), finishes it with tools/web_postexport.py, and deploys _site/ to GitHub Pages.
 # The game is built once and shared by every language (play/). Adapted from Deovandski/gassy-donkey.
-# One-time setup: repo Settings > Pages > Build and deployment > Source = "GitHub Actions".
+# One-time setup: repo Settings > Pages > Build and deployment > Source = "GitHub Actions". Until then it only builds.
 on:
   push:
     branches: [main]
@@ -18,50 +18,101 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-env:
-  GODOT_VERSION: "4.7.2"
-
+# Two jobs: build saves the site as one artifact, deploy publishes it. If a deploy fails on a GitHub hiccup
+# (seen 2026-12-18: "No artifacts named github-pages were found", then on re-run "Multiple artifacts named
+# github-pages"), use "Re-run failed jobs": only deploy runs again, and it finds the one artifact build saved.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 30
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
     steps:
       - uses: actions/checkout@v7
+
+      # Pages off is a choice, not a failure (a new repo starts that way): build, say so, and skip the deploy. Any other
+      # answer stops the run.
+      - name: Is GitHub Pages on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if out=$(gh api "repos/$GITHUB_REPOSITORY/pages" 2>&1); then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          elif grep -q 'HTTP 404' <<< "$out"; then
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is off, so nothing is deployed. Turn it on under Settings > Pages > Source = GitHub Actions."
+          else
+            echo "$out"; exit 1
+          fi
 
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
 
-      - name: Build the site in every language
-        run: |
-          npm ci
-          npm run build
+      # CI checks this before a merge; here it also stops a photo pushed straight to main from going live (#48).
+      - name: No photo carries a location
+        run: node tools/strip-gps.ts --check
 
-      - name: Cache Godot and web templates
+      - run: npm ci
+
+      # Astro keeps every resized picture in node_modules/.astro/assets/; npm ci wipes node_modules, so without this
+      # every run re-encodes every picture (on the Deovandski site: about 5.5 minutes down to 36 seconds). Restored after
+      # npm ci. A new cache is saved per commit, and the prefix brings back the latest, so only new pictures get encoded.
+      - name: Restore resized pictures from the last build
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.astro
+          key: astro-${{ runner.os }}-${{ github.sha }}
+          restore-keys: astro-${{ runner.os }}-
+
+      - name: The repo's name, if nobody filled it in yet
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          # The template repo itself (or a new repo that hasn't run `npm run init` yet) still says REPO-NAME, so its
+          # CSS, links and GitHub links would point at /REPO-NAME/ and the live site would load unstyled. Fill in the
+          # real name here, in the build copy only; nothing is committed. init also re-keys the translations.
+          if grep -q '"/REPO-NAME"' site.config.json; then
+            echo "::notice::site.config.json still has the REPO-NAME placeholder; building as $REPO_NAME."
+            npm run init -- "$REPO_NAME"
+          fi
+
+      # Where GitHub serves the site: the custom domain under Settings > Pages, or /<repo>/ on github.io without one. It
+      # goes into the build copy only, so links and styles are right in both. After changing the custom domain, run this
+      # workflow again.
+      - uses: actions/configure-pages@v6
+        id: address
+        if: steps.pages.outputs.on == 'true'
+      - name: The site's address
+        if: steps.pages.outputs.on == 'true'
+        env:
+          ADDRESS: ${{ steps.address.outputs.origin }}${{ steps.address.outputs.base_path }}
+        run: |
+          node tools/address.ts "$ADDRESS"
+          echo "Building for $(node tools/address.ts)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the site in every language
+        run: npm run build
+
+      # What each page costs a visitor (perf-budget.json; .claude/rules/performance.md). It only reports: over budget warns.
+      - name: Performance budget
+        run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
+
+      # After the site's build, not before: everything in public/ is copied once per language, and Godot's engine alone is
+      # about 38 MB.
+      - name: Cache Godot and its web templates (a new checksum file is a new cache)
         id: godot-cache
         uses: actions/cache@v6
         with:
           path: |
             ~/godot
-            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
-          key: godot-${{ env.GODOT_VERSION }}-web-v1
-
-      - name: Download Godot and web templates
+            ~/.local/share/godot/export_templates
+          key: godot-web-${{ runner.os }}-${{ hashFiles('tools/godot.sha512') }}-v1
+      - name: Download Godot, checked against tools/godot.sha512
         if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
-          curl -sSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
-          unzip -q /tmp/godot.zip -d ~/godot
-          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
-          curl -sSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
-          unzip -q /tmp/templates.tpz 'templates/web_*' 'templates/version.txt' -d /tmp/t
-          mv /tmp/t/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
-          rm -f /tmp/godot.zip /tmp/templates.tpz
+        run: node tools/godot.ts --templates web
 
       - name: Import the game
         run: ~/godot/godot --headless --path game --import
@@ -90,13 +141,21 @@ jobs:
         run: |
           mb=$(du -sm _site | cut -f1)
           echo "Deploying ${mb} MB (GitHub Pages limit: 1024 MB)." | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "$mb" -gt 800 ]; then echo "::warning::The site is ${mb} MB, close to GitHub Pages' 1 GB limit. See 'Building and deploying' in CLAUDE.md."; fi
-
-      - uses: actions/configure-pages@v6
+          if [ "$mb" -gt 800 ]; then echo "::warning::The site is ${mb} MB, close to GitHub Pages' 1 GB limit. See 'Building and deploying' in .claude/rules/publishing.md."; fi
 
       - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.on == 'true'
         with:
           path: _site
 
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
