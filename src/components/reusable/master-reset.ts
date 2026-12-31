@@ -2,7 +2,8 @@
 // doesn't download it. What it's for and its options are at the top of MasterReset.astro.
 
 /** The names in a storage that are the site's own. */
-const names = (store: Storage, prefix: string): string[] => Object.keys(store).filter((k) => k.startsWith(prefix));
+const names = (store: Storage, prefixes: string[]): string[] =>
+  Object.keys(store).filter((k) => prefixes.some((p) => k.startsWith(p)));
 
 /** Downloads what is under a name in local storage, and returns the file's name. */
 function copy(key: string, file: string): string {
@@ -24,19 +25,22 @@ function copy(key: string, file: string): string {
 }
 
 /** Removes everything: the worker first, so it saves nothing more. */
-async function wipe(prefix: string, scope: string, files: string): Promise<void> {
+async function wipe(prefixes: string[], scope: string, files: string): Promise<void> {
   if ('serviceWorker' in navigator)
     for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope === scope) await r.unregister();
   if (files && 'caches' in window) for (const c of await caches.keys()) if (c.startsWith(files)) await caches.delete(c);
-  for (const store of [localStorage, sessionStorage]) for (const k of names(store, prefix)) store.removeItem(k);
+  for (const store of [localStorage, sessionStorage]) for (const k of names(store, prefixes)) store.removeItem(k);
   // Tells the other tabs (the "storage" event in MasterReset.astro), and leaves nothing behind.
-  localStorage.setItem(`${prefix}reset`, '1');
-  localStorage.removeItem(`${prefix}reset`);
+  localStorage.setItem(`${prefixes[0]}reset`, '1');
+  localStorage.removeItem(`${prefixes[0]}reset`);
+  // Some games save as the page closes, which would bring their old save back.
+  Storage.prototype.setItem = () => {};
 }
 
 /** Gets the question ready: a button for each piece of work that is there now. */
 export function prepare(box: HTMLElement): void {
-  const { masterReset: prefix = '', caches: files = '' } = box.dataset,
+  const { masterReset = '', caches: files = '' } = box.dataset,
+    prefixes = masterReset.split(' '),
     scope = new URL(box.dataset.scope!, location.href).href;
   const work = box.querySelector<HTMLElement>('.master-reset__work'), // only there when the site named some
     said = box.querySelector<HTMLElement>('.master-reset__said')!,
@@ -45,7 +49,7 @@ export function prepare(box: HTMLElement): void {
   const say = (what: string): string => box.querySelector(`[data-say="${what}"]`)!.textContent!;
   let all: string[] = [];
   try {
-    all = names(localStorage, prefix).sort();
+    all = names(localStorage, prefixes).sort();
   } catch {
     /* storage is off, so nothing is kept */
   }
@@ -71,7 +75,7 @@ export function prepare(box: HTMLElement): void {
     }
     yes.disabled = true;
     try {
-      await wipe(prefix, scope, files);
+      await wipe(prefixes, scope, files);
       location.replace(scope);
     } catch {
       said.textContent = say('failed');

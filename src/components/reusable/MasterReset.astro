@@ -3,7 +3,9 @@
  * MasterReset: a button that removes everything a website keeps in this browser, so it opens as on a first visit. It
  * asks first, says what would be lost, and offers to save a copy of work that lives only in the browser.
  * From vraki-atlas. Changed here: its messages are in the page, so they are translated with it, and the words about
- * saving work are only there when there is `work`.
+ * saving work are only there when there is `work`. From Deovandski/Deovandski (#726): `prefix` can be a list, for a site
+ * whose names don't all start the same, and nothing on the page can save again once it's reset (games that save as the
+ * page closes).
  *
  * Reusable on purpose: no site CSS needed. Copy it together with master-reset.ts beside it, the part that only loads
  * when the button is pressed.
@@ -14,8 +16,8 @@
  *   </MasterReset>
  *
  * Props:
- *   prefix  what the site's own names in local and session storage start with. Only those are removed, because several
- *           sites can share one address (every GitHub Pages site of an account does).
+ *   prefix  what the site's own names in local and session storage start with, one or a list. Only those are removed,
+ *           because several sites can share one address (every GitHub Pages site of an account does).
  *   scope   the site's root, "/my-site/". Its service worker is the one unregistered, and the site opens there afterwards.
  *   caches  what the names of its saved files in Cache Storage start with. None are removed without it.
  *   work    [{ key, label, file }]: JSON in local storage that somebody made and would miss. Each one that is there when
@@ -37,7 +39,7 @@
  * --reset-focus, --reset-scale (text size, default 1).
  */
 interface Props {
-  prefix: string;
+  prefix: string | string[];
   scope: string;
   caches?: string;
   work?: { key: string; label: string; file: string }[];
@@ -57,9 +59,10 @@ const T = {
 };
 const { prefix, scope, caches = '', work = [], text = {}, class: className } = Astro.props;
 const words = { ...T, ...text };
-const id = `reset-${prefix.replace(/[^\w]+/g, '')}`;
+const names = [prefix].flat();
+const id = `reset-${names[0].replace(/[^\w]+/g, '')}`;
 ---
-<div class:list={['master-reset', className]} data-master-reset={prefix} data-scope={scope} data-caches={caches}>
+<div class:list={['master-reset', className]} data-master-reset={names.join(' ')} data-scope={scope} data-caches={caches}>
   <button type="button" class="master-reset__open">{words.button}</button>
   <dialog class="master-reset__ask" aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`}>{words.title}</h2>
@@ -81,8 +84,8 @@ const id = `reset-${prefix.replace(/[^\w]+/g, '')}`;
 
 <script>
   for (const box of document.querySelectorAll<HTMLElement>('[data-master-reset]')) {
-    const prefix = box.dataset.masterReset!, ask = box.querySelector('dialog')!, said = box.querySelector<HTMLElement>('.master-reset__said')!;
-    const kept = (): string[] => { try { return Object.keys(localStorage).filter((k) => k.startsWith(prefix)); } catch { return []; } };
+    const prefixes = box.dataset.masterReset!.split(' '), ask = box.querySelector('dialog')!, said = box.querySelector<HTMLElement>('.master-reset__said')!;
+    const kept = (): string[] => { try { return Object.keys(localStorage).filter((k) => prefixes.some((p) => k.startsWith(p))); } catch { return []; } };
     box.querySelector('.master-reset__open')!.addEventListener('click', async () => {
       said.textContent = '';
       // Not loaded, so there is no connection: the question opens and says so, and its red button does nothing.
@@ -92,11 +95,13 @@ const id = `reset-${prefix.replace(/[^\w]+/g, '')}`;
     box.querySelector('.master-reset__no')!.addEventListener('click', () => ask.close());
 
     // Reset in another tab: what this page still holds would be saved again at its next change.
-    addEventListener('storage', (e) => { if (e.key === `${prefix}reset` && e.newValue) location.replace(box.dataset.scope!); });
+    // Nothing saves again on the way out either: some games save as the page closes.
+    const saveNothing = () => { Storage.prototype.setItem = () => {}; };
+    addEventListener('storage', (e) => { if (e.key === `${prefixes[0]}reset` && e.newValue) { saveNothing(); location.replace(box.dataset.scope!); } });
     // The same for a page that Back brings back as it was left: when something it knew is gone since, it opens afresh.
     let knew: string[] = [];
     addEventListener('pagehide', () => { knew = kept(); });
-    addEventListener('pageshow', (e) => { if (e.persisted && knew.some((k) => !kept().includes(k))) location.reload(); });
+    addEventListener('pageshow', (e) => { if (e.persisted && knew.some((k) => !kept().includes(k))) { saveNothing(); location.reload(); } });
   }
 </script>
 
