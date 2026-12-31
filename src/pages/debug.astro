@@ -7,7 +7,16 @@
 // The terminal is translate="no": it's machine output, like sample code. The page title and description are translated.
 import Base from '../layouts/Base.astro';
 import TerminalScreen from '../components/reusable/TerminalScreen.astro';
-import { SITE_NAME } from '../lib/site';
+import { readFileSync } from 'node:fs';
+import { SAVES } from '../lib/saves';
+import { SITE_NAME, STORAGE_KEY } from '../lib/site';
+
+// Everything the site saves in the browser (src/lib/saves.ts) must be named in PRIVACY.md: the build stops otherwise.
+const privacy = readFileSync('PRIVACY.md', 'utf8');
+const unlisted = SAVES.filter((s) => !privacy.includes(`\`${s.key}`)).map((s) => s.key);
+if (unlisted.length) throw new Error(`PRIVACY.md doesn't name what src/lib/saves.ts lists: ${unlisted.join(', ')}`);
+const strays = SAVES.filter((s) => !s.key.startsWith(STORAGE_KEY)).map((s) => s.key);
+if (strays.length) throw new Error(`Master reset can't remove these, because they don't start with ${STORAGE_KEY}: ${strays.join(', ')}`);
 
 type Row = [label: string, key: string];
 /** "== CODE =================", every heading the same width. */
@@ -19,7 +28,7 @@ const sections: { title: string; rows: Row[] }[] = [
   ] },
   { title: 'SITE', rows: [
     ['Address', 'siteUrl'], ['This page', 'path'], ['Pages', 'pages'], ['Deployed', 'deployed'], ['Biggest types', 'types'],
-    ['Page language', 'pageLang'], ['Ready langs', 'readyLangs'], ['Settings key', 'storeKey'], ['Saved settings', 'saved'],
+    ['Page language', 'pageLang'], ['Ready langs', 'readyLangs'],
     ['Offline worker', 'sw'], ['Saved copies', 'caches'], ['App mode', 'display'],
   ] },
   { title: 'RUNTIME', rows: [
@@ -41,7 +50,7 @@ const sections: { title: string; rows: Row[] }[] = [
   ] },
 ];
 ---
-<Base title="Stats for nerds" section={SITE_NAME} description="Build, device, network and translation details for this site, typed out like an old computer terminal." noindex bodyClass="page-terminal">
+<Base title="Stats for nerds" section={SITE_NAME} description="Build, device, network and translation details for this site, typed out like an old computer terminal." noindex welcome={false} bodyClass="page-terminal">
   <h1 class="visually-hidden">Stats for nerds</h1>
   <noscript><p class="debug-noscript">Stats for nerds needs JavaScript: the browser fills in every value.</p></noscript>
 
@@ -59,13 +68,22 @@ const sections: { title: string; rows: Row[] }[] = [
       </>
     ))}
     <div class="term-gap"></div>
+    <div class="term-h">{heading('SAVES')}</div>
+    <div class="term-dim">Kept in this browser only, never sent anywhere.</div>
+    {SAVES.map((s) => (
+      <>
+        <div class="term-row" data-save={s.key} data-prefix={s.prefix ? '' : undefined}><span class="term-k">{s.label}</span><span class="term-v" data-v={`save:${s.key}`}>...</span></div>
+        <div class="term-dim">Holds: {s.holds}</div>
+      </>
+    ))}
+    <div class="term-gap"></div>
     <div class="term-h">{heading('LANGUAGES')}</div>
     <div class="term-dim" data-v="i18nSummary">...</div>
     <div data-langs-list hidden></div>
     <div class="term-gap"></div>
     <div class="term-hi">READY.</div>
   </TerminalScreen>
-  <!-- Words src/scripts/debug.ts writes into the terminal (kept in the page, per "Translations" in CLAUDE.md). -->
+  <!-- Words src/scripts/debug.ts writes into the terminal (kept in the page, per .claude/rules/translations.md). -->
   <div class="debug-words" hidden translate="no" data-llms-skip>
     <span data-k="na">n/a</span><span data-k="local">local build</span><span data-k="public">public</span><span data-k="private">private (hidden)</span>
     <span data-k="online">online</span><span data-k="offline">offline</span><span data-k="yes">yes</span><span data-k="no">no</span>

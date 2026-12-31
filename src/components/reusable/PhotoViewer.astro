@@ -11,6 +11,8 @@
  *   - A link straight to an image file (<a href="photo.jpg">) opens in the viewer instead of leaving
  *     the page.
  *
+ * Pictures added after the page loads (a tab, a gallery, search results) are picked up by themselves.
+ *
  * Skipped: decorative pictures (alt=""), pictures inside a link or button, the header and nav, maps
  * (.leaflet-container), other dialogs, pictures under 64px, and anything inside
  * [data-no-zoom]. Add data-zoom to an <img> to force it on.
@@ -131,6 +133,7 @@ const { label = 'Photo' } = Astro.props;
   type Item = { full: string; alt: string; date?: string; dateLabel?: string; caption?: string; el: HTMLElement };
 
   const SKIP = 'a, button, header, nav, dialog, .leaflet-container, [data-no-zoom]';
+  const LATER = 'img, a[href]';
   const IMAGE_LINK = /\.(jpe?g|png|webp|avif|gif)(\?.*)?$/i;
 
   const dialog = document.querySelector<HTMLDialogElement>('dialog.photo-viewer');
@@ -249,6 +252,16 @@ const { label = 'Photo' } = Astro.props;
       });
     }
     mark(document);
+    // Pictures that arrive later (#47). One pass per frame however many arrive, and nothing runs until something is added.
+    let queued = false;
+    new MutationObserver((changes) => {
+      if (queued || !changes.some((c) => Array.from(c.addedNodes).some((n) => n instanceof Element && (n.matches(LATER) || n.querySelector(LATER))))) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        mark(document);
+      });
+    }).observe(document.body, { childList: true, subtree: true });
     document.addEventListener('keydown', (e) => {
       const t = e.target as HTMLElement;
       if ((e.key === 'Enter' || e.key === ' ') && t instanceof HTMLImageElement && t.hasAttribute('data-photo-viewer')) {

@@ -30,11 +30,33 @@
   --install-accent: var(--lime);
   --install-ink: var(--ink);
   --install-muted: var(--ink-soft);
-  --share-accent: var(--moss); /* an outlined button: its text needs a dark green on the light panel (lime when dark) */
+  /* And the Share this page button under it (src/components/reusable/SharePage.astro), an outline button whose text
+     is the accent: a dark green on the light panel (lime when dark). */
+  --share-accent: var(--moss);
   --share-muted: var(--ink-soft);
+  /* And the welcome on a first visit (src/components/reusable/WelcomeDialog.astro). */
+  --welcome-bg: var(--paper);
+  --welcome-ink: var(--ink);
+  --welcome-muted: var(--ink-soft);
+  --welcome-line: var(--rule);
+  --welcome-hover: var(--paper-2);
+  --welcome-accent: var(--share-accent);
+  --welcome-on-accent: var(--paper);
+  --welcome-focus: var(--focus);
+  --welcome-scale: var(--scale);
+  /* And Master reset in Settings (src/components/reusable/MasterReset.astro). */
+  --reset-bg: var(--paper);
+  --reset-ink: var(--ink);
+  --reset-muted: var(--ink-soft);
+  --reset-line: var(--rule);
+  --reset-hover: var(--paper-2);
+  --reset-danger: #b3261e;
+  --reset-on-danger: #fff;
+  --reset-focus: var(--focus);
+  --reset-scale: var(--scale);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #101d08; --paper-2: #1a2e0c; --rule: #2f4d18; --ink: #ecf8d6; --ink-soft: #a9c287; --accent: #9be22d; --share-accent: var(--lime); }
+  :root { --paper: #101d08; --paper-2: #1a2e0c; --rule: #2f4d18; --ink: #ecf8d6; --ink-soft: #a9c287; --accent: #9be22d; --share-accent: var(--lime); --reset-danger: #ff8a80; --reset-on-danger: #101d08; }
 }
 /* The game's font (game/fonts/, SIL Open Font License), for headings and buttons. */
 @font-face { font-family: "Comic Relief"; src: url("../../game/fonts/ComicRelief-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
@@ -56,9 +78,23 @@ code { font-size: .9em; background: var(--paper-2); padding: 1px 6px; border-rad
 
 /* ---------- Top bar ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; }
-.brand { font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; font-size: 17px; }
-.top-end { display: flex; align-items: center; gap: 18px; }
-.top nav { display: flex; gap: 22px; font-size: 15px; flex-wrap: wrap; justify-content: flex-end; }
+.brand { flex: none; font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; font-size: 17px; }
+/* The menu and the gear share everything right of the logo, so the menu knows how much room it has. */
+.top-end { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+/* The header menu (NavMenu, .claude/rules/site-parts.md): a row of pills while they fit, one drop-down button
+   when they don't (it measures itself). Fixed size like the rest of the header chrome. The drop-down's background stays
+   solid so the page can't show through. */
+.site-nav {
+  --nav-accent: var(--accent); --nav-on-accent: var(--night); --nav-text: var(--ink); --nav-muted: var(--ink-soft);
+  --nav-hover: color-mix(in srgb, var(--accent) 16%, transparent); --nav-surface: var(--paper); --nav-line: var(--rule);
+  flex: 1 1 0; min-width: 0; font-size: 15px;
+}
+/* Here the menu sits at the end of the header, next to the gear: the links line up at that end, and so do the button
+   and its drop-down, which opens from the end edge and stays on screen. NavMenu itself starts at the start edge, which
+   suits a menu placed right after the logo (as on deovandski.com). */
+.top .site-nav .navmenu__row { justify-content: flex-end; }
+.top .site-nav .navmenu__drop { text-align: end; }
+.top .site-nav .navmenu__list { inset-inline-start: auto; inset-inline-end: 0; text-align: start; }
 
 /* ---------- Hero (a dark panel; the black layer on top keeps text legible over any background image) ---------- */
 .hero {
@@ -100,10 +136,9 @@ footer p { margin: 4px 0; max-width: 52rem; }
 .site-settings input[type="range"] { accent-color: var(--accent-2); width: 9rem; }
 .site-settings .setting-link { margin: 0; padding: 6px 0 12px; border-bottom: 1px solid var(--rule); font-size: 14px; text-align: end; }
 .site-settings .setting-app { align-items: flex-start; }
-.site-settings .setting-app-buttons { display: grid; gap: 0.6rem; justify-items: end; max-width: 78%; }
-.site-settings .setting-app .install-app { justify-items: end; text-align: end; }
-.site-settings .setting-app .share-page { justify-items: end; text-align: end; }
-.site-settings .setting-debug { border-bottom: 0; }
+.site-settings .setting-app .settings-app { display: grid; gap: 12px; justify-items: end; text-align: end; max-width: 78%; }
+.site-settings .setting-app .install-app, .site-settings .setting-app .share-page { justify-items: end; }
+.site-settings .setting-reset { border-bottom: 0; }
 /* The DEBUG button looks like the terminal it opens (src/pages/debug.astro): black, green, monospace. */
 .site-settings .debug-btn { font: 700 14px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; padding: 9px 16px; border-radius: 8px; background: #000; color: #39ff14; text-decoration: none; text-shadow: 0 0 6px rgba(57, 255, 20, .6); border: 1px solid #1f6f12; }
 .site-settings .debug-btn:hover { box-shadow: 0 0 10px rgba(57, 255, 20, .35); }
@@ -125,6 +160,11 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) { .hero { padding: 34px 22px 30px; } }
+/* Phones: a little less space between logo, menu and gear. */
+@media (max-width: 640px) {
+  .top { gap: 10px; }
+  .top-end { gap: 10px; }
+}
 @media (max-width: 520px) {
   .wrap { padding: 0 14px; }
   .top-end { gap: 12px; }
@@ -142,6 +182,13 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 .cards a { display: grid; gap: 2px; text-decoration: none; }
 .cards a span { color: var(--ink-soft); font-size: calc(15px * var(--scale)); }
 .cards time { color: var(--ink-soft); font-size: calc(14px * var(--scale)); white-space: nowrap; }
+
+/* ---------- Page not found (src/pages/404.astro) ---------- */
+.lost { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 56px; min-height: 55vh; --shrug-width: clamp(9rem, 42vw, 16rem); }
+.lost > div { flex: 0 1 26rem; }
+.lost .lost-code { margin: 0; font-weight: 800; font-size: calc(clamp(56px, 12vw, 96px) * var(--scale)); line-height: 1; color: var(--share-accent); }
+.lost h1 { margin: 4px 0 10px; }
+@media (max-width: 640px) { .lost { text-align: center; } }
 
 /* ---------- Stats for nerds (/debug/, src/pages/debug.astro) ----------
    The whole page turns black; the header and footer switch to the dark colours so they stay readable. */

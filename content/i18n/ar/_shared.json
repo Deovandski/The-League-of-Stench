@@ -7,6 +7,10 @@
   "en": "Previous photo",
   "t": "الصورة السابقة"
  },
+ "0ad489992e9d": {
+  "en": "That is your settings and the pages saved for offline.",
+  "t": "أي إعداداتك والصفحات المحفوظة للاستخدام دون اتصال."
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "أنت تستخدم التطبيق المثبَّت."
@@ -19,9 +23,29 @@
   "en": "Text size",
   "t": "حجم النص"
  },
+ "5109a4cb080f": {
+  "en": "This removes everything this website keeps in this browser. It then opens as if for the first time. It can’t be undone.",
+  "t": "يزيل هذا كل ما يحتفظ به هذا الموقع في هذا المتصفح. ثم يُفتح الموقع كأنها المرة الأولى. لا يمكن التراجع عن ذلك."
+ },
+ "5442e2b64fa0": {
+  "en": "GitHub",
+  "t": "GitHub"
+ },
+ "554ec65970f7": {
+  "en": "There is no connection, and the website can’t open again without one. Nothing was removed.",
+  "t": "لا يوجد اتصال، ولا يمكن فتح الموقع من جديد بدونه. لم يُزَل أي شيء."
+ },
+ "57f5f5efbc59": {
+  "en": "Menu",
+  "t": "القائمة"
+ },
  "62bce9422ff2": {
   "en": "Main",
   "t": "القائمة الرئيسية"
+ },
+ "7069feadc087": {
+  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/privacy/\">Privacy</a>.",
+  "t": "صُنع بمساعدة الذكاء الاصطناعي انطلاقًا من أعمال المؤلف الأصلية: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">الإفصاح عن الذكاء الاصطناعي</a>. <a href=\"/The-League-of-Stench/privacy/\">الخصوصية</a>."
  },
  "765759c52c9e": {
   "en": "Heroes",
@@ -31,10 +55,6 @@
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">MIT license</a>.",
   "t": "من صنع <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. الشيفرة بموجب <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/LICENSE\">ترخيص MIT</a>."
  },
- "85bd07adec7a": {
-  "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/The-League-of-Stench/#privacy\">Privacy</a>.",
-  "t": "صُنع بمساعدة الذكاء الاصطناعي انطلاقًا من أعمال المؤلف الأصلية: <a href=\"https://github.com/Deovandski/The-League-of-Stench/blob/main/AI-DISCLOSURE.md\">الإفصاح عن الذكاء الاصطناعي</a>. <a href=\"/The-League-of-Stench/#privacy\">الخصوصية</a>."
- },
  "86b4ba2ff945": {
   "en": "Story",
   "t": "القصة"
@@ -42,6 +62,10 @@
  "89b86ab0e66f": {
   "en": "Language",
   "t": "اللغة"
+ },
+ "89cce8c8a597": {
+  "en": "Reset everything",
+  "t": "إعادة ضبط كل شيء"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -63,10 +87,6 @@
   "en": "Enlarge",
   "t": "تكبير"
  },
- "b9cb8c5b1ef0": {
-  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
-  "t": "انتظر لحظة من فضلك<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
- },
  "bbfa773e5a63": {
   "en": "Close",
   "t": "إغلاق"
@@ -83,6 +103,14 @@
   "en": "Settings",
   "t": "الإعدادات"
  },
+ "c8344473f78f": {
+  "en": "The League of Stench",
+  "t": "The League of Stench"
+ },
+ "c88a312fc445": {
+  "en": "Start as new",
+  "t": "البدء من جديد"
+ },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "لتثبيته، افتح هذه الصفحة في Chrome أو Edge أو Samsung Internet. على iPhone أو iPad: مشاركة ← إضافة إلى الشاشة الرئيسية."
@@ -91,9 +119,17 @@
   "en": "Privacy",
   "t": "الخصوصية"
  },
+ "cfcc82e728f4": {
+  "en": "Reset everything?",
+  "t": "هل تريد إعادة ضبط كل شيء؟"
+ },
  "d01d900383e4": {
   "en": "Photo",
   "t": "صورة"
+ },
+ "d29f9d420fd0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "انتظر لحظة من فضلك<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -106,6 +142,18 @@
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "تثبيت التطبيق"
+ },
+ "f6f551093606": {
+  "en": "Keep everything",
+  "t": "الاحتفاظ بكل شيء"
+ },
+ "f87f7bf69fdc": {
+  "en": "The browser refused, so some things may still be there. Clearing the site’s data in the browser’s own settings removes them.",
+  "t": "رفض المتصفح ذلك، لذا قد تبقى بعض الأشياء. مسح بيانات الموقع من إعدادات المتصفح نفسه يزيلها."
+ },
+ "fbb688209bea": {
+  "en": "Master reset",
+  "t": "إعادة ضبط شاملة"
  },
  "fc4a695f02a8": {
   "en": "App",

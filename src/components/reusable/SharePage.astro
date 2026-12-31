@@ -2,9 +2,8 @@
 /**
  * SharePage: a "Share this page" button. It opens the device's share sheet with the page's title and address
  * (navigator.share), and where there is none (most desktop browsers) it copies the address instead and says so.
- * Built for the Settings menu's App row (Deovandski/Deovandski#452): an installed app has no address bar, so this is
- * the way to pass a page on. Copied unchanged from Deovandski/Deovandski (src/components/reusable/SharePage.astro,
- * Deovandski#453) for #12. The address is the page as it is now, so whatever it remembers in its query or hash (a tab, a photo theme)
+ * Built for the Settings menu's App row (#452): an installed app has no address bar, so this is the way to pass a
+ * page on. The address is the page as it is now, so whatever it remembers in its query or hash (a tab, a photo theme)
  * goes with it.
  *
  *   <SharePage />                      always shown
@@ -21,6 +20,8 @@
  * under it is read out when it changes (aria-live).
  * Theming: --share-accent (#39c5bb, the outline and text), --share-muted (#9aa6b8, the line under it).
  * Reusable on purpose: no imports, safe to use several times on a page.
+ * From Deovandski/Deovandski (src/components/reusable/, Deovandski#452, done in #453), unchanged apart from this line.
+ * In the template it sits in Settings › App, under Install app (template #27).
  */
 interface Props {
   when?: 'always' | 'installed';

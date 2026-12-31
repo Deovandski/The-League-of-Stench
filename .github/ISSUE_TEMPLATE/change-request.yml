@@ -1,0 +1,22 @@
+name: Change request
+description: Something on the site that should look or work differently. One change per issue.
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The page's address, and which part of it.
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What the issue is
+      description: What is wrong, and how it should be instead.
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures
+      description: Paste screenshots here, or drag them in.

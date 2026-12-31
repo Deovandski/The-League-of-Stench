@@ -1,0 +1,42 @@
+{
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",
+  "t": "<strong>Statistik untuk nerd.</strong> Halaman nyahpepijat (Tetapan › DEBUG, <code>/debug/</code>) menunjukkan apa yang pelayar anda beritahu halaman itu tentang dirinya: pelayar dan peranti, skrin, penggunaan storan, sambungan, masa halaman. Ia membacanya hanya untuk menunjukkannya kepada anda pada halaman itu. Tiada apa-apa yang disimpan dan tiada apa-apa yang dihantar ke mana-mana; halaman itu hanya meminta fail binaan (<code>stats.json</code>) daripada laman web ini dan mengukur masa tiga permintaan kecil kepadanya."
+ },
+ "307651608a48": {
+  "en": "Questions: open an <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>.",
+  "t": "Soalan: buka satu <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">isu</a>."
+ },
+ "3f19ba90a7ac": {
+  "en": "Privacy · The League of Stench",
+  "t": "Privasi · The League of Stench"
+ },
+ "5886ae7db5f4": {
+  "en": "Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Copyright (c) 2026, Deovandski Skibinski Junior."
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the English original and say so in a banner at the top.",
+  "t": "Laman web ini juga ditawarkan dalam bahasa lain. Versi itu diterjemahkan lebih awal oleh AI (Claude) daripada teks asal bahasa Inggeris dan menyatakannya dalam sepanduk di bahagian atas."
+ },
+ "62f79bfbd126": {
+  "en": "What this website keeps in your browser, who sees what, and who to ask.",
+  "t": "Apa yang disimpan oleh laman web ini dalam pelayar anda, siapa yang melihat apa, dan siapa yang boleh ditanya."
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "Laman web"
+ },
+ "6f15a2cf6c20": {
+  "en": "The Settings menu (the gear, top right) saves your Language and Text size choices in your browser’s local storage, under the key <code>The-League-of-Stench-site</code>, so they are remembered next time. They never leave your device; clearing the site’s data removes them.",
+  "t": "Menu Tetapan (gear, di atas sebelah kanan) menyimpan pilihan Bahasa dan Saiz teks anda dalam storan setempat pelayar anda, di bawah kunci <code>The-League-of-Stench-site</code>, supaya ia diingati lain kali. Ia tidak pernah keluar dari peranti anda; mengosongkan data laman ini akan membuangnya."
+ },
+ "99ef555fbbc6": {
+  "en": "The website at <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page.",
+  "t": "Laman web di <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> tiada kuki, tiada analitik dan tiada iklan. Semua yang ada padanya berjalan dalam pelayar anda; apa yang anda taip tidak dihantar ke mana-mana. Laman ini dihoskan di GitHub Pages, jadi <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> melihat alamat IP anda apabila menghantar halaman kepada anda."
+ },
+ "fe47d7837aac": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser’s Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site’s data removes them.",
+  "t": "<strong>Salinan luar talian.</strong> Supaya laman ini (dan aplnya, jika anda memasangnya) boleh dibuka tanpa sambungan, sebuah service worker menyimpan salinan halaman utama dan setiap halaman yang anda buka, bersama gaya, skrip dan fonnya, dalam Cache Storage pelayar anda. Imej dan apa-apa daripada laman web lain tidak pernah disimpan. Salinan itu kekal pada peranti anda dan tidak pernah dihantar ke mana-mana; mengosongkan data laman ini akan membuangnya."
+ }
+}

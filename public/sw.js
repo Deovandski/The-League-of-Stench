@@ -12,6 +12,8 @@
 // an old page (GitHub Pages lets browsers keep pages for 10 minutes). When nothing changed, the server answers with a
 // tiny "not modified". With no answer in 4 seconds, or no signal, the saved copy is used if there is one.
 // So the first visit after a deploy always shows the new pages.
+// With no signal, a translated page that was never saved (/ja/notes/) opens its English copy (/notes/) when that one is
+// saved (#46, as in Deovandski/Deovandski#616). The address stays /ja/notes/, and Base.astro's redirect leaves it there.
 // Saved first: only files whose names change with every build (Astro's _astro/ files, which carry a hash), so a
 // saved copy can never be an old version of a file that changed. Everything else (pages, the manifest, scripts,
 // styles and fonts in public/) is network first the same way as pages, and saved for offline use.
@@ -21,7 +23,10 @@
 // Change VERSION to throw away everything saved and start over (do it whenever this file's rules change).
 // v2: pages and unhashed files are fetched with no-cache; only hashed _astro/ files are saved first.
 // v3: hands off play/, the game, which has its own worker.
-const VERSION = 'v3';
+// v4: a translated page that was never saved opens its English copy.
+// v5: when an address has moved, the browser follows the move by itself. A page that a worker fetched through a
+//     redirect is refused, so whoever had been here before got an error or an old copy at the old address.
+const VERSION = 'v5';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `site${SCOPE.pathname}`;         // "site/The-League-of-Stench/": one name per site on a shared origin
 const CACHE = `${PREFIX}${VERSION}`;
@@ -38,6 +43,14 @@ const inScope = (url) => url.origin === SCOPE.origin && url.href.startsWith(SCOP
 /** A page's address without #hash or ?query, so /notes/?x and /notes/#top share one saved copy. */
 const pageKey = (url) => url.origin + url.pathname;
 
+/** The saved English copy of a translated page's address (/ja/notes/ -> /notes/), if there is one. A first folder counts
+ *  as a language only when that copy's own Language menu lists it, so a page of the site's own (/faq/) never does. */
+async function savedEnglish(cache, key) {
+  const [, lang, rest] = /^([^/]+)\/(.*)$/.exec(key.slice(SCOPE.href.length)) ?? [];
+  const copy = lang && (await cache.match(SCOPE.href + rest));
+  return copy && (await copy.clone().text()).includes(`<option value="${lang}"`) ? copy : undefined;
+}
+
 /** Same-site stylesheets, scripts and preloads in a page's HTML (never its images). */
 function assetsOf(html, pageUrl) {
   const found = new Set();
@@ -49,6 +62,12 @@ function assetsOf(html, pageUrl) {
   return [...found];
 }
 
+/** Save the files not saved yet (best effort). Pages share their CSS and scripts, so each is fetched once, not once per
+ *  page. A file already saved is kept: hashed files never change, and the rest are refreshed when next used. */
+async function saveMissing(cache, hrefs) {
+  await Promise.allSettled(hrefs.map(async (f) => { if (!(await cache.match(f))) await cache.add(fresh(f)); }));
+}
+
 /** Fetch a page, save it and (best effort) the CSS and scripts it needs. */
 async function savePage(pageUrl) {
   const url = new URL(pageUrl);
@@ -58,14 +77,14 @@ async function savePage(pageUrl) {
   if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return;
   const html = await res.clone().text();
   await cache.put(pageKey(url), res);
-  await Promise.allSettled(assetsOf(html, url.href).map((f) => cache.add(fresh(f))));
+  await saveMissing(cache, assetsOf(html, url.href));
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     await savePage(HOME).catch(() => {});
     const cache = await caches.open(CACHE);
-    await Promise.allSettled(EXTRA.map((f) => cache.add(fresh(f))));
+    await saveMissing(cache, EXTRA);
     await self.skipWaiting();
   })());
 });
@@ -88,7 +107,8 @@ self.addEventListener('message', (event) => {
  *  so it is fetched again by its address. */
 async function networkFirst(request, key) {
   const cache = await caches.open(CACHE);
-  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
+  const redirect = request.mode === 'navigate' ? 'manual' : 'follow'; // a page that moved: the browser goes there itself
+  const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin', redirect }).then((res) => {
     if (res.ok) cache.put(key, res.clone());
     return res;
   });
@@ -99,7 +119,14 @@ async function networkFirst(request, key) {
   } catch {
     // no signal: fall through to the saved copy
   }
-  return (await cache.match(key)) ?? network;
+  const saved = await cache.match(key);
+  if (saved) return saved;
+  // Never saved: wait for the network. With no signal, a translated page can still open in English.
+  return network.catch(async (error) => {
+    const english = request.mode === 'navigate' && (await savedEnglish(cache, key));
+    if (english) return english;
+    throw error;
+  });
 }
 
 self.addEventListener('fetch', (event) => {

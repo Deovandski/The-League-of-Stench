@@ -1,0 +1,12 @@
+---
+// The words are PRIVACY.md, at the top of the repository: one source for this page and for GitHub. The footer links
+// here, and so do app stores, so this address must not change. From The-Lenders-of-Vraki.
+import { Content } from '../../PRIVACY.md';
+import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../lib/site';
+---
+<Base title="Privacy" section={SITE_NAME} description="What this website keeps in your browser, who sees what, and who to ask.">
+  <article class="page prose">
+    <Content />
+  </article>
+</Base>

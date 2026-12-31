@@ -28,7 +28,12 @@ export const GET: APIRoute = () => {
     ],
     // Long-press the installed app's icon to see these.
     shortcuts: [
-      { name: 'About the League', short_name: 'About', url: base, icons: [{ src: url('icons/icon-192.png'), sizes: '192x192', type: 'image/png' }] },
+      {
+        name: 'About the League',
+        short_name: 'About',
+        url: base,
+        icons: [{ src: url('icons/icon-192.png'), sizes: '192x192', type: 'image/png' }],
+      },
     ],
   };
   return new Response(JSON.stringify(manifest, null, 2), { headers: { 'Content-Type': 'application/manifest+json' } });

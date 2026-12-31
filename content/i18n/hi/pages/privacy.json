@@ -1,0 +1,42 @@
+{
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",
+  "t": "<strong>तकनीकी आँकड़े।</strong> डीबग पेज (सेटिंग्स › DEBUG, <code>/debug/</code>) वह दिखाता है जो आपका ब्राउज़र पेज को अपने बारे में बताता है: ब्राउज़र और डिवाइस, स्क्रीन, स्टोरेज का इस्तेमाल, कनेक्शन, पेज के लोड होने का समय। यह इसे सिर्फ़ आपको उसी पेज पर दिखाने के लिए पढ़ता है। न कुछ सहेजा जाता है, न कहीं कुछ भेजा जाता है; पेज बस इसी वेबसाइट से उसकी बिल्ड फ़ाइल (<code>stats.json</code>) माँगता है और उसे भेजे गए तीन छोटे अनुरोधों का समय नापता है।"
+ },
+ "307651608a48": {
+  "en": "Questions: open an <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>.",
+  "t": "सवाल हों तो एक <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">इश्यू</a> खोलें।"
+ },
+ "3f19ba90a7ac": {
+  "en": "Privacy · The League of Stench",
+  "t": "निजता · The League of Stench"
+ },
+ "5886ae7db5f4": {
+  "en": "Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Copyright (c) 2026, Deovandski Skibinski Junior."
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the English original and say so in a banner at the top.",
+  "t": "यह वेबसाइट दूसरी भाषाओं में भी उपलब्ध है। उन संस्करणों का अनुवाद AI (Claude) ने अंग्रेज़ी मूल से पहले ही कर रखा है, और ऊपर के बैनर में यह बताया गया है।"
+ },
+ "62f79bfbd126": {
+  "en": "What this website keeps in your browser, who sees what, and who to ask.",
+  "t": "यह वेबसाइट आपके ब्राउज़र में क्या रखती है, कौन क्या देखता है, और किससे पूछें।"
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "वेबसाइट"
+ },
+ "6f15a2cf6c20": {
+  "en": "The Settings menu (the gear, top right) saves your Language and Text size choices in your browser’s local storage, under the key <code>The-League-of-Stench-site</code>, so they are remembered next time. They never leave your device; clearing the site’s data removes them.",
+  "t": "सेटिंग्स मेनू (ऊपर दाईं ओर का गियर) आपकी भाषा और टेक्स्ट के आकार की पसंद आपके ब्राउज़र के लोकल स्टोरेज में <code>The-League-of-Stench-site</code> नाम की कुंजी के तहत सहेजता है, ताकि वह अगली बार याद रहे। यह कभी आपके डिवाइस से बाहर नहीं जाती; साइट का डेटा मिटाने पर यह हट जाती है।"
+ },
+ "99ef555fbbc6": {
+  "en": "The website at <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page.",
+  "t": "<a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> पर मौजूद इस वेबसाइट पर न कुकीज़ हैं, न एनालिटिक्स, न विज्ञापन। इस पर सब कुछ आपके ब्राउज़र में चलता है; आप जो भी टाइप करते हैं, वह कहीं नहीं भेजा जाता। साइट GitHub Pages पर होस्ट है, इसलिए पेज भेजते समय <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> आपका IP पता देखता है।"
+ },
+ "fe47d7837aac": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser’s Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site’s data removes them.",
+  "t": "<strong>ऑफ़लाइन कॉपी।</strong> साइट (और ऐप, अगर आप उसे इंस्टॉल करें) बिना इंटरनेट के खुल सके, इसके लिए एक सर्विस वर्कर होम पेज और आपके खोले हर पेज की कॉपी, उनकी स्टाइल, स्क्रिप्ट और फ़ॉन्ट के साथ, आपके ब्राउज़र के Cache Storage में सहेजता है। तस्वीरें और दूसरी वेबसाइटों की कोई भी चीज़ कभी नहीं सहेजी जाती। ये कॉपी आपके डिवाइस पर ही रहती हैं और कहीं नहीं भेजी जातीं; साइट का डेटा मिटाने पर ये हट जाती हैं।"
+ }
+}

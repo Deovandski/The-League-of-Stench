@@ -1,75 +1,79 @@
 {
- "00c4dd81edd1": {
-  "en": "Source code on <a href=\"https://github.com/Deovandski/The-League-of-Stench\" data-astro-cid-lcdefpme=\"\">GitHub</a>.",
-  "t": "ソースコードは <a href=\"https://github.com/Deovandski/The-League-of-Stench\" data-astro-cid-lcdefpme=\"\">GitHub</a> にあります。"
- },
  "01b2e9f2ad4b": {
   "en": "Burping the alphabet makes her laugh; flat, warm water makes her grumpy.",
   "t": "げっぷでアルファベットを言って笑い、ぬるい炭酸抜けの水で不機嫌になります。"
+ },
+ "069ff398d3ab": {
+  "en": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Suor</strong> (Sweat): A super-fast hero who drenches floors in slippery sweat puddles so bad guys wipe out.",
+  "t": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Suor</strong>（汗）：床をヌルヌルの汗だまりで水びたしにして悪役を転ばせる、超高速のヒーロー。"
  },
  "0725b4b7f33d": {
   "en": "Super Arroto (Clara), drawn as a cartoon puppet.",
   "t": "スーパー・アホット（クララ）、カートゥーンのパペットとして描かれた姿。"
  },
- "0925a78d4ea8": {
-  "en": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Doutor Sabonete</strong> (Dr. Soap), villain sidekick: Capitão Fragrância's assistant who shoots slippery bubbles to trip the heroes.",
-  "t": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Doutor Sabonete</strong>（ドクター・ソープ）、手下：カピタン・フラグランシアの助手で、ヌルヌルの泡を撃ってヒーローたちを転ばせます。"
- },
  "0997b8206327": {
   "en": "A vibe-coded throwaway gimmick game",
   "t": "ノリで作った使い捨てのおバカゲーム"
- },
- "0a27a546cefe": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A gym bro who lifts heavy weights all day and refuses to use deodorant.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 一日中ウエイトを持ち上げて、デオドラントを使うのを拒むジム通い。"
  },
  "0a4470d64e9d": {
   "en": "Skip to content",
   "t": "本文へスキップ"
  },
+ "0b79157f88c9": {
+  "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
+  "t": "ポルトガル語ではチーム名は <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span> で、ヒーローたちもポルトガル語の名前のままです。みんなそれぞれ、くさ〜いスーパーパワーを持っています。"
+ },
+ "0bd4949f0b53": {
+  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Fifi</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Fifi</span> についてもっと"
+ },
+ "0dbf18285d07": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> She drank a shaken-up two-liter bottle of grape soda and accidentally burped herself all the way onto a rooftop.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> よく振った2リットルのグレープソーダを飲んで、うっかりげっぷで屋根の上まで飛んでしまいました。"
+ },
  "0f6e8c2138c0": {
   "en": "\"Chulé\" is the smell of sweaty feet.",
   "t": "「シュレ」は汗をかいた足のにおいのこと。"
- },
- "12a88e9e1bc2": {
-  "en": "The game saves your progress (best scores, runs, the minigames you've played and the last hero you picked) and your sound and language settings in this browser's storage, so you can carry on next time. It never leaves your device. Settings › Clear my saves in the game wipes your progress, and clearing the site's data wipes everything. Your Language and Text size choices on this website are saved in this browser only too.",
-  "t": "ゲームは、次回続きから遊べるように、進み具合（ベストスコア、ラン、遊んだミニゲーム、最後に選んだヒーロー）とサウンド・言語の設定をこのブラウザの保存領域に保存します。データがあなたの端末から出ることはありません。ゲームの 設定 › セーブを消す で進み具合を消せて、サイトのデータを消すとすべて削除されます。このサイトの「言語」と「文字サイズ」の設定も、このブラウザにだけ保存されます。"
  },
  "16fae00bebec": {
   "en": "Super Ramela (Afonso), drawn as a cartoon puppet.",
   "t": "スーパー・ハメーラ（アフォンソ）、カートゥーンのパペットとして描かれた姿。"
  },
+ "17918217a139": {
+  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Arroto</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Arroto</span> についてもっと"
+ },
+ "17c036f98989": {
+  "en": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Capitão Fragrância</strong> (Captain Fragrance), arch-nemesis: An arrogant, overly clean villain who tries to trap the city in giant bubbles of overpowering perfume and soap.",
+  "t": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Capitão Fragrância</strong>（キャプテン・フレグランス）、宿敵：傲慢できれい好きすぎる悪役で、町を巨大な香水と石けんの泡に閉じ込めようとしています。"
+ },
  "17f385142c5c": {
   "en": "Always half-asleep, yawning, and moving in slow motion.",
   "t": "いつも半分寝ていて、あくびをしながらスローモーションで動きます。"
  },
- "1d52b11fff01": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> Fifi tried to chase her own tail, got dizzy, and accidentally sprayed the team's snacks.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> 自分のしっぽを追いかけて目が回り、うっかりチームのおやつにスプレーしてしまいました。"
+ "19c6e2105f3a": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Code, puppet art, animation and sound effects:</strong> Claude (Anthropic), directed by Deovandski",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">コード、パペットの絵、アニメーション、効果音：</strong> Claude（Anthropic）、監督は Deovandski"
+ },
+ "1db016b2bf2c": {
+  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Chulé</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Chulé</span> についてもっと"
+ },
+ "1dc25c6d65c2": {
+  "en": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Meleca</strong> (Booger): A kid hero who stretches giant green boogers like slingshots and sticky webs.",
+  "t": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Meleca</strong>（はなくそ）：巨大な緑のはなくそをパチンコやネバネバの網のように伸ばす子どものヒーロー。"
  },
  "1e0b6930dcbe": {
   "en": "Bossy, dramatic, and loves giving long heroic speeches—which is a big problem for everyone standing near him.",
   "t": "偉そうで大げさ、長いヒーロー演説が大好き。そばにいる人には大問題です。"
  },
- "21fe830ddea4": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> He fell asleep standing up during a battle, accidentally flicked an eye crust in his sleep, and trapped Capitão Fragrância's boots to the sidewalk.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> 戦いの最中に立ったまま寝てしまい、寝ながら目やにを投げて、カピタン・フラグランシアのブーツを歩道にくっつけてしまいました。"
- },
- "228a54f186c8": {
-  "en": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Suor</strong> (Sweat): A super-fast hero who drenches floors in slippery sweat puddles so bad guys wipe out.",
-  "t": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Suor</strong>（汗）：床をヌルヌルの汗だまりで水びたしにして悪役を転ばせる、超高速のヒーロー。"
- },
  "23db880db45b": {
   "en": "Power: The burp",
   "t": "パワー：げっぷ"
  },
- "31b22e7ebd93": {
-  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Ramela</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Ramela</span> についてもっと"
- },
- "3247ed19eedb": {
-  "en": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Capitão Fragrância</strong> (Captain Fragrance), arch-nemesis: An arrogant, overly clean villain who tries to trap the city in giant bubbles of overpowering perfume and soap.",
-  "t": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Capitão Fragrância</strong>（キャプテン・フレグランス）、宿敵：傲慢できれい好きすぎる悪役で、町を巨大な香水と石けんの泡に閉じ込めようとしています。"
+ "29f51fedbf43": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A professional mattress tester who naps 18 hours a day.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 1日18時間昼寝をするプロのマットレステスター。"
  },
  "327649c5e177": {
   "en": "“Five more minutes... then I'll save the day...”",
@@ -83,13 +87,13 @@
   "en": "Super Bafo (Carlos), drawn as a cartoon puppet.",
   "t": "スーパー・バーフォ（カルロス）、カートゥーンのパペットとして描かれた姿。"
  },
+ "377c7e4aa640": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">How Fifi joined:</strong> Fifi wandered around Mount Trashmore looking for snacks and immediately bonded with Super Bufa (Raul) because they smelled like best friends.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">フィフィが仲間になったわけ：</strong> Mount Trashmore でおやつを探していたフィフィは、スーパー・ブーファ（ハウル）と親友みたいなにおいがして、すぐに仲良くなりました。"
+ },
  "38e846b5ba42": {
   "en": "They are super clumsy and often accidentally knock each other out with their powers before they even reach the villain.",
   "t": "とにかくドジで、悪役のところにたどり着く前に、自分たちのパワーでお互いをノックアウトしてしまうこともしょっちゅうです。"
- },
- "396745a70564": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Fonts:</strong> Comic Relief and Noto Sans (SIL Open Font License)",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">フォント：</strong> Comic Relief と Noto Sans（SIL Open Font License）"
  },
  "3ce00d66c80b": {
   "en": "— Deovandski",
@@ -98,6 +102,14 @@
  "3dbb4ea9c912": {
   "en": "Loud, confident, and obsessed with showing off his muscles, completely unaware of how bad he smells.",
   "t": "声が大きく、自信満々で筋肉が大好き。自分がどれだけくさいかまったく気づいていません。"
+ },
+ "3eb87b3e69d0": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> He accidentally took off his boots in the Mount Trashmore treehouse to rest, and Fifi the skunk fainted before the villains even showed up.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> Mount Trashmore のツリーハウスで休もうとうっかりブーツを脱いだら、悪役が来る前にスカンクのフィフィが気絶してしまいました。"
+ },
+ "3f0975d01eaf": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Character and story notes:</strong> Deovandski's mother, with help from Gemini (Google)",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">キャラクターとストーリーのメモ：</strong> Deovandski の母（Gemini（Google）の手を借りて）"
  },
  "4316ae492bde": {
   "en": "He unleashes a massive green gas cloud so overwhelmingly stinky that villains instantly faint on the spot. He can also use it as a jetpack to bounce into the air.",
@@ -111,17 +123,13 @@
   "en": "Fifi does a handstand and fires a rainbow-green super-spray that sticks to villains for days and amplifies everyone else's powers.",
   "t": "フィフィは逆立ちして、虹色がかった緑のスーパー噴射を放ちます。悪役に何日もこびりつき、仲間みんなのパワーをパワーアップさせます。"
  },
- "48429f60c9bf": {
-  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Arroto</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Arroto</span> についてもっと"
+ "481773d71665": {
+  "en": "The hideout: <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Mount Trashmore</span>",
+  "t": "アジト：<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Mount Trashmore</span>"
  },
  "4ad968f8b279": {
   "en": "The picture every hero in the game is drawn from. The game redraws them as puppets in the same cartoony style, so they can move.",
   "t": "ゲームのヒーローたちはみんな、この絵をもとに描かれています。動かせるように、ゲームでは同じカートゥーン風のパペットとして描き直しています。"
- },
- "4ce5520bda34": {
-  "en": "In Portuguese the team is <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span>, and the heroes keep their Portuguese names. Every one of them has a smelly superpower.",
-  "t": "ポルトガル語ではチーム名は <span lang=\"pt\" translate=\"no\" data-astro-cid-lcdefpme=\"\">A Liga da Inhaca</span> で、ヒーローたちもポルトガル語の名前のままです。みんなそれぞれ、くさ〜いスーパーパワーを持っています。"
  },
  "4e92fb3a0045": {
   "en": "A crooked, multi-level treehouse built out of salvaged trash cans, rusty springs, old mattresses, and broken fans right at the peak of the city's biggest garbage dump. To them, it smells like fresh roses.",
@@ -135,6 +143,10 @@
   "en": "\"Mascote Gambá\" means skunk mascot.",
   "t": "「マスコッチ・ガンバ」はマスコットのスカンクという意味。"
  },
+ "553d040a0b9f": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Fonts:</strong> Comic Relief and Noto Sans (SIL Open Font License)",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">フォント：</strong> Comic Relief と Noto Sans（SIL Open Font License）"
+ },
  "55b083d52fe5": {
   "en": "Nobody is officially in charge—they constantly argue over who is the smelliest, though Super Bafo (Carlos) tries to act like the captain.",
   "t": "公式には誰もいません。誰がいちばんくさいかでいつもケンカしていますが、スーパー・バーフォ（カルロス）がキャプテンぶろうとしています。"
@@ -146,6 +158,10 @@
  "58fbfd263719": {
   "en": "A team of superheroes whose superpowers are bad smells. A goofy superhero story Deovandski and his mother made up when he was a kid, brought to life as a game you can play in the browser.",
   "t": "スーパーパワーが「悪臭」のスーパーヒーローチーム。Deovandski が子どもの頃に母親と一緒に考えたおバカなヒーロー物語が、ブラウザで遊べるゲームになりました。"
+ },
+ "5cebc4d5a66d": {
+  "en": "Source code on <a href=\"https://github.com/Deovandski/The-League-of-Stench\" data-astro-cid-lcdefpme=\"\">GitHub</a>.",
+  "t": "ソースコードは <a href=\"https://github.com/Deovandski/The-League-of-Stench\" data-astro-cid-lcdefpme=\"\">GitHub</a> にあります。"
  },
  "5d12bd53552c": {
   "en": "Play",
@@ -159,6 +175,14 @@
   "en": "Every time he raises his arms to flex, a concentrated blast of armpit odor shoots out like a laser, making villains' eyes water so badly they cannot see anything.",
   "t": "筋肉を見せようと腕を上げるたびに、凝縮されたわきのにおいがレーザーのように噴き出し、悪役は涙が止まらなくて前が見えなくなります。"
  },
+ "6194d133681c": {
+  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Ramela</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Ramela</span> についてもっと"
+ },
+ "62058e96e436": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A competitive bean-and-chili eater who loves lounging on his couch.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> チリビーンズ大食い大会の常連で、ソファでごろごろするのが大好き。"
+ },
  "62f397dbdc48": {
   "en": "\"Arroto\" means burp.",
   "t": "「アホット」はげっぷのこと。"
@@ -166,6 +190,10 @@
  "631a98fbcb58": {
   "en": "Fifi (Mascote Gambá), drawn as a cartoon puppet.",
   "t": "フィフィ（マスコッチ・ガンバ）、カートゥーンのパペットとして描かれた姿。"
+ },
+ "63268dd9573c": {
+  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Bufa</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Bufa</span> についてもっと"
  },
  "69329ff92c32": {
   "en": "Mischievous, hyper, and fiercely loyal—Fifi thinks she is the toughest hero on the team.",
@@ -175,37 +203,17 @@
   "en": "“Wasn't me! Must be the floorboards!”",
   "t": "「ぼくじゃないよ！床のせいだって！」"
  },
- "6b37473b1923": {
-  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Chulé</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Chulé</span> についてもっと"
- },
- "6bbc6327f335": {
-  "en": "The Stats for nerds page (Settings › DEBUG) shows what your browser tells the page about itself, such as your browser, screen, connection and page timings. It only shows this to you: nothing is saved and nothing is sent anywhere.",
-  "t": "「オタク向けの統計」ページ（設定 › DEBUG）は、ブラウザ、画面、接続、読み込み時間など、あなたのブラウザがページに伝える情報を表示します。表示するのはあなただけで、何も保存も送信もされません。"
- },
- "6bc4590cf9eb": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A garlic-and-onion food taster who lost his toothbrush years ago.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 何年も前に歯ブラシをなくした、ニンニクと玉ねぎ料理の味見係。"
- },
- "6c5a4f92e103": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">The story and the heroes:</strong> Deovandski and his mother",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">ストーリーとヒーロー：</strong> Deovandski とその母"
- },
- "72b0f8882256": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> He accidentally took off his boots in the Mount Trashmore treehouse to rest, and Fifi the skunk fainted before the villains even showed up.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> Mount Trashmore のツリーハウスで休もうとうっかりブーツを脱いだら、悪役が来る前にスカンクのフィフィが気絶してしまいました。"
+ "6ef36c6e70ef": {
+  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Suvaco</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Suvaco</span> についてもっと"
  },
  "73cb7b070f8a": {
   "en": "Power: Eye crust",
   "t": "パワー：目やに"
  },
- "796b944147be": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A professional mattress tester who naps 18 hours a day.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 1日18時間昼寝をするプロのマットレステスター。"
- },
- "79f38948cc9b": {
-  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Fifi</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Fifi</span> についてもっと"
+ "765ff3d75526": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> Fifi tried to chase her own tail, got dizzy, and accidentally sprayed the team's snacks.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> 自分のしっぽを追いかけて目が回り、うっかりチームのおやつにスプレーしてしまいました。"
  },
  "7b0bf4d9dc02": {
   "en": "Watching villains turn green when they smell his socks makes him laugh; washing machines and foot powder make him miserable.",
@@ -215,14 +223,6 @@
   "en": "The story",
   "t": "ストーリー"
  },
- "7da95d3a5321": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A competitive bean-and-chili eater who loves lounging on his couch.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> チリビーンズ大食い大会の常連で、ソファでごろごろするのが大好き。"
- },
- "80b1b9148b85": {
-  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Bufa</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Bufa</span> についてもっと"
- },
  "86c4a9efcb29": {
   "en": "The reference picture",
   "t": "元になった絵"
@@ -230,18 +230,6 @@
  "8823199373f3": {
   "en": "“Shake me up and watch me pop!”",
   "t": "「振って、私が爆発するのを見てて！」"
- },
- "8a34bab0ddaa": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A soda-chugging arcade champion.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 炭酸飲料をがぶ飲みするアーケードゲームのチャンピオン。"
- },
- "8c1bdc1ed9fa": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A marathon runner who never, ever washes his socks.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 靴下を絶対に、本当に絶対に洗わないマラソンランナー。"
- },
- "94e217ab6179": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> She drank a shaken-up two-liter bottle of grape soda and accidentally burped herself all the way onto a rooftop.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> よく振った2リットルのグレープソーダを飲んで、うっかりげっぷで屋根の上まで飛んでしまいました。"
  },
  "95c50016c7c0": {
   "en": "Power: The fart",
@@ -251,9 +239,9 @@
   "en": "Power: Foot odor",
   "t": "パワー：足のにおい"
  },
- "99ec4caa16f9": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Character and story notes:</strong> Deovandski's mother, with help from Gemini (Google)",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">キャラクターとストーリーのメモ：</strong> Deovandski の母（Gemini（Google）の手を借りて）"
+ "97e2b0cd1d61": {
+  "en": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Doutor Sabonete</strong> (Dr. Soap), villain sidekick: Capitão Fragrância's assistant who shoots slippery bubbles to trip the heroes.",
+  "t": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Doutor Sabonete</strong>（ドクター・ソープ）、手下：カピタン・フラグランシアの助手で、ヌルヌルの泡を撃ってヒーローたちを転ばせます。"
  },
  "9b80a0eb9a7a": {
   "en": "Telling long jokes makes him laugh; mints, mouthwash, and giant toothbrushes terrify him.",
@@ -263,9 +251,21 @@
   "en": "\"Bufa\" is Brazilian Portuguese for a quiet, smelly fart.",
   "t": "「ブーファ」はブラジルのポルトガル語で、音のしないくさいおならのこと。"
  },
+ "9c7febefc285": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> Trying to sneak quietly behind a villain, only to let out a thunderous toot that echoed through the whole building and blew his own mask off.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> 悪役の背後にこっそり忍び寄ろうとしたら、建物じゅうに響くほどの大きなおならが出て、自分のマスクが吹き飛んでしまいました。"
+ },
  "9ca99036b24b": {
   "en": "“The League of Stench is a goofball story my mother and I made up, and laughed over, when I was a kid. This app is just me bringing it to life.”",
   "t": "「The League of Stench は、子どもの頃に母と一緒に考えて、二人で大笑いしたおバカな物語です。このアプリは、それを形にしてみただけです。」"
+ },
+ "9e9347d1a6aa": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> He tried to wave hello to the mayor during a parade and accidentally made the entire front row cry uncontrollably.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> パレードで市長に手を振ろうとしたら、うっかり最前列の人たち全員を号泣させてしまいました。"
+ },
+ "9f58f54131df": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> He fell asleep standing up during a battle, accidentally flicked an eye crust in his sleep, and trapped Capitão Fragrância's boots to the sidewalk.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> 戦いの最中に立ったまま寝てしまい、寝ながら目やにを投げて、カピタン・フラグランシアのブーツを歩道にくっつけてしまいました。"
  },
  "9fcc2c8a4630": {
   "en": "Cheerful, relaxed, and easily embarrassed—he always pretends it wasn't him, even though he is wearing a bright green suit.",
@@ -283,21 +283,9 @@
   "en": "He rubs his sleepy eyes and flicks hardened eye-crust projectiles that explode on impact into sticky, smelly goo—trapping villains' feet to the floor or covering their goggles.",
   "t": "眠い目をこすって固まった目やにの弾を投げつけます。当たるとベタベタでくさいネバネバになって、悪役の足を床にくっつけたり、ゴーグルをふさいだりします。"
  },
- "b7c5a970018a": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Code, puppet art, animation and sound effects:</strong> Claude (Anthropic), directed by Deovandski",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">コード、パペットの絵、アニメーション、効果音：</strong> Claude（Anthropic）、監督は Deovandski"
- },
- "b954af5f5bb0": {
-  "en": "To open without a connection, the site and the game save copies of their pages and files in your browser's storage. The copies stay on your device and are never sent anywhere; clearing the site's data removes them.",
-  "t": "オフラインでも開けるように、サイトとゲームはページやファイルのコピーをブラウザの保存領域に保存します。コピーはあなたの端末に残り、どこにも送られません。サイトのデータを消すと削除されます。"
- },
- "b9bc7453f048": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> He tried to wave hello to the mayor during a parade and accidentally made the entire front row cry uncontrollably.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> パレードで市長に手を振ろうとしたら、うっかり最前列の人たち全員を号泣させてしまいました。"
- },
- "ba872886a1e8": {
-  "en": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Meleca</strong> (Booger): A kid hero who stretches giant green boogers like slingshots and sticky webs.",
-  "t": "<strong translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Meleca</strong>（はなくそ）：巨大な緑のはなくそをパチンコやネバネバの網のように伸ばす子どものヒーロー。"
+ "b53707b41805": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A garlic-and-onion food taster who lost his toothbrush years ago.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 何年も前に歯ブラシをなくした、ニンニクと玉ねぎ料理の味見係。"
  },
  "be45d4630738": {
   "en": "Who's in charge?",
@@ -327,6 +315,10 @@
   "en": "After taking a gulp of fizzy soda, she lets out a sonic mega-burp that blasts villains backward like a hurricane while coating them in sticky, smelly soda mist.",
   "t": "炭酸飲料をひと口飲むと、音速のメガげっぷを放ち、ハリケーンのように悪役を吹き飛ばして、ベタベタでくさいジュースの霧まみれにします。"
  },
+ "d062473552a5": {
+  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Bafo</span>",
+  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Bafo</span> についてもっと"
+ },
  "d15ede1ad1b2": {
   "en": "When Capitão Fragrância tried to spray the city with lilac perfume, the League teamed up for a \"Mega Stink Combo\" that overloaded his perfume cannons and made him slip on his own soap!",
   "t": "カピタン・フラグランシアがライラックの香水を町じゅうにまこうとしたとき、リーグは力を合わせて「メガ・スティンク・コンボ」を決め、香水砲をショートさせて、彼を自分の石けんで滑って転ばせました！"
@@ -343,37 +335,29 @@
   "en": "When he opens his mouth to speak or roar, a green breath wave freezes villains in place like statues, completely paralyzed by the smell.",
   "t": "しゃべったり吠えたりしようと口を開けると、緑の口臭の波が悪役を彫像のように固め、悪臭で完全に動けなくします。"
  },
- "d7bcf17c2be4": {
-  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Suvaco</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Suvaco</span> についてもっと"
- },
  "d8013680aab8": {
   "en": "A group of clumsy friends ate an expired, radioactive bean-and-garlic burrito and got gross superpowers. Meet Super Bufa, Super Chulé, Super Suvaco, Super Bafo, Super Arroto, Super Ramela and their skunk Fifi, pick your stinker, and take on six silly minigames and Capitão Fragrância himself. It's a simple, vibe-coded, throwaway game made for fun with Claude. It plays right here in the browser (turn your phone sideways) and can be installed as an app.",
   "t": "ドジな仲間たちが、賞味期限切れで放射能を浴びた豆とニンニクのブリトーを食べて、気持ち悪いスーパーパワーを手に入れました。スーパー・ブーファ、スーパー・シュレ、スーパー・スヴァコ、スーパー・バーフォ、スーパー・アホット、スーパー・ハメーラ、そしてスカンクのフィフィに会って、お気に入りのくさいヒーローを選び、6つのおバカなミニゲームと、カピタン・フラグランシア本人に挑もう。Claude と一緒に、ただ楽しむためにノリで作ったシンプルな使い捨てゲームです。このブラウザで遊べて（スマホは横向きにしてね）、アプリとしてインストールもできます。"
- },
- "d9bccb848e05": {
-  "en": "More about <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Bafo</span>",
-  "t": "<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Super Bafo</span> についてもっと"
- },
- "da213c39a438": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> Trying to sneak quietly behind a villain, only to let out a thunderous toot that echoed through the whole building and blew his own mask off.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> 悪役の背後にこっそり忍び寄ろうとしたら、建物じゅうに響くほどの大きなおならが出て、自分のマスクが吹き飛んでしまいました。"
  },
  "db6565062d87": {
   "en": "Falling asleep mid-sentence makes him laugh; alarm clocks and eye drops are his worst enemies.",
   "t": "話の途中で寝落ちして笑い、目覚まし時計と目薬が大の苦手。"
  },
+ "dc2f91541d0f": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">The story and the heroes:</strong> Deovandski and his mother",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">ストーリーとヒーロー：</strong> Deovandski とその母"
+ },
+ "dd92928b6617": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> He tried to blow out the candles on his birthday cake and accidentally paralyzed the entire party.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> 誕生日ケーキのろうそくを吹き消そうとして、うっかりパーティー全体を動けなくしてしまいました。"
+ },
  "df881accf0bf": {
   "en": "“Check out these guns—and smell the victory!”",
   "t": "「この上腕二頭筋を見ろ……そして勝利のにおいをかげ！」"
  },
- "e3c714784322": {
-  "en": "The hideout: <span translate=\"no\" data-astro-cid-lcdefpme=\"\">Mount Trashmore</span>",
-  "t": "アジト：<span translate=\"no\" data-astro-cid-lcdefpme=\"\">Mount Trashmore</span>"
- },
- "e4d7bb14d204": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">How Fifi joined:</strong> Fifi wandered around Mount Trashmore looking for snacks and immediately bonded with Super Bufa (Raul) because they smelled like best friends.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">フィフィが仲間になったわけ：</strong> Mount Trashmore でおやつを探していたフィフィは、スーパー・ブーファ（ハウル）と親友みたいなにおいがして、すぐに仲良くなりました。"
+ "e4dc03ce6ae7": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A soda-chugging arcade champion.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 炭酸飲料をがぶ飲みするアーケードゲームのチャンピオン。"
  },
  "e6253aa5ecd9": {
   "en": "Power: Bad breath",
@@ -395,25 +379,17 @@
   "en": "\"Bafo\" means bad breath.",
   "t": "「バーフォ」は口臭のこと。"
  },
- "ef40fd0ea219": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Engine:</strong> Godot Engine (MIT)",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">エンジン：</strong> Godot Engine（MIT）"
+ "edd634eb3ccf": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A marathon runner who never, ever washes his socks.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 靴下を絶対に、本当に絶対に洗わないマラソンランナー。"
  },
  "f03962a48824": {
   "en": "Power: Skunk spray",
   "t": "パワー：スカンクスプレー"
  },
- "f0b16234abb7": {
-  "en": "This website and the game have no cookies, no analytics, no ads and no accounts. The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> sees your IP address when it sends you the page. Questions go to <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\" data-astro-cid-lcdefpme=\"\">GitHub issues</a>.",
-  "t": "このサイトとゲームには、Cookie、アクセス解析、広告、アカウントはありません。サイトは GitHub Pages で公開しているので、ページを送るときに <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\" data-astro-cid-lcdefpme=\"\">GitHub</a> にはあなたの IP アドレスが見えます。質問は <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\" data-astro-cid-lcdefpme=\"\">GitHub の Issues</a> へどうぞ。"
- },
  "f1c4f0222b6c": {
   "en": "Super Bufa (Raul), drawn as a cartoon puppet.",
   "t": "スーパー・ブーファ（ハウル）、カートゥーンのパペットとして描かれた姿。"
- },
- "f361f4887a19": {
-  "en": "<strong data-astro-cid-lcdefpme=\"\">Funniest moment:</strong> He tried to blow out the candles on his birthday cake and accidentally paralyzed the entire party.",
-  "t": "<strong data-astro-cid-lcdefpme=\"\">いちばん笑えた瞬間：</strong> 誕生日ケーキのろうそくを吹き消そうとして、うっかりパーティー全体を動けなくしてしまいました。"
  },
  "f42f47efb17a": {
   "en": "Power: Armpit stink",
@@ -427,9 +403,17 @@
   "en": "\"Ramela\" is the crust you rub out of your eyes in the morning.",
   "t": "「ハメーラ」は朝、目からこすり取る目やにのこと。"
  },
+ "fb47e962bc69": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">Engine:</strong> Godot Engine (MIT)",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">エンジン：</strong> Godot Engine（MIT）"
+ },
  "fd0af1328236": {
   "en": "“Listen closely to my plan—hey, why are you all running away?!”",
   "t": "「みんな、作戦を聞いてくれ……おい、なんでみんな逃げるんだ！？」"
+ },
+ "ff4a5987b860": {
+  "en": "<strong data-astro-cid-lcdefpme=\"\">When not saving the day:</strong> A gym bro who lifts heavy weights all day and refuses to use deodorant.",
+  "t": "<strong data-astro-cid-lcdefpme=\"\">ヒーローじゃないときは：</strong> 一日中ウエイトを持ち上げて、デオドラントを使うのを拒むジム通い。"
  },
  "ff5c666cd078": {
   "en": "A group of clumsy, ordinary friends accidentally ate an expired, radioactive bean-and-garlic burrito at a neighborhood block party, unlocking their gross superpowers.",

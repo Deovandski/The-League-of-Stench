@@ -1,0 +1,42 @@
+{
+ "2ebc4bba757b": {
+  "en": "<strong>Stats for nerds.</strong> The debug page (Settings › DEBUG, <code>/debug/</code>) shows what your browser tells the page about itself: browser and device, screen, storage use, connection, page timings. It reads this only to show it to you on that page. Nothing is saved and nothing is sent anywhere; the page only asks this website for its build file (<code>stats.json</code>) and times three small requests to it.",
+  "t": "<strong>Estatísticas para nerds.</strong> A página de depuração (Configurações › DEBUG, <code>/debug/</code>) mostra o que o seu navegador conta à página sobre si mesmo: navegador e dispositivo, tela, uso de armazenamento, conexão, tempos da página. Ela lê isso só para mostrar a você naquela página. Nada é salvo e nada é enviado a lugar nenhum; a página só pede a este site o arquivo de build (<code>stats.json</code>) e mede o tempo de três pequenas requisições a ele."
+ },
+ "307651608a48": {
+  "en": "Questions: open an <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>.",
+  "t": "Dúvidas: abra uma <a href=\"https://github.com/Deovandski/The-League-of-Stench/issues\">issue</a>."
+ },
+ "3f19ba90a7ac": {
+  "en": "Privacy · The League of Stench",
+  "t": "Privacidade · The League of Stench"
+ },
+ "5886ae7db5f4": {
+  "en": "Copyright (c) 2026, Deovandski Skibinski Junior.",
+  "t": "Copyright (c) 2026, Deovandski Skibinski Junior."
+ },
+ "5bb8d1089879": {
+  "en": "The website is also offered in other languages. Those versions were translated ahead of time by AI (Claude) from the English original and say so in a banner at the top.",
+  "t": "O site também é oferecido em outros idiomas. Essas versões foram traduzidas com antecedência por IA (Claude) a partir do original em inglês e avisam isso em uma faixa no topo."
+ },
+ "62f79bfbd126": {
+  "en": "What this website keeps in your browser, who sees what, and who to ask.",
+  "t": "O que este site guarda no seu navegador, quem vê o quê e a quem perguntar."
+ },
+ "66964266c55b": {
+  "en": "The website",
+  "t": "O site"
+ },
+ "6f15a2cf6c20": {
+  "en": "The Settings menu (the gear, top right) saves your Language and Text size choices in your browser’s local storage, under the key <code>The-League-of-Stench-site</code>, so they are remembered next time. They never leave your device; clearing the site’s data removes them.",
+  "t": "O menu Configurações (a engrenagem, no canto superior direito) salva suas escolhas de Idioma e Tamanho do texto no armazenamento local do seu navegador, com a chave <code>The-League-of-Stench-site</code>, para que sejam lembradas na próxima vez. Elas nunca saem do seu dispositivo; limpar os dados do site as remove."
+ },
+ "99ef555fbbc6": {
+  "en": "The website at <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> has no cookies, no analytics and no ads. Everything on it runs in your browser; nothing you type is sent anywhere. The site is hosted on GitHub Pages, so <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> sees your IP address when it sends you the page.",
+  "t": "O site em <a href=\"https://deovandski.github.io/The-League-of-Stench/\">https://deovandski.github.io/The-League-of-Stench/</a> não tem cookies, análises nem anúncios. Tudo nele roda no seu navegador; nada do que você digita é enviado a lugar nenhum. O site é hospedado no GitHub Pages, então o <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub</a> vê o seu endereço IP quando envia a página."
+ },
+ "fe47d7837aac": {
+  "en": "<strong>Offline copies.</strong> So the site (and the app, if you install it) opens without a connection, a service worker saves copies of the home page and of every page you open, with their styles, scripts and fonts, in your browser’s Cache Storage. Images and anything from other websites are never saved. The copies stay on your device and are never sent anywhere; clearing the site’s data removes them.",
+  "t": "<strong>Cópias offline.</strong> Para que o site (e o app, se você o instalar) abra sem conexão, um service worker salva cópias da página inicial e de cada página que você abre, com seus estilos, scripts e fontes, no Cache Storage do seu navegador. Imagens e qualquer coisa de outros sites nunca são salvas. As cópias ficam no seu dispositivo e nunca são enviadas a lugar nenhum; limpar os dados do site as remove."
+ }
+}
