@@ -33,3 +33,13 @@ test("an action that isn't GitHub's or Deovandski's is used by its full commit",
     }
   }
 });
+
+// A job that has to write asks for it itself, so the others (npm ci runs other people's code) can't.
+for (const file of files) {
+  test(`${file.replaceAll('\\', '/')}: may only read, unless a job asks for more`, () => {
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8').replaceAll('\r\n', '\n');
+    const top = /^permissions:.*\n(?:[ #].*\n|\n)*/m.exec(text)?.[0];
+    assert.ok(top, 'no permissions at the top of the file');
+    assert.doesNotMatch(top.replaceAll(/#.*/g, ''), /write/, 'move this to the job that writes');
+  });
+}
