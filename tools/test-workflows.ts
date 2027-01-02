@@ -22,3 +22,14 @@ for (const file of files) {
     }
   });
 }
+
+// Its owner can move a version number to other code; a commit stays what it is (docs/SECURITY-STANDARD.md in the template).
+test("an action that isn't GitHub's or Deovandski's is used by its full commit", () => {
+  for (const file of files) {
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    for (const [, action] of text.matchAll(/^\s*(?:- )?uses: *["']?([^\s"'#]+)/gm)) {
+      if (/^(\.|actions\/|github\/|Deovandski\/)/i.test(action)) continue;
+      assert.match(action, /@[0-9a-f]{40}$/, `${file} uses ${action}: write its commit, with the version in a comment`);
+    }
+  }
+});
