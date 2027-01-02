@@ -71,6 +71,7 @@ jobs:
           name: test-results
       - uses: Deovandski/Repo-Badges@main
         with:
+          group: Deovandski Website   # the Claude project that looks after this repository
           tests: tests.xml
           coverage: coverage.lcov
           source: |
